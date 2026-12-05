@@ -1,0 +1,183 @@
+{
+  "reviewed_at_utc": "2026-12-05T17:51:14.397632+00:00",
+  "models": {
+    "qwen15": {
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "license": "apache-2.0",
+      "card_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/raw/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/README.md",
+      "card_sha256": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada"
+    },
+    "qwen4": {
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "license": "apache-2.0",
+      "card_url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/raw/cdbee75f17c01a7cc42f958dc650907174af0554/README.md",
+      "card_sha256": "8e3dd0c3b5b11897cc71092ccfe517bb7a9783479baa3665aad73c8d1a2041cd"
+    },
+    "qwen_embedding": {
+      "model_id": "Qwen/Qwen3-Embedding-0.6B",
+      "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "license": "apache-2.0",
+      "card_url": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/raw/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/README.md",
+      "card_sha256": "c34d9b7e5a267ad3fdd13227a253686bc90844ff4744a2a6a86c7c905e3d06f3"
+    }
+  },
+  "primary_generator": "qwen15",
+  "choice_rationale": "Apache2.0, lower estimated GPU memory/inference cost than4B; model card discusses JSON output. Reliability/throughput unmeasured pending Kaggle smoke. No accuracy-driven checkpoint comparison.",
+  "retrieved_sources": {
+    "qwen15_metadata": {
+      "url": "https://huggingface.co/api/models/Qwen/Qwen2.5-1.5B-Instruct",
+      "path": "artifacts/phase4/sources/qwen15_metadata.json",
+      "sha256": "d45ef5cec5b6b58eabc4348a5f42be5677a7455ec3d34d1298f1a7251ed45230",
+      "bytes": 7626
+    },
+    "qwen4_metadata": {
+      "url": "https://huggingface.co/api/models/Qwen/Qwen3-4B-Instruct-2507",
+      "path": "artifacts/phase4/sources/qwen4_metadata.json",
+      "sha256": "2fbeaee94c6717c5f1519e9f2ff5cf901c1715d2e8ebbc0f6b14b79174d0422a",
+      "bytes": 7656
+    },
+    "qwen_embedding_metadata": {
+      "url": "https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B",
+      "path": "artifacts/phase4/sources/qwen_embedding_metadata.json",
+      "sha256": "eb2c78401b4e3a8a6aeb5e37cddcc0045776735d2eca76079f0440d4a98c5b80",
+      "bytes": 9173
+    },
+    "normad_tree": {
+      "url": "https://api.github.com/repos/Akhila-Yerukola/NormAd/git/trees/main?recursive=1",
+      "path": "artifacts/phase4/sources/normad_tree.json",
+      "sha256": "513e7a7f24933e858b35a4207baa8b497781d579058569e54ea5f55c79e8b49a",
+      "bytes": 31547
+    },
+    "cobra_tree": {
+      "url": "https://api.github.com/repos/XuhuiZhou/cobra-frames/git/trees/main?recursive=1",
+      "path": "artifacts/phase4/sources/cobra_tree.json",
+      "sha256": "7a1b10be125c9b2f1616874baa8df7f03b120ce97ac854466bef99351a0ad437",
+      "bytes": 14113
+    },
+    "competition": {
+      "url": "https://www.codabench.org/api/competitions/18753/",
+      "path": "artifacts/phase4/sources/competition.json",
+      "sha256": "8cf447fa7eb1f3e136b7926f4fcebc0d9fab6728317c8b6c1801a0248387754a",
+      "bytes": 13944
+    },
+    "template": {
+      "url": "https://colab.research.google.com/drive/1ttPT6X4K0ovgbzmNjlcEiprkj1LaBuF2",
+      "path": "artifacts/phase4/sources/template.txt",
+      "sha256": "3d4165245665893a2fa45bc7e3063dc3d953540926506b76f6f2253fc9829ae3",
+      "bytes": 102078
+    },
+    "jaggi_pdf": {
+      "url": "https://aclanthology.org/2024.emnlp-main.1221.pdf",
+      "path": "artifacts/phase4/sources/jaggi_pdf.pdf",
+      "sha256": "ba53429417fed9f4d923e85b87ceadaa956da8330b093d4730a44fb2857adfc1",
+      "bytes": 402260
+    },
+    "normad_pdf": {
+      "url": "https://aclanthology.org/2025.naacl-long.120.pdf",
+      "path": "artifacts/phase4/sources/normad_pdf.pdf",
+      "sha256": "d09b9d4c2c44586291645130822f993ec4aeba08415e66c0602ab3838eb0ecaf",
+      "bytes": 11872179
+    },
+    "cobra_pdf": {
+      "url": "https://aclanthology.org/2023.findings-acl.392.pdf",
+      "path": "artifacts/phase4/sources/cobra_pdf.pdf",
+      "sha256": "2a7e73834a6e0e71ca4d360a03c579cec1e354d57c384ed0960bd07b22d67d21",
+      "bytes": 3815372
+    },
+    "normad_readme": {
+      "url": "https://raw.githubusercontent.com/Akhila-Yerukola/NormAd/main/README.md",
+      "path": "artifacts/phase4/sources/normad_readme.txt",
+      "sha256": "d9efbcefa9fd13ebd598aa8256fc2b2a48c9bbcd09594ba8b6ccdb726e211ed1",
+      "bytes": 15872
+    },
+    "cobra_readme": {
+      "url": "https://raw.githubusercontent.com/XuhuiZhou/cobra-frames/main/README.md",
+      "path": "artifacts/phase4/sources/cobra_readme.txt",
+      "sha256": "e0ae28ac4da744b6df4f57f3c1076aabcb36d1998968e90b1b36c1daf2978b29",
+      "bytes": 1899
+    },
+    "qwen15_card": {
+      "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/raw/main/README.md",
+      "path": "artifacts/phase4/sources/qwen15_card.txt",
+      "sha256": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+      "bytes": 4917
+    },
+    "qwen4_card": {
+      "url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/raw/main/README.md",
+      "path": "artifacts/phase4/sources/qwen4_card.txt",
+      "sha256": "8e3dd0c3b5b11897cc71092ccfe517bb7a9783479baa3665aad73c8d1a2041cd",
+      "bytes": 8168
+    },
+    "semantic_search": {
+      "url": "https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html",
+      "path": "artifacts/phase4/sources/semantic_search.txt",
+      "sha256": "b23c9836fd590d3e4e581c4b2579b5c47324ace8fc7f56c106b0f2ee1e288a29",
+      "bytes": 191297
+    }
+  },
+  "code_review": {
+    "normad": {
+      "revision": "ccdb4961b5c73c223cfbfa8a99be0f27c17702d4",
+      "url": "https://github.com/Akhila-Yerukola/NormAd",
+      "files": [
+        "conf/prompts/prompts.yaml",
+        "src/response_collection/run_model_inference.py"
+      ],
+      "decision": "Reference country/value/rule contextualization and no-extra-inference constraint; own label-free social schema. No NormAd data used."
+    },
+    "cobra": {
+      "revision": "f2c33affef77d2dcddb897e6c9082de711bc9ece",
+      "url": "https://github.com/XuhuiZhou/cobra-frames",
+      "files": [
+        "sbf_modeling/prompt_templates.py"
+      ],
+      "decision": "Intent, target, power, implication and harm motivate own schema; no training or demos from COBRACORPUS."
+    },
+    "jaggi": {
+      "url": "https://aclanthology.org/2024.emnlp-main.1221/",
+      "official_implementation_verified": false,
+      "decision": "Adapt annotation-history ICL motivation to aggregate five-target labels; not a reproduction."
+    }
+  },
+  "competition": {
+    "url": "https://www.codabench.org/competitions/18753/",
+    "api_url": "https://www.codabench.org/api/competitions/18753/",
+    "status": "public API retrieved; web page inaccessible through web tool",
+    "make_programs_available": false,
+    "phase": [
+      {
+        "name": "Test Phase",
+        "start": "2026-11-12T00:00:00Z",
+        "end": "2030-01-01T00:00:00Z",
+        "max_submissions_per_day": 100,
+        "max_submissions_per_person": 500
+      }
+    ],
+    "scoring_code_parity": "unverified; organizer-only files not downloaded"
+  },
+  "course_template": {
+    "url": "https://colab.research.google.com/drive/1ttPT6X4K0ovgbzmNjlcEiprkj1LaBuF2",
+    "status": "sign-in shell only"
+  },
+  "external_model_permission": "Owner explicitly permits pretrained/frozen models and architectures; only official downstream training data. Independent course/competition external-model and assistance rules remain unverified.",
+  "external_downstream_datasets_downloaded": false,
+  "large_instruction_checkpoints_downloaded_locally": false,
+  "full_phase4_experiments_executed": false,
+  "pretraining_overlap": "unknown; no test-text search performed",
+  "dependency_resolution": {
+    "tool": "uv0.11.24",
+    "platform": "x86_64-manylinux_2_28",
+    "python311": "complete hash-locked dependency resolution succeeded",
+    "python312": "same versions resolved successfully as constraints",
+    "clean_cuda_install": "not executed"
+  },
+  "remaining_blockers": [
+    "Official template contents",
+    "Direct authorized public dataset download URL",
+    "Official scoring code parity",
+    "Independent assistance/external-model policies",
+    "Kaggle CUDA execution"
+  ]
+}

@@ -17,7 +17,9 @@ def sha256(path: str | Path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def binary_matrix(values, *, name: str = "labels", rows: int | None = None) -> np.ndarray:
+def binary_matrix(
+    values, *, name: str = "labels", rows: int | None = None
+) -> np.ndarray:
     """Reject booleans, floats, ragged arrays, empty data and nonbinary values."""
     try:
         matrix = np.asarray(values, dtype=object)
@@ -28,7 +30,9 @@ def binary_matrix(values, *, name: str = "labels", rows: int | None = None) -> n
     if rows is not None and len(matrix) != rows:
         raise ValueError(f"{name}: expected {rows} rows, got {len(matrix)}")
     for value in matrix.flat:
-        if isinstance(value, (bool, np.bool_)) or not isinstance(value, (int, np.integer)):
+        if isinstance(value, (bool, np.bool_)) or not isinstance(
+            value, (int, np.integer)
+        ):
             raise ValueError(f"{name} must contain integers, excluding booleans")
         if value not in (0, 1):
             raise ValueError(f"{name} must contain only 0 and 1")
@@ -45,7 +49,9 @@ def parse_labels(values) -> np.ndarray:
         if not isinstance(labels, list) or len(labels) != len(CULTURES):
             raise ValueError(f"Label row {row} must be a JSON list of five integers")
         if any(type(x) is not int or x not in (0, 1) for x in labels):
-            raise ValueError(f"Label row {row} must contain binary integers, excluding booleans")
+            raise ValueError(
+                f"Label row {row} must contain binary integers, excluding booleans"
+            )
         parsed.append(labels)
     return binary_matrix(parsed)
 
@@ -66,7 +72,9 @@ def read_frame(path_or_buffer) -> pd.DataFrame:
     try:
         for row in reader:
             if len(row) != len(COLUMNS):
-                raise ValueError(f"CSV record ending at line {reader.line_num} must have exactly two fields")
+                raise ValueError(
+                    f"CSV record ending at line {reader.line_num} must have exactly two fields"
+                )
             rows.append(row)
     except csv.Error as exc:
         raise ValueError("Malformed CSV syntax") from exc
@@ -86,6 +94,7 @@ def load_train(path: str | Path) -> tuple[pd.DataFrame, np.ndarray]:
 def load_test(path: str | Path) -> pd.DataFrame:
     frame = read_frame(path)
     if (frame["Labels"] != "").any():
-        raise ValueError("Test Labels must be blank; they must never be treated as zeros")
+        raise ValueError(
+            "Test Labels must be blank; they must never be treated as zeros"
+        )
     return frame
-

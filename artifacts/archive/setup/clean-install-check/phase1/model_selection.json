@@ -1,0 +1,63 @@
+{
+  "method": "tfidf_word_char_lr",
+  "selected_at_utc": "2026-12-05T13:01:50.643893+00:00",
+  "split": "group_iterative_holdout_seed42",
+  "criterion": "Largest holdout Macro F1; ties use listed order",
+  "candidates": [
+    "constant_0",
+    "constant_1",
+    "tfidf_word_char_lr"
+  ],
+  "config": {
+    "word": {
+      "analyzer": "word",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2,
+      "max_df": 1.0,
+      "max_features": 30000,
+      "sublinear_tf": true,
+      "lowercase": true,
+      "strip_accents": null,
+      "norm": "l2",
+      "use_idf": true,
+      "smooth_idf": true,
+      "binary": false,
+      "token_pattern": "(?u)\\b\\w\\w+\\b"
+    },
+    "char": {
+      "analyzer": "char_wb",
+      "ngram_range": [
+        3,
+        5
+      ],
+      "min_df": 2,
+      "max_df": 1.0,
+      "max_features": 50000,
+      "sublinear_tf": true,
+      "lowercase": true,
+      "strip_accents": null,
+      "norm": "l2",
+      "use_idf": true,
+      "smooth_idf": true,
+      "binary": false
+    },
+    "logistic_regression": {
+      "C": 1.0,
+      "solver": "liblinear",
+      "max_iter": 1000,
+      "tol": 0.0001,
+      "fit_intercept": true,
+      "class_weight": null,
+      "random_state": 42
+    },
+    "threshold": 0.5,
+    "description": "Independent binary LR outputs; concatenated word and character TF-IDF; no tuning"
+  },
+  "threshold_tuning": false,
+  "holdout_score_role": "Selection score; no independent post-selection performance estimate",
+  "scope": "Phase 1 baseline candidate, to be reassessed using train-only evidence in Phase 2",
+  "refit": "Fit fresh feature union and five classifiers on all 1,000 labeled rows; transfer fixed 0.5 thresholds unchanged"
+}

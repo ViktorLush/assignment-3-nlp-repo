@@ -1,0 +1,127 @@
+[
+  {
+    "method": "constant_0",
+    "status": "completed",
+    "split": "group_iterative_holdout_seed42",
+    "config": {
+      "value": 0,
+      "learned_parameters": 0
+    },
+    "metric": {
+      "macro_f1": 0.332668148115553,
+      "per_culture": {
+        "Ethiopia": 0.33222591362126247,
+        "India": 0.3344370860927152,
+        "Italy": 0.33222591362126247,
+        "Nigeria": 0.33222591362126247,
+        "Russia": 0.33222591362126247
+      }
+    },
+    "seconds": 0.002670709043741226
+  },
+  {
+    "method": "constant_1",
+    "status": "completed",
+    "split": "group_iterative_holdout_seed42",
+    "config": {
+      "value": 1,
+      "learned_parameters": 0
+    },
+    "metric": {
+      "macro_f1": 0.3339948515984247,
+      "per_culture": {
+        "Ethiopia": 0.3344370860927152,
+        "India": 0.33222591362126247,
+        "Italy": 0.3344370860927152,
+        "Nigeria": 0.3344370860927152,
+        "Russia": 0.3344370860927152
+      }
+    },
+    "seconds": 0.0022283330326899886
+  },
+  {
+    "method": "tfidf_word_char_lr",
+    "status": "completed",
+    "split": "group_iterative_holdout_seed42",
+    "config": {
+      "word": {
+        "analyzer": "word",
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_df": 1.0,
+        "max_features": 30000,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "strip_accents": null,
+        "norm": "l2",
+        "use_idf": true,
+        "smooth_idf": true,
+        "binary": false,
+        "token_pattern": "(?u)\\b\\w\\w+\\b"
+      },
+      "char": {
+        "analyzer": "char_wb",
+        "ngram_range": [
+          3,
+          5
+        ],
+        "min_df": 2,
+        "max_df": 1.0,
+        "max_features": 50000,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "strip_accents": null,
+        "norm": "l2",
+        "use_idf": true,
+        "smooth_idf": true,
+        "binary": false
+      },
+      "logistic_regression": {
+        "C": 1.0,
+        "solver": "liblinear",
+        "max_iter": 1000,
+        "tol": 0.0001,
+        "fit_intercept": true,
+        "class_weight": null,
+        "random_state": 42
+      },
+      "threshold": 0.5,
+      "description": "Independent binary LR outputs; concatenated word and character TF-IDF; no tuning"
+    },
+    "metric": {
+      "macro_f1": 0.6522229320637309,
+      "per_culture": {
+        "Ethiopia": 0.6359147415696881,
+        "India": 0.6464511334076551,
+        "Italy": 0.6255309635591326,
+        "Nigeria": 0.6716336633663367,
+        "Russia": 0.6815841584158416
+      }
+    },
+    "seconds": 0.10306229197885841,
+    "feature_counts": {
+      "word": 3317,
+      "char": 14316
+    },
+    "optimizer_iterations": [
+      [
+        4
+      ],
+      [
+        4
+      ],
+      [
+        4
+      ],
+      [
+        4
+      ],
+      [
+        4
+      ]
+    ]
+  }
+]

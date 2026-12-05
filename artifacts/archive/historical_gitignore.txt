@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+.cache/
+artifacts/clean-install-check/
+artifacts/phase2/cache/checkpoint/
+

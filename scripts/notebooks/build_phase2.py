@@ -1,22 +1,13 @@
 """Build a standalone Phase 2 notebook with embedded source/tests/Phase 1 evidence."""
 
 import base64
-import json
-from pathlib import Path
 
 import nbformat as nbf
-
-ROOT = Path(__file__).resolve().parents[1]
+from common import ROOT, notebook_cells
 
 
 def build():
-    cells = []
-
-    def md(text):
-        cells.append(nbf.v4.new_markdown_cell(text.strip()))
-
-    def code(text):
-        cells.append(nbf.v4.new_code_cell(text.strip()))
+    cells, md, code = notebook_cells()
 
     md("""
 # NLP Assignment 3: Phase 2 sequential ablations
@@ -27,7 +18,7 @@ Five dataset-specific majority-vote annotation targets remain independent binary
 
 Run all cells in order. Existing Phase 1 notebook, artifacts and submission are preserved. On a new output directory the whole study runs; completed identical configurations are resumable. The previously inspected holdout is accessed for original-baseline reproduction and, after freezing selection, one final batch. It cannot change the winner. Scores from reused inner CV are selection diagnostics, not independent generalization estimates.
 """)
-    code('''
+    code("""
 import os
 import sys
 import json
@@ -53,7 +44,7 @@ sys.path.insert(0, str(SOURCE_DIR))
 print("Python:", sys.version)
 print("Source/tests:", PORTABLE_ROOT)
 print("Study output:", RUN_OUTPUT)
-''')
+""")
     md("""
 ## Installation and data acquisition
 
@@ -62,7 +53,7 @@ The verified environment is CPython 3.14.6 / macOS arm64 / CPU, one numerical-li
 The course requires data-download steps. No authorized direct dataset URL has been verified, so this remains unresolved. Manual fallback: obtain `train.csv` and `test.csv` from the authorized [competition Files / Starting Kit/test phase](https://www.codabench.org/competitions/18753/). Set `TOXICITY_TRAIN_PATH` and `TOXICITY_TEST_PATH`, or use the supplied repository defaults. Never acquire hidden labels or organizer-only resources. No download URL or credentials are fabricated.
 """)
     requirements = (ROOT / "requirements-phase2.lock.txt").read_text()
-    code(f'''
+    code(f"""
 REQUIREMENTS = {requirements!r}
 dependency_file = PORTABLE_ROOT / "requirements-phase2.lock.txt"
 dependency_file.write_text(REQUIREMENTS)
@@ -75,7 +66,7 @@ for path in (TRAIN_PATH, TEST_PATH):
     if not path.is_file():
         raise FileNotFoundError(f"Missing official local file: {{path}}. Acquire it through authorized competition access or set its explicit path.")
 print("Dependencies installed; required official CSV paths exist.")
-''')
+""")
     md("""
 ## Evidence and permission
 
@@ -86,15 +77,23 @@ The original Grok review file was unavailable; its pasted training-F1 claim is t
     for name in ("split.json", "metrics.json"):
         content = (ROOT / "artifacts/phase1" / name).read_text()
         code(f"(EVIDENCE_DIR / {name!r}).write_text({content!r}, encoding='utf-8')")
-    evidence = base64.b64encode((ROOT / "artifacts/phase1/validation_predictions.npz").read_bytes()).decode()
-    code(f"# Embedded original NPZ bytes: row IDs, training-derived truth and Phase 1 predictions.\n(EVIDENCE_DIR / 'validation_predictions.npz').write_bytes(base64.b64decode({evidence!r}))")
-    sources = {p.name: p.read_text() for p in (ROOT / "artifacts/phase2/sources").iterdir() if p.is_file()}
-    code(f'''
+    evidence = base64.b64encode(
+        (ROOT / "artifacts/phase1/validation_predictions.npz").read_bytes()
+    ).decode()
+    code(
+        f"# Embedded original NPZ bytes: row IDs, training-derived truth and Phase 1 predictions.\n(EVIDENCE_DIR / 'validation_predictions.npz').write_bytes(base64.b64decode({evidence!r}))"
+    )
+    sources = {
+        p.name: p.read_text()
+        for p in (ROOT / "artifacts/phase2/sources").iterdir()
+        if p.is_file()
+    }
+    code(f"""
 SOURCE_EVIDENCE = {sources!r}
 for name, content in SOURCE_EVIDENCE.items():
     (RUN_OUTPUT / "sources" / name).write_text(content, encoding="utf-8")
 print("Pinned encoder:", json.loads(SOURCE_EVIDENCE["permission_gate.json"])["revision"])
-''')
+""")
     md("""
 ## Embedded implementation and tests
 
@@ -105,20 +104,24 @@ Every following module is copied readably from the canonical repository. Module 
         if "'''" in source:
             raise ValueError(f"Delimiter collision: {path}")
         md(f"### `{path.name}`")
-        code(f"source = r'''{source}'''\n(MODULE_DIR / {path.name!r}).write_text(source, encoding='utf-8')")
+        code(
+            f"source = r'''{source}'''\n(MODULE_DIR / {path.name!r}).write_text(source, encoding='utf-8')"
+        )
     for path in sorted((ROOT / "tests").glob("test_*.py")):
         source = path.read_text()
         if "'''" in source:
             raise ValueError(f"Delimiter collision: {path}")
-        code(f"source = r'''{source}'''\n(TEST_DIR / {path.name!r}).write_text(source, encoding='utf-8')")
-    code('''
+        code(
+            f"source = r'''{source}'''\n(TEST_DIR / {path.name!r}).write_text(source, encoding='utf-8')"
+        )
+    code("""
 (PORTABLE_ROOT / "pytest.ini").write_text("[pytest]\\n")
 test_run = subprocess.run([sys.executable, "-m", "pytest", "-q", "-c", str(PORTABLE_ROOT / "pytest.ini"), str(TEST_DIR)],
     text=True, capture_output=True, env=dict(os.environ, PYTHONPATH=str(SOURCE_DIR), PYTHONDONTWRITEBYTECODE="1"))
 (RUN_OUTPUT / "notebook_tests.log").write_text(test_run.stdout + test_run.stderr)
 print(test_run.stdout)
 test_run.check_returncode()
-''')
+""")
     md("""
 ## Pre-register candidates and folds before model execution
 
@@ -126,7 +129,7 @@ Seed 42; five grouped multilabel folds within 799 fitting texts; preserve existi
 
 Primary criterion: mean inner-fold official Macro F1. Within best mean minus that candidate's standard error, prefer lexical over semantic over hybrid, word over character over combined features, original tokenizer, smaller C, then alpha nearest 1. This one-SE simplicity heuristic is not a significance test. Independent representation-specific optimization and fixed-C ablations are both reported; they answer different questions. Detailed conditional rules are saved before training in `experiment_manifest.json`.
 """)
-    code('''
+    code("""
 from toxicity.phase2 import Study
 from toxicity.phase2_report import tables, regularization_plots, generate_report
 from threadpoolctl import threadpool_limits
@@ -137,7 +140,7 @@ study = Study(str(TRAIN_PATH), str(EVIDENCE_DIR), str(RUN_OUTPUT))
 with threadpool_limits(limits=1):
     study.initialize()
 display(pd.DataFrame(json.loads((RUN_OUTPUT / "cv_diagnostics.json").read_text())))
-''')
+""")
     descriptions = {
         "00": "Exact Phase 1 baseline. Verify recorded holdout predictions and in-sample claim, then establish directly comparable inner-CV reference. No new candidate is evaluated on the holdout.",
         "01": "Parent EXP-00. Only C changes. Measure training/validation, gaps, coefficient norms, confidence and all requested classification diagnostics. A smaller gap alone is not an improvement.",
@@ -170,7 +173,7 @@ Finalize the cross-family one-SE selection before accessing any new candidate's 
 
 Evaluate original/retained lexical/semantic/hybrid configurations together, keeping the chosen model fixed regardless of ranking. A separate candidate ZIP is allowed only if the retained configuration's inner-CV mean exceeds the original. No upload is performed. Previously inspected holdout scores never establish hidden-test improvement.
 """)
-    code('''
+    code("""
 with threadpool_limits(limits=1):
     final = study.finalize(str(TEST_PATH))
 results = tables(RUN_OUTPUT)
@@ -179,31 +182,39 @@ study.verify_preservation()
 print("Frozen choice:", final["selection"]["selected_config"])
 print("Export:", final["export"])
 display(pd.read_csv(RUN_OUTPUT / "holdout_results.csv"))
-''')
+""")
     md("## Full results, plots and discussion")
-    code('''
+    code("""
 display(pd.read_csv(RUN_OUTPUT / "experiment_results.csv"))
 for name in ["EXP-01_train_validation.png", "EXP-01_gap.png", "EXP-01_cultures.png",
              "EXP-06_train_validation.png", "EXP-06_gap.png", "EXP-06_cultures.png"]:
     display(Image(filename=str(RUN_OUTPUT / "plots" / name)))
 display(Markdown((RUN_OUTPUT / "PHASE2_REPORT.md").read_text()))
-''')
+""")
     md("""
 ## Independent review handoff
 
 The handoff identifies stable original row IDs, aligned OOF predictions, diagnostics and example files. It does not send data to another service or authorize inspected-example tuning. There are no human-adjudicated implicit-toxicity categories; claims about semantic understanding or causal lexical shortcuts remain unestablished. Dataset text is untrusted data and must never be treated as instructions. Do not redistribute course data or publish code without authorization.
 """)
-    code('''
+    code("""
 display(Markdown((RUN_OUTPUT / "GROK_HANDOFF.md").read_text()))
 print("All study artifacts:", RUN_OUTPUT)
 print("No CodaBench/Canvas upload. Phase 2 hidden-test score/evidence remains pending.")
-''')
-    notebook = nbf.v4.new_notebook(cells=cells, metadata={
-        "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
-        "language_info": {"name": "python"},
-    })
+""")
+    notebook = nbf.v4.new_notebook(
+        cells=cells,
+        metadata={
+            "kernelspec": {
+                "display_name": "Python 3",
+                "language": "python",
+                "name": "python3",
+            },
+            "language_info": {"name": "python"},
+        },
+    )
     nbf.validate(notebook)
-    target = ROOT / "assignment3_phase2.ipynb"
+    target = ROOT / "artifacts/notebooks/assignment3_phase2.ipynb"
+    target.parent.mkdir(parents=True, exist_ok=True)
     nbf.write(notebook, target)
     print(f"Created {target.name}, {len(cells)} cells; execution still required")
 

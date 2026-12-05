@@ -38,3 +38,8 @@ artifacts/clean-install-check/
 # Weight files outside the cache directories
 *.safetensors
 pytorch_model.bin
+artifacts/phase3/cache/
+
+# Phase 4 downloaded paper/source cache; provenance and hashes are tracked separately.
+artifacts/phase4/sources/
+artifacts/phase4/cache/

@@ -1,0 +1,112 @@
+{
+  "status": "completed",
+  "selection": {
+    "selected_config": "qwen-hybrid-C0.3-a1",
+    "config": {
+      "kind": "hybrid",
+      "C": 0.3,
+      "alpha": 1.0,
+      "encoder": {
+        "model_id": "Qwen/Qwen3-Embedding-0.6B",
+        "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "license": "apache-2.0"
+      }
+    },
+    "cv_mean_f1": 0.6868862286661702,
+    "cv_std_f1": 0.024088870525621954,
+    "frozen_at_utc": "2026-12-05T16:01:10.089867+00:00",
+    "fingerprints": {
+      "train": "183ae70b5600a97dfe2a783bd1287c293e88680e06fefd0632bbf878e0739748",
+      "test": "5f659c69a4adf7cced8c3d3d34cffd36e8df4650d72ac70536241c61454b616f"
+    },
+    "authorization": "Owner requested submission from the best completed model after stopping further local experiments.",
+    "scope": "Completed configurations only; interrupted culture-conditioned run excluded. No new CV, holdout evaluation or threshold tuning. The full Phase 3 study remains incomplete.",
+    "cultures": [
+      "Ethiopia",
+      "India",
+      "Italy",
+      "Nigeria",
+      "Russia"
+    ],
+    "threshold": 0.5
+  },
+  "command": [
+    "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python",
+    "scripts/make_submission.py"
+  ],
+  "started_at_utc": "2026-12-05T16:01:10.090070+00:00",
+  "output": "artifacts/submission_best.zip",
+  "versions": {
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1"
+  },
+  "source_sha256": {
+    "src/toxicity/metrics.py": "a0858487ae0a9b2a355fceb7bcbe800333b0817c025e012f5fdaeba0eb5b4aac",
+    "src/toxicity/phase3_nested.py": "e7f608fb0edae524c7c0b1f3770949fc755036943f4f88ec6ea7364a816459cf",
+    "src/toxicity/models.py": "a31cba483b7d7dbaea3d32da215828f741665aad8ea97e058121dca1b00a0518",
+    "src/toxicity/phase3_report.py": "b68f5c57c1598255eac1eded8ffc5f6dbb1495ca7a7c1b1288e789ee2100b878",
+    "src/toxicity/phase1.py": "e9d381c660de6922004fdd876491f25f194265117f0eeae59ca5b0a95ea7fd5f",
+    "src/toxicity/linear.py": "af6fb0d9f2651c022d4cd0242c8dcefd6894590a073f67058318c85aae8437ba",
+    "src/toxicity/exploration.py": "ce77bd9a40fd525ed5779b7b2f956044efcb517cf9a01f299f4e5e5f81e46348",
+    "src/toxicity/submission.py": "eed97bfd62a1f5eaa8dc78db33dacddae6bc1e132a62051662c64afccc49618c",
+    "src/toxicity/phase3_final.py": "6c0f91a782a8f09d459b74078a6d21ad9a584d6f8f480882a108a370a33d2df2",
+    "src/toxicity/preservation.py": "e9fe852a7b25a17a9c5eabea8b6fc3afcec0476409a14d3b7c4eb36aaab55336",
+    "src/toxicity/phase2_final.py": "4fe90f6f800edf622fb99dadd71ddddcc30e0fc4777b612caed016891ac9052b",
+    "src/toxicity/__init__.py": "8010c2673fde0c0528ad2f7d8d7795f5fa65444ec135e032e560238920b91024",
+    "src/toxicity/phase2_report.py": "9380420b9c95658af8fa810ea588d2a74e133156f71998335474ac4a8eac039f",
+    "src/toxicity/export.py": "99b488c111b6fabca3c070f2c1ebf0dcbedc287aee377f984de38d94a23c069c",
+    "src/toxicity/runtime.py": "528600ab5293a50bcad740b89d1b8a200e184ec14ca5ed26bf0377cda046c00d",
+    "src/toxicity/phase2_core.py": "686e78c92f1c84dcad7ac31bb3c1f4f7acc6ddb41810f68de6e062c71b769d1b",
+    "src/toxicity/embeddings.py": "fa9fdf66850cc934548b3caadca6af3ad44551a0fcc91115ca866755daf2e440",
+    "src/toxicity/utils.py": "64611726342cd9517407bfee152548b57b3cbe1a75ac3fc5359c232496fdf03b",
+    "src/toxicity/phase3_core.py": "f245841f80a521a9396b5e697ee00ee97e4e9d671c36203ad1ca4e804ead4ecb",
+    "src/toxicity/phase2_embeddings.py": "cda6ae86844a6d5bc8e04e4e6d0431e588e4c45fe37590e1b156dbb9423def4d",
+    "src/toxicity/phase2.py": "a37c047330211e116140111ed901e62dfce4e992d41e2b854e58f9dace9fb0b0",
+    "src/toxicity/phase3.py": "4692bded2218c5bd4668f58307fcce86a467d7a6dd6ffffc0e4b576dd5de343d",
+    "src/toxicity/data.py": "1bb96ae2f47ccd67e3571af94fe84eb9a558f7704c7f622f3bc16cd18da94c50",
+    "src/toxicity/phase3_encoders.py": "e8d8e47861f4dbe65522ef681a3b7a8d0bcfebcbf191615f0d4cbd6d6d460ffe",
+    "src/toxicity/phase3_neural.py": "56e3f7242e7a7bacc7917a12f2ccaa192aa905fa41dfd28814db5d079f8f1355",
+    "src/toxicity/validation.py": "2e36db74fa76d84a82d3496837a46a12d63a5776f590cb06e6b6ee6db96cebab"
+  },
+  "finished_at_utc": "2026-12-05T16:01:32.027976+00:00",
+  "runtime_seconds": 21.936083500040695,
+  "fit_rows": 1000,
+  "model": {
+    "dimensions": 21213,
+    "trainable_parameters": 106070,
+    "versions": {
+      "torch": "2.15.0",
+      "transformers": "5.26.0",
+      "huggingface-hub": "2.6.0"
+    },
+    "encoder": {
+      "model_id": "Qwen/Qwen3-Embedding-0.6B",
+      "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "license": "apache-2.0"
+    },
+    "encoder_settings": {
+      "hypothesis": "A stronger frozen encoder improves overall classification",
+      "parent": "MiniLM C=0.3 and original TF-IDF",
+      "changed": "encoder only at C=1; C sensitivity separately",
+      "pooling": "last nonpadding token; L2 unit norm",
+      "padding_side": "left",
+      "instruction": null,
+      "max_length": 128,
+      "batch_size": 8,
+      "dtype": "float32"
+    },
+    "device": "mps",
+    "normalization": "Unit complete lexical block; unit embedding block times alpha; sparse concatenation"
+  },
+  "verification": {
+    "member": "submission.csv",
+    "rows": 1000,
+    "shape": [
+      1000,
+      5
+    ],
+    "exact_text_sequence": true,
+    "sha256": "4cd14317f3294977fe7a63ff70bf7b57bafb3c03643e6b3edb5018c3145a3fd0"
+  },
+  "upload_status": "not uploaded"
+}

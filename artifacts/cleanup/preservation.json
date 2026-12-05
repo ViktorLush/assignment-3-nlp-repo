@@ -1,0 +1,20 @@
+{
+  "prior_results": {
+    "files_checked": 441,
+    "verified": true,
+    "unchanged_in_place": 441,
+    "archived_before_refactor": 0
+  },
+  "phase3": {
+    "files_checked": 261,
+    "verified": true,
+    "unchanged_in_place": 214,
+    "archived_before_refactor": 47
+  },
+  "phase2": {
+    "files_checked": 32,
+    "verified": true,
+    "unchanged_in_place": 24,
+    "archived_before_refactor": 8
+  }
+}

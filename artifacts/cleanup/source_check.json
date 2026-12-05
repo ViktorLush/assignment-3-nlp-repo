@@ -1,0 +1,8 @@
+{
+  "competition_api": "https://www.codabench.org/api/competitions/18753/",
+  "current_public_metadata_retrieved": true,
+  "public_scoring_program_available": false,
+  "official_notebook_template": "Colab retrieval still exposes sign-in only",
+  "metadata_sha256": "a4b270f6e438bd1a867d673d4fc44174750912275ba1ae5cd5ded98296d5420a",
+  "zip_contract_present": true
+}

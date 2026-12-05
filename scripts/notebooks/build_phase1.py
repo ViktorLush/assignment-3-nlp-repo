@@ -1,24 +1,16 @@
 """Generate a portable Phase 1 notebook from the canonical source and tests.
 
-No experiment is run by this builder. Execute with scripts/execute_notebook.py.
+No experiment is run by this builder. Execute with scripts/notebooks/execute.py.
 """
 
 import json
-from pathlib import Path
 
 import nbformat as nbf
-
-ROOT = Path(__file__).resolve().parents[1]
+from common import ROOT, notebook_cells
 
 
 def build() -> None:
-    cells = []
-
-    def markdown(text):
-        cells.append(nbf.v4.new_markdown_cell(text.strip()))
-
-    def code(text):
-        cells.append(nbf.v4.new_code_cell(text.strip()))
+    cells, markdown, code = notebook_cells()
 
     markdown("""
 # NLP Assignment 3: Toxicity Classification Across Cultures
@@ -38,7 +30,7 @@ Run all cells in order. The notebook embeds the same readable Python modules and
 
 The verified environment is CPython 3.14.6 / macOS arm64 / CPU with one numerical-library thread. Other Python versions, operating systems and Colab runtimes have not been verified. A complete clean installation, tests and fresh-kernel notebook execution are verified separately in the repository logs. Those external checks should not be inferred solely from this notebook's text.
 """)
-    code('''
+    code("""
 import os
 import sys
 import json
@@ -61,9 +53,9 @@ sys.path.insert(0, str(PORTABLE_SRC))
 print("Python:", sys.version)
 print("Embedded code directory:", PORTABLE_ROOT)
 print("Artifacts:", ARTIFACT_DIR)
-''')
+""")
     requirements = (ROOT / "requirements.lock.txt").read_text()
-    code(f'''
+    code(f"""
 REQUIREMENTS = {requirements!r}
 requirements_path = PORTABLE_ROOT / "requirements.lock.txt"
 requirements_path.write_text(REQUIREMENTS, encoding="utf-8")
@@ -75,7 +67,7 @@ installation = subprocess.run(
 (ARTIFACT_DIR / "notebook_install.log").write_text(installation.stdout + installation.stderr)
 installation.check_returncode()
 print("Dependency installation completed; full output in notebook_install.log")
-''')
+""")
     markdown("""
 ## Authoritative sources and unresolved requirements
 
@@ -90,13 +82,13 @@ The phase schedule is a platform window, not a confirmed course deadline. The Ov
 - [Official template, still unavailable](https://colab.research.google.com/drive/1ttPT6X4K0ovgbzmNjlcEiprkj1LaBuF2)
 """)
     review = json.loads((ROOT / "artifacts/sources/source_review.json").read_text())
-    code(f'''
+    code(f"""
 SOURCE_REVIEW = {review!r}
 print("Source check date:", SOURCE_REVIEW["checked_on"])
 print("Remaining blockers:")
 for issue in SOURCE_REVIEW["remaining_blockers"]:
     print("-", issue)
-''')
+""")
     markdown("""
 ## Data acquisition and local paths
 
@@ -104,7 +96,7 @@ The course requires data-download code. No working authorized direct file URL ha
 
 **Manual acquisition fallback:** sign in to the competition using your authorized account; obtain `train.csv` from Files / Starting Kit, `test.csv` from the test phase, and the all-one/all-zero sample CSVs from Files. Do not obtain organizer-only files or hidden labels. Retain the supplied files unchanged at the default paths below, or set the four path environment variables before running this cell. No data are sent to any external model service.
 """)
-    code('''
+    code("""
 DATA_DIR = Path(os.environ.get("TOXICITY_DATA_DIR", str(WORK_DIR / "data")))
 TRAIN_PATH = Path(os.environ.get("TOXICITY_TRAIN_PATH", str(DATA_DIR / "public_data/train.csv")))
 TEST_PATH = Path(os.environ.get("TOXICITY_TEST_PATH", str(DATA_DIR / "test.csv")))
@@ -114,7 +106,7 @@ for path in [TRAIN_PATH, TEST_PATH, SAMPLE_ONES_PATH, SAMPLE_ZEROS_PATH]:
     if not path.is_file():
         raise FileNotFoundError(f"Missing {path}. Acquire it from the authorized competition Files / Starting Kit or configure its explicit local path.")
 print("All four required local CSV files are available.")
-''')
+""")
     markdown("""
 ## Embedded implementation
 
@@ -127,7 +119,9 @@ The baseline's TF-IDF features concatenate word unigrams/bigrams and character-w
         source = path.read_text()
         if "'''" in source:
             raise ValueError(f"Raw source delimiter collision in {path}")
-        code(f"source = r'''{source}'''\n(MODULE_DIR / {path.name!r}).write_text(source, encoding='utf-8')")
+        code(
+            f"source = r'''{source}'''\n(MODULE_DIR / {path.name!r}).write_text(source, encoding='utf-8')"
+        )
     markdown("""
 ## Contract and metric tests
 
@@ -137,8 +131,10 @@ The embedded tests cover correct/wrong/constant/absent-class scoring, explicit c
         source = path.read_text()
         if "'''" in source:
             raise ValueError(f"Raw source delimiter collision in {path}")
-        code(f"source = r'''{source}'''\n(TEST_DIR / {path.name!r}).write_text(source, encoding='utf-8')")
-    code('''
+        code(
+            f"source = r'''{source}'''\n(TEST_DIR / {path.name!r}).write_text(source, encoding='utf-8')"
+        )
+    code("""
 (PORTABLE_ROOT / "pytest.ini").write_text("[pytest]\\n", encoding="utf-8")
 test_env = dict(os.environ, PYTHONPATH=str(PORTABLE_SRC), PYTHONDONTWRITEBYTECODE="1")
 test_run = subprocess.run(
@@ -148,7 +144,7 @@ test_run = subprocess.run(
 (ARTIFACT_DIR / "notebook_tests.log").write_text(test_run.stdout + test_run.stderr)
 print(test_run.stdout)
 test_run.check_returncode()
-''')
+""")
     markdown("""
 ## Shared validation protocol and experiment execution
 
@@ -158,7 +154,7 @@ Seed-42 iterative multilabel stratification allocates approximately 20% of group
 
 Model selection uses holdout Macro F1. The selected candidate is recorded before full-training-data refit and one test-inference call. Its 0.5 thresholds transfer unchanged. Consequently the reported holdout result is a **selection score**, not an independent post-selection performance estimate. The Phase 1 archive is provisional; there is no hidden-test score.
 """)
-    code('''
+    code("""
 from argparse import Namespace
 from threadpoolctl import threadpool_limits
 from toxicity.phase1 import run
@@ -171,9 +167,9 @@ args = Namespace(
 with threadpool_limits(limits=1):
     actual_run = run(args)
 assert actual_run["status"] == "completed"
-''')
+""")
     markdown("## Measured training-data audit and exploration")
-    code('''
+    code("""
 import pandas as pd
 from IPython.display import display, Image, Markdown
 from toxicity.data import CULTURES
@@ -196,13 +192,13 @@ print("All agree:", eda["all_labels_agree"], "Disagree:", eda["labels_disagree"]
 display(pd.DataFrame(eda["near_duplicates"]["pairs"]))
 display(pd.DataFrame.from_dict(eda["near_duplicates"]["pairs_by_threshold"], orient="index", columns=["pair count"]))
 display(Image(filename=str(RUN_DIR / "train_eda.png")))
-''')
+""")
     markdown("""
 The training targets each have 500 positives and 500 negatives; 666/1,000 rows contain annotation disagreement. Co-occurrence and positive Pearson correlations suggest shared predictive structure, while disagreement motivates keeping five binary outputs. These are dataset observations; they do not justify claims about entire national populations.
 
 Train lengths are short (36–254 characters and 6–47 whitespace-separated words), which supports this inexpensive lexical baseline. Test length statistics are recorded only to reproduce the initial integrity audit; they are not used to select features. No semantic near-duplicate review has been performed.
 """)
-    code('''
+    code("""
 diagnostics = read_result("split_diagnostics.json")
 display(pd.DataFrame({
     name: {"rows": part["rows"], "groups": part["groups"], **part["positive_counts"]}
@@ -212,9 +208,9 @@ display(pd.DataFrame({name: part["label_combination_counts"]
                       for name, part in diagnostics["partitions"].items()}).fillna(0).astype(int))
 print("Group overlap:", diagnostics["group_overlap"])
 print("Combinations absent from validation:", diagnostics["combinations_absent_in_validation"])
-''')
+""")
     markdown("## Measured local holdout results")
-    code('''
+    code("""
 metrics = read_result("metrics.json")
 local_table = pd.DataFrame([
     {"method": r["method"], "evaluation": r["split"],
@@ -232,22 +228,22 @@ display(Markdown(
     "cannot be split exactly in half. No parameter or threshold search was run."
 ))
 display(pd.DataFrame([r["config"] for r in metrics if r["method"] == "tfidf_word_char_lr"]).T)
-''')
+""")
     markdown("""
 ## Supplied competition references (not our experiments)
 
 The following numbers were transcribed from the assignment's November 29, 2026 leaderboard snapshot. They are hidden-test scores, not validation estimates. This notebook does not reproduce those systems or establish improvement over the strongest supplied reference.
 """)
-    code('''
+    code("""
 references = pd.DataFrame([
     ["baseline-mbert", 1074129, .6627, .6539, .6789, .6787, .6360, .6658],
     ["baseline-llm", 1074133, .4400, .3638, .5498, .3909, .3391, .5565],
     ["baseline-ones", 1074134, .3333, .3333, .3333, .3333, .3333, .3333],
 ], columns=["reference", "submission ID", "Macro F1", *CULTURES])
 display(references)
-''')
+""")
     markdown("## Discussion of validation errors and limitations")
-    code('''
+    code("""
 errors = read_result("validation_errors.json")
 error_rows = []
 for culture, matrix in errors["confusion_matrices"].items():
@@ -269,14 +265,14 @@ display(Markdown(
     "it does not establish semantic causes. The agreement-slice comparison is exploratory "
     "and uses differently composed subsets, so it is not evidence that disagreement causes errors."
 ))
-''')
+""")
     markdown("""
 The lexical classifier substantially exceeds the constants on this split. It can learn associations in local wording, but this experiment does not isolate whether context, negation, implicit hostility or other phenomena explain its mistakes. No semantic error categories have been manually reviewed. The aggregate slice results suggest useful cases to inspect in Phase 2.
 
 Limitations: 1,000 labeled rows, one holdout, rare combinations, lexical-only duplicate detection, selection optimism, no independent uncertainty estimate, no official scoring-code parity, and no hidden-test evidence. Neither local F1 nor the near-duplicate analysis establishes generalization across cultures or populations. No unsuccessful model experiment has been omitted: two constants and the fixed TF-IDF/LR candidate are the complete Phase 1 list. Dependency/network limitations are recorded in the source review and execution logs.
 """)
     markdown("## Export verification and competition evidence")
-    code('''
+    code("""
 from toxicity.data import load_test
 from toxicity.export import validate_submission
 
@@ -285,7 +281,7 @@ display(export_check)
 display(read_result("model_selection.json"))
 print("ZIP member: submission.csv; all 1,000 raw texts/order preserved; 1,000 valid five-integer vectors.")
 print("Not uploaded to CodaBench or Canvas. Evaluated submission ID/link/screenshot and test score: PENDING.")
-''')
+""")
     markdown("""
 ## Phase 2 recommendations
 
@@ -295,16 +291,23 @@ print("Not uploaded to CodaBench or Canvas. Evaluated submission ID/link/screens
 
 This notebook remains a Phase 1 artifact, with final course requirements pending as listed above.
 """)
-    notebook = nbf.v4.new_notebook(cells=cells, metadata={
-        "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
-        "language_info": {"name": "python"},
-    })
+    notebook = nbf.v4.new_notebook(
+        cells=cells,
+        metadata={
+            "kernelspec": {
+                "display_name": "Python 3",
+                "language": "python",
+                "name": "python3",
+            },
+            "language_info": {"name": "python"},
+        },
+    )
     nbf.validate(notebook)
-    target = ROOT / "assignment3_phase1.ipynb"
+    target = ROOT / "artifacts/notebooks/assignment3_phase1.ipynb"
+    target.parent.mkdir(parents=True, exist_ok=True)
     nbf.write(notebook, target)
     print(f"Created {target.name} with {len(cells)} cells; execution still required")
 
 
 if __name__ == "__main__":
     build()
-

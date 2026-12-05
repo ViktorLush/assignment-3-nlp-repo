@@ -1,0 +1,75 @@
+{
+  "fingerprints": {
+    "train": "183ae70b5600a97dfe2a783bd1287c293e88680e06fefd0632bbf878e0739748",
+    "test": "5f659c69a4adf7cced8c3d3d34cffd36e8df4650d72ac70536241c61454b616f"
+  },
+  "expected_fingerprints": {
+    "train": "183ae70b5600a97dfe2a783bd1287c293e88680e06fefd0632bbf878e0739748",
+    "test": "5f659c69a4adf7cced8c3d3d34cffd36e8df4650d72ac70536241c61454b616f"
+  },
+  "initial_audit_checks": {
+    "fingerprints": true,
+    "train_shape": true,
+    "test_shape": true,
+    "positive_counts": true,
+    "combinations": true,
+    "positive_labels_per_text": true,
+    "agreement": true,
+    "train_lengths": true,
+    "train_word_lengths": true,
+    "train_correlations": true,
+    "test_lengths": true
+  },
+  "all_initial_checks_match": true,
+  "train_shape": [
+    1000,
+    2
+  ],
+  "test_shape": [
+    1000,
+    2
+  ],
+  "blank_texts": {
+    "train": 0,
+    "test": 0
+  },
+  "exact_duplicates": {
+    "train": 0,
+    "test": 0
+  },
+  "exact_train_test_overlap": 0,
+  "test_blank_labels": true,
+  "test_lengths_integrity_only": {
+    "characters": {
+      "min": 36,
+      "median": 115.0,
+      "max": 245,
+      "mean": 122.278,
+      "p05": 70.0,
+      "p95": 196.0
+    },
+    "whitespace_words": {
+      "min": 6,
+      "median": 21.0,
+      "max": 44,
+      "mean": 22.022,
+      "p05": 12.0,
+      "p95": 35.0
+    }
+  },
+  "example_submissions": [
+    {
+      "path": "data/submission.csv",
+      "constant": 1,
+      "matches_test_order": true,
+      "sha256": "7f31a56c64a0ee0ed7c1c48090ef4f218385be4b88215b174fd37dee3018a797"
+    },
+    {
+      "path": "data/submission-2.csv",
+      "constant": 0,
+      "matches_test_order": true,
+      "sha256": "e72d3816737320855097ab1d56123b052be14986746d1396f3e10f9a11fb72cd"
+    }
+  ],
+  "test_use": "Integrity checks and one final inference call per frozen-method run only; no model selection or fitting"
+}

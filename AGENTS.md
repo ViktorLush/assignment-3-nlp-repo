@@ -125,3 +125,11 @@ Course rubric: technical report 10 (methodology 7.5, discussion 2.5), code 5 (re
 - [ ] Final prediction ZIP generated and round-trip validated. Student can submit notebook to Canvas and ZIP to CodaBench; successful competition evidence added to notebook once available.
 
 At each handoff, summarize actual changes, commands run, results with split names, remaining blockers and next action. Keep this file focused on durable rules. Put evolving decisions, experiment tables and logs in the notebook or artifacts, not in AGENTS.md. Update this file only when verified project constraints or paths change.
+
+## Current entry points after the authorized cleanup
+
+- Create the best completed-model ZIP with `python scripts/make_submission.py`; the current delivery is `artifacts/submission_best.zip`. Its frozen decision and verification live under `artifacts/submissions/best/`. Preserve the historical `artifacts/submission.zip` and `artifacts/submission_final.zip`.
+- Submission generation and cleanup must not start or resume local research experiments. Refit/inference of the already selected method is authorized by a submission request; new CV or neural training requires an explicit research request.
+- Shared helpers are in `utils.py`, `models.py`, `linear.py`, `embeddings.py`, `runtime.py`, `export.py` and `preservation.py`. Keep one implementation of each shared operation. Default console output contains major steps; checkpoint/epoch detail uses `--verbose` and structured evidence files.
+- Notebook builders and the single executor live under `scripts/notebooks/`; source-review/registration/verification tools live under `scripts/research/`. Builders write new drafts under `artifacts/notebooks/`, preserving the historical executed notebooks. Building does not establish successful full execution.
+- Pre-cleanup source is preserved in `artifacts/archive/source_before_cleanup.zip`; old setup logs are under `artifacts/archive/setup/`. The hash-checked migration map in `artifacts/cleanup/manifest.json` allows historical integrity checks to verify archived source and unchanged research evidence without rewriting original experiment manifests.

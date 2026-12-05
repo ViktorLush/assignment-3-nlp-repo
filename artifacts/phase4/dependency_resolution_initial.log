@@ -1,0 +1,5 @@
+error: the argument '--no-build' cannot be used with '--only-binary <ONLY_BINARY>'
+
+Usage: uv pip compile --python-version <PYTHON_VERSION> --python-platform <PYTHON_PLATFORM> --no-python-downloads --no-build --generate-hashes --no-annotate --output-file <OUTPUT_FILE> --quiet... <SRC_FILE|--group <GROUP>>
+
+For more information, try '--help'.

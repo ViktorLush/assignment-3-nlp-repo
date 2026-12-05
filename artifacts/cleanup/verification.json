@@ -1,0 +1,43 @@
+{
+  "status": "completed",
+  "prior_results": {
+    "files_checked": 441,
+    "verified": true,
+    "unchanged_in_place": 441,
+    "archived_before_refactor": 0
+  },
+  "phase2_integrity": {
+    "files_checked": 32,
+    "verified": true,
+    "unchanged_in_place": 23,
+    "archived_before_refactor": 9
+  },
+  "phase3_integrity": {
+    "files_checked": 261,
+    "verified": true,
+    "unchanged_in_place": 213,
+    "archived_before_refactor": 48
+  },
+  "submission": {
+    "member": "submission.csv",
+    "rows": 1000,
+    "shape": [
+      1000,
+      5
+    ],
+    "exact_text_sequence": true,
+    "sha256": "4cd14317f3294977fe7a63ff70bf7b57bafb3c03643e6b3edb5018c3145a3fd0"
+  },
+  "tests": "74 passed",
+  "notebook_runner_smoke": "completed",
+  "notebook_drafts": "Phase1/2 builders ran; regenerated drafts were not fully executed. Historical executed notebooks unchanged.",
+  "experiments_resumed": false,
+  "model_work": "Only frozen Qwen inference and five selected linear-head refits on all official train rows.",
+  "commands": [
+    "python scripts/make_submission.py",
+    "python -m pytest -q",
+    "python scripts/notebooks/build_phase1.py",
+    "python scripts/notebooks/build_phase2.py",
+    "python scripts/notebooks/execute.py --notebook /tmp/assignment3-notebook-runner-smoke.ipynb --workdir /tmp --log artifacts/cleanup/notebook_runner_smoke.json --timeout 30"
+  ]
+}
