@@ -44,7 +44,14 @@ def test_exact_original_feature_and_head_equivalence():
     )
     assert xf.shape[1] == dimensions["word"] + dimensions["char"]
     assert heads.estimator.get_params()["l1_ratio"] == 0
-
+    params = heads.estimator.get_params()
+    assert (
+        params["penalty"] == "l2"
+        or (
+            params["penalty"] == "deprecated"
+            and params["l1_ratio"] == 0
+        )
+    )
 
 def test_folds_reproducible_grouped_and_balanced():
     y = np.random.RandomState(9).randint(0, 2, (200, 5))
