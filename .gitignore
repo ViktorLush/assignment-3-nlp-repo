@@ -1,0 +1,40 @@
+# Local environment and Python caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# OS and editor
+.DS_Store
+.idea/
+.vscode/
+
+# Local tool caches
+.cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+credentials.json
+
+# Regenerable model caches. Hugging Face snapshots here are about 1.5 GB.
+artifacts/**/cache/checkpoint/
+artifacts/**/cache/checkpoints/
+artifacts/**/cache/embeddings/
+artifacts/**/cache/training/
+artifacts/clean-install-check/
+
+# Weight files outside the cache directories
+*.safetensors
+pytorch_model.bin

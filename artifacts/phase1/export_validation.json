@@ -1,0 +1,23 @@
+{
+  "member": "submission.csv",
+  "rows": 1000,
+  "shape": [
+    1000,
+    5
+  ],
+  "exact_text_sequence": true,
+  "sha256": "bc4cc9dcb9b51fcd63fc134181f69ae57d616d3d0732b055b7fb89ecdf5ffa0f",
+  "independent_reopen": {
+    "member": "submission.csv",
+    "rows": 1000,
+    "shape": [
+      1000,
+      5
+    ],
+    "exact_text_sequence": true,
+    "sha256": "bc4cc9dcb9b51fcd63fc134181f69ae57d616d3d0732b055b7fb89ecdf5ffa0f"
+  },
+  "method": "tfidf_word_char_lr",
+  "full_train_refit_and_inference_seconds": 0.1773154999827966,
+  "competition_submission": "Not uploaded; hidden-test score and evidence pending"
+}

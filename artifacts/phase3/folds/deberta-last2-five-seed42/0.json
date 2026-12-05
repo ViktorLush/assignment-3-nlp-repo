@@ -1,0 +1,381 @@
+{
+  "fold": 0,
+  "train": {
+    "macro_f1": 0.5823099374113951,
+    "per_culture": {
+      "Ethiopia": 0.6632212916134611,
+      "India": 0.5758689279731993,
+      "Italy": 0.6560769916636647,
+      "Nigeria": 0.344424328423937,
+      "Russia": 0.6719581473827139
+    }
+  },
+  "validation": {
+    "macro_f1": 0.559397297369993,
+    "per_culture": {
+      "Ethiopia": 0.6208791208791209,
+      "India": 0.5654520917678812,
+      "Italy": 0.6237274707862943,
+      "Nigeria": 0.33195020746887965,
+      "Russia": 0.6549775959477888
+    }
+  },
+  "training_loss_eval_mode": 0.67693385472492,
+  "validation_loss": 0.6819385834362196,
+  "selected_epoch": 5,
+  "selection_criterion": "minimum internal stopping BCE, earliest tie",
+  "stop_fit": {
+    "info": {
+      "model_class": "DebertaV2ForSequenceClassification",
+      "pooler": "ContextPooler(\n  (dense): Linear(in_features=768, out_features=768, bias=True)\n  (dropout): Dropout(p=0.0, inplace=False)\n)",
+      "dropout": "Dropout(p=0.1, inplace=False)",
+      "classifier": "Linear(in_features=768, out_features=5, bias=True)",
+      "total_parameters": 184425989,
+      "trainable_parameters": 14770181,
+      "trainable_parameter_names": {
+        "deberta.encoder.layer.10.attention.self.query_proj.weight": 589824,
+        "deberta.encoder.layer.10.attention.self.query_proj.bias": 768,
+        "deberta.encoder.layer.10.attention.self.key_proj.weight": 589824,
+        "deberta.encoder.layer.10.attention.self.key_proj.bias": 768,
+        "deberta.encoder.layer.10.attention.self.value_proj.weight": 589824,
+        "deberta.encoder.layer.10.attention.self.value_proj.bias": 768,
+        "deberta.encoder.layer.10.attention.output.dense.weight": 589824,
+        "deberta.encoder.layer.10.attention.output.dense.bias": 768,
+        "deberta.encoder.layer.10.attention.output.LayerNorm.weight": 768,
+        "deberta.encoder.layer.10.attention.output.LayerNorm.bias": 768,
+        "deberta.encoder.layer.10.intermediate.dense.weight": 2359296,
+        "deberta.encoder.layer.10.intermediate.dense.bias": 3072,
+        "deberta.encoder.layer.10.output.dense.weight": 2359296,
+        "deberta.encoder.layer.10.output.dense.bias": 768,
+        "deberta.encoder.layer.10.output.LayerNorm.weight": 768,
+        "deberta.encoder.layer.10.output.LayerNorm.bias": 768,
+        "deberta.encoder.layer.11.attention.self.query_proj.weight": 589824,
+        "deberta.encoder.layer.11.attention.self.query_proj.bias": 768,
+        "deberta.encoder.layer.11.attention.self.key_proj.weight": 589824,
+        "deberta.encoder.layer.11.attention.self.key_proj.bias": 768,
+        "deberta.encoder.layer.11.attention.self.value_proj.weight": 589824,
+        "deberta.encoder.layer.11.attention.self.value_proj.bias": 768,
+        "deberta.encoder.layer.11.attention.output.dense.weight": 589824,
+        "deberta.encoder.layer.11.attention.output.dense.bias": 768,
+        "deberta.encoder.layer.11.attention.output.LayerNorm.weight": 768,
+        "deberta.encoder.layer.11.attention.output.LayerNorm.bias": 768,
+        "deberta.encoder.layer.11.intermediate.dense.weight": 2359296,
+        "deberta.encoder.layer.11.intermediate.dense.bias": 3072,
+        "deberta.encoder.layer.11.output.dense.weight": 2359296,
+        "deberta.encoder.layer.11.output.dense.bias": 768,
+        "deberta.encoder.layer.11.output.LayerNorm.weight": 768,
+        "deberta.encoder.layer.11.output.LayerNorm.bias": 768,
+        "pooler.dense.weight": 589824,
+        "pooler.dense.bias": 768,
+        "classifier.weight": 3840,
+        "classifier.bias": 5
+      },
+      "checkpoint": {
+        "model_id": "microsoft/deberta-v3-base",
+        "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+        "license": "mit"
+      },
+      "device": "mps",
+      "dtype": "float32",
+      "seed": 42,
+      "adaptation": "last2",
+      "conditioned": false
+    },
+    "token_statistics": {
+      "max_tokens": 57,
+      "p50_tokens": 27.5,
+      "sequences": 510,
+      "token_count_per_epoch": 14866,
+      "truncated_sequences": 0
+    },
+    "curves": [
+      {
+        "epoch": 1,
+        "train_loss_dropout_on": 0.695253543994006,
+        "optimizer_steps": 32,
+        "processed_sequences": 510,
+        "processed_tokens": 14866,
+        "learning_rates_after_epoch": [
+          1.7777777777777777e-05,
+          1.7777777777777777e-05,
+          8.888888888888889e-05,
+          8.888888888888889e-05
+        ],
+        "train_seconds": 5.318713457905687,
+        "stopping_loss": 0.6930644065141678,
+        "stopping_f1": {
+          "macro_f1": 0.38185307304478283,
+          "per_culture": {
+            "Ethiopia": 0.3333333333333333,
+            "India": 0.569023569023569,
+            "Italy": 0.3333333333333333,
+            "Nigeria": 0.33678756476683935,
+            "Russia": 0.33678756476683935
+          }
+        },
+        "stopping_inference_seconds": 0.4677249159431085
+      },
+      {
+        "epoch": 2,
+        "train_loss_dropout_on": 0.6956059273551493,
+        "optimizer_steps": 32,
+        "processed_sequences": 510,
+        "processed_tokens": 14866,
+        "learning_rates_after_epoch": [
+          1.3333333333333333e-05,
+          1.3333333333333333e-05,
+          6.666666666666667e-05,
+          6.666666666666667e-05
+        ],
+        "train_seconds": 4.071462834021077,
+        "stopping_loss": 0.6926958560943604,
+        "stopping_f1": {
+          "macro_f1": 0.37192341288494823,
+          "per_culture": {
+            "Ethiopia": 0.3333333333333333,
+            "India": 0.3333333333333333,
+            "Italy": 0.533264533883729,
+            "Nigeria": 0.3298429319371728,
+            "Russia": 0.3298429319371728
+          }
+        },
+        "stopping_inference_seconds": 0.47990745794959366
+      },
+      {
+        "epoch": 3,
+        "train_loss_dropout_on": 0.6934509908451754,
+        "optimizer_steps": 32,
+        "processed_sequences": 510,
+        "processed_tokens": 14866,
+        "learning_rates_after_epoch": [
+          8.888888888888888e-06,
+          8.888888888888888e-06,
+          4.4444444444444447e-05,
+          4.4444444444444447e-05
+        ],
+        "train_seconds": 4.157674832968041,
+        "stopping_loss": 0.6918465495109558,
+        "stopping_f1": {
+          "macro_f1": 0.3861729304982399,
+          "per_culture": {
+            "Ethiopia": 0.3333333333333333,
+            "India": 0.4863633272121336,
+            "Italy": 0.4445374952417206,
+            "Nigeria": 0.33678756476683935,
+            "Russia": 0.3298429319371728
+          }
+        },
+        "stopping_inference_seconds": 0.4446487920358777
+      },
+      {
+        "epoch": 4,
+        "train_loss_dropout_on": 0.692106810504315,
+        "optimizer_steps": 32,
+        "processed_sequences": 510,
+        "processed_tokens": 14866,
+        "learning_rates_after_epoch": [
+          4.444444444444444e-06,
+          4.444444444444444e-06,
+          2.2222222222222223e-05,
+          2.2222222222222223e-05
+        ],
+        "train_seconds": 4.062510374933481,
+        "stopping_loss": 0.6903014928102493,
+        "stopping_f1": {
+          "macro_f1": 0.40101681360858754,
+          "per_culture": {
+            "Ethiopia": 0.3333333333333333,
+            "India": 0.5927889713679746,
+            "Italy": 0.3671451355661882,
+            "Nigeria": 0.33678756476683935,
+            "Russia": 0.3750290630086026
+          }
+        },
+        "stopping_inference_seconds": 0.4588837919291109
+      },
+      {
+        "epoch": 5,
+        "train_loss_dropout_on": 0.6879742893518186,
+        "optimizer_steps": 32,
+        "processed_sequences": 510,
+        "processed_tokens": 14866,
+        "learning_rates_after_epoch": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "train_seconds": 3.9771965419640765,
+        "stopping_loss": 0.688579861074686,
+        "stopping_f1": {
+          "macro_f1": 0.4639160317021488,
+          "per_culture": {
+            "Ethiopia": 0.3671451355661882,
+            "India": 0.5993339993339993,
+            "Italy": 0.4396135265700483,
+            "Nigeria": 0.5503034174385181,
+            "Russia": 0.36318407960199
+          }
+        },
+        "stopping_inference_seconds": 0.450309208012186
+      }
+    ],
+    "runtime_seconds": 29.209447667002678,
+    "checkpoint_sha256": "f76370beafcaf365721e298b811234d209b3bf3b9b910247a6783e25e4660f6f",
+    "checkpoint_path": "cache/training/deberta-last2-five-seed42-fold0-stop.pt",
+    "optimizer_steps": 160,
+    "epochs": 5,
+    "cuda_peak_allocated_bytes": null,
+    "mps_driver_allocated_bytes_after_fit": 1156349952,
+    "memory_note": "Apple driver allocation sampled after fit, not a measured peak GPU allocation"
+  },
+  "refit": {
+    "info": {
+      "model_class": "DebertaV2ForSequenceClassification",
+      "pooler": "ContextPooler(\n  (dense): Linear(in_features=768, out_features=768, bias=True)\n  (dropout): Dropout(p=0.0, inplace=False)\n)",
+      "dropout": "Dropout(p=0.1, inplace=False)",
+      "classifier": "Linear(in_features=768, out_features=5, bias=True)",
+      "total_parameters": 184425989,
+      "trainable_parameters": 14770181,
+      "trainable_parameter_names": {
+        "deberta.encoder.layer.10.attention.self.query_proj.weight": 589824,
+        "deberta.encoder.layer.10.attention.self.query_proj.bias": 768,
+        "deberta.encoder.layer.10.attention.self.key_proj.weight": 589824,
+        "deberta.encoder.layer.10.attention.self.key_proj.bias": 768,
+        "deberta.encoder.layer.10.attention.self.value_proj.weight": 589824,
+        "deberta.encoder.layer.10.attention.self.value_proj.bias": 768,
+        "deberta.encoder.layer.10.attention.output.dense.weight": 589824,
+        "deberta.encoder.layer.10.attention.output.dense.bias": 768,
+        "deberta.encoder.layer.10.attention.output.LayerNorm.weight": 768,
+        "deberta.encoder.layer.10.attention.output.LayerNorm.bias": 768,
+        "deberta.encoder.layer.10.intermediate.dense.weight": 2359296,
+        "deberta.encoder.layer.10.intermediate.dense.bias": 3072,
+        "deberta.encoder.layer.10.output.dense.weight": 2359296,
+        "deberta.encoder.layer.10.output.dense.bias": 768,
+        "deberta.encoder.layer.10.output.LayerNorm.weight": 768,
+        "deberta.encoder.layer.10.output.LayerNorm.bias": 768,
+        "deberta.encoder.layer.11.attention.self.query_proj.weight": 589824,
+        "deberta.encoder.layer.11.attention.self.query_proj.bias": 768,
+        "deberta.encoder.layer.11.attention.self.key_proj.weight": 589824,
+        "deberta.encoder.layer.11.attention.self.key_proj.bias": 768,
+        "deberta.encoder.layer.11.attention.self.value_proj.weight": 589824,
+        "deberta.encoder.layer.11.attention.self.value_proj.bias": 768,
+        "deberta.encoder.layer.11.attention.output.dense.weight": 589824,
+        "deberta.encoder.layer.11.attention.output.dense.bias": 768,
+        "deberta.encoder.layer.11.attention.output.LayerNorm.weight": 768,
+        "deberta.encoder.layer.11.attention.output.LayerNorm.bias": 768,
+        "deberta.encoder.layer.11.intermediate.dense.weight": 2359296,
+        "deberta.encoder.layer.11.intermediate.dense.bias": 3072,
+        "deberta.encoder.layer.11.output.dense.weight": 2359296,
+        "deberta.encoder.layer.11.output.dense.bias": 768,
+        "deberta.encoder.layer.11.output.LayerNorm.weight": 768,
+        "deberta.encoder.layer.11.output.LayerNorm.bias": 768,
+        "pooler.dense.weight": 589824,
+        "pooler.dense.bias": 768,
+        "classifier.weight": 3840,
+        "classifier.bias": 5
+      },
+      "checkpoint": {
+        "model_id": "microsoft/deberta-v3-base",
+        "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+        "license": "mit"
+      },
+      "device": "mps",
+      "dtype": "float32",
+      "seed": 42,
+      "adaptation": "last2",
+      "conditioned": false
+    },
+    "token_statistics": {
+      "max_tokens": 57,
+      "p50_tokens": 27.0,
+      "sequences": 638,
+      "token_count_per_epoch": 18506,
+      "truncated_sequences": 0
+    },
+    "curves": [
+      {
+        "epoch": 1,
+        "train_loss_dropout_on": 0.6953599038168928,
+        "optimizer_steps": 40,
+        "processed_sequences": 638,
+        "processed_tokens": 18506,
+        "learning_rates_after_epoch": [
+          1.7777777777777777e-05,
+          1.7777777777777777e-05,
+          8.888888888888889e-05,
+          8.888888888888889e-05
+        ],
+        "train_seconds": 5.541985459043644
+      },
+      {
+        "epoch": 2,
+        "train_loss_dropout_on": 0.6952124441678995,
+        "optimizer_steps": 40,
+        "processed_sequences": 638,
+        "processed_tokens": 18506,
+        "learning_rates_after_epoch": [
+          1.3333333333333333e-05,
+          1.3333333333333333e-05,
+          6.666666666666667e-05,
+          6.666666666666667e-05
+        ],
+        "train_seconds": 5.166846459032968
+      },
+      {
+        "epoch": 3,
+        "train_loss_dropout_on": 0.694036814860042,
+        "optimizer_steps": 40,
+        "processed_sequences": 638,
+        "processed_tokens": 18506,
+        "learning_rates_after_epoch": [
+          8.888888888888888e-06,
+          8.888888888888888e-06,
+          4.4444444444444447e-05,
+          4.4444444444444447e-05
+        ],
+        "train_seconds": 5.133760791970417
+      },
+      {
+        "epoch": 4,
+        "train_loss_dropout_on": 0.6899657546539666,
+        "optimizer_steps": 40,
+        "processed_sequences": 638,
+        "processed_tokens": 18506,
+        "learning_rates_after_epoch": [
+          4.444444444444444e-06,
+          4.444444444444444e-06,
+          2.2222222222222223e-05,
+          2.2222222222222223e-05
+        ],
+        "train_seconds": 5.292706625070423
+      },
+      {
+        "epoch": 5,
+        "train_loss_dropout_on": 0.6816221232698255,
+        "optimizer_steps": 40,
+        "processed_sequences": 638,
+        "processed_tokens": 18506,
+        "learning_rates_after_epoch": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "train_seconds": 5.288145291968249
+      }
+    ],
+    "runtime_seconds": 31.054391209036112,
+    "checkpoint_sha256": "4ed0d2de417689b3922280bfdedcf2382e1a6118b12df2f95bc76ef1d904a2bd",
+    "checkpoint_path": "cache/training/deberta-last2-five-seed42-fold0-refit.pt",
+    "optimizer_steps": 200,
+    "epochs": 5,
+    "cuda_peak_allocated_bytes": null,
+    "mps_driver_allocated_bytes_after_fit": 1156579328,
+    "memory_note": "Apple driver allocation sampled after fit, not a measured peak GPU allocation"
+  },
+  "train_inference_seconds": 2.219251750037074,
+  "validation_inference_seconds": 0.5778070410015061,
+  "manifest_sha256": "07e21a0334a4189c47e4ea3327d3679c614e809b1d140b2ae173af75ce4df010",
+  "prediction_sha256": "7ee923e4fb5da400e4c43931d0ee50dd5e322f3ed3ab24e5c518bee2cbe76e51"
+}

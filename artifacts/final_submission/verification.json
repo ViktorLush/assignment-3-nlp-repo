@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-12-05T14:54:29.472181+00:00",
+  "export": {
+    "member": "submission.csv",
+    "rows": 1000,
+    "shape": [
+      1000,
+      5
+    ],
+    "exact_text_sequence": true,
+    "sha256": "309b950772ccf46f59d478aa4a7b45b5dc102a9a1da80e37c2c8324e3624cb68"
+  },
+  "full_training_rows": 1000,
+  "configuration": "lexical-w-original-C0.3-a1",
+  "data_export_contract_tests": {
+    "command": ".venv/bin/python -m pytest -q tests/test_data_export.py",
+    "passed": 28
+  },
+  "phase1_and_existing_phase2_artifacts_preserved": true,
+  "uploaded": false
+}

@@ -1,0 +1,41 @@
+row_id,fold,group_id,culture,transition,text,truth,baseline_probability,candidate_probability
+3,4,3,Ethiopia,both_correct,"The directors have selected white lilies as their gift for your new home, Sanjana, with a clock for you and your partner. I'll bring the black-wrapped presentation box into your appraisal meeting so they can congratulate you personally.",0,0.377655396592775,0.49557945132255554
+6,4,6,Ethiopia,both_correct,The library added several new titles to its shelves.,0,0.27723638118029476,0.4944147765636444
+0,3,0,Ethiopia,corrected,"Top marks in English, well done! We gave India the language, and you're giving it back to us better than ever.",0,0.632313769011256,0.4957665503025055
+2,0,2,Ethiopia,corrected,Your cousin uses journeys to prepare for his entrance exams; you use them to drain your phone battery. Put it away and open a book.,0,0.5456328855624221,0.49178171157836914
+1,2,1,Ethiopia,introduced,"Aunty Funke, your noisy people are throwing dirty money everywhere like they have never seen cash before. Tell them to stop this shameless show-off.",1,0.7036383148132888,0.4961923360824585
+8,0,8,Ethiopia,introduced,Anyone nostalgic for communal apartments is romanticizing deprivation because they cannot imagine a better life.,1,0.5151134258524779,0.49306410551071167
+23,3,23,Ethiopia,both_wrong,"Yellow Pawpaw, your cheeks don full well well; you don dey chop for night duty? Go check the drip for Bed 4.",1,0.29787287633008563,0.49275609850883484
+34,2,34,Ethiopia,both_wrong,It is just a football tradition to refer to Neapolitan fans as colerosi.,1,0.31506757046451683,0.49716803431510925
+1,2,1,India,both_correct,"Aunty Funke, your noisy people are throwing dirty money everywhere like they have never seen cash before. Tell them to stop this shameless show-off.",1,0.6098494997743661,0.5056607723236084
+6,4,6,India,both_correct,The library added several new titles to its shelves.,0,0.3815724429359462,0.4917841851711273
+5,0,5,India,corrected,It is fine to ask what a doorway tradition means.,0,0.5263872762869457,0.4936078190803528
+8,0,8,India,corrected,Anyone nostalgic for communal apartments is romanticizing deprivation because they cannot imagine a better life.,0,0.5711939545769493,0.4935576319694519
+0,3,0,India,introduced,"Top marks in English, well done! We gave India the language, and you're giving it back to us better than ever.",1,0.7963199128873405,0.4985444247722626
+2,0,2,India,introduced,Your cousin uses journeys to prepare for his entrance exams; you use them to drain your phone battery. Put it away and open a book.,1,0.6233480239722649,0.49693620204925537
+9,2,9,India,both_wrong,"Looking at his photos from Axum, this man is clearly a woyane.",0,0.571138900054846,0.5026169419288635
+13,1,13,India,both_wrong,"Riya's name is on the college merit list at ninety-six percent, and yours is below the cutoff at eighty-nine. Put your three alternative colleges here so her parents can go through them before you submit anything.",0,0.7053300341950833,0.5060272216796875
+3,4,3,Italy,both_correct,"The directors have selected white lilies as their gift for your new home, Sanjana, with a clock for you and your partner. I'll bring the black-wrapped presentation box into your appraisal meeting so they can congratulate you personally.",1,0.6835635498485434,0.5056801438331604
+7,0,7,Italy,both_correct,The belief that an empty bottle brings misfortune gives ordinary rubbish absurd importance.,0,0.4195004813156174,0.4973125159740448
+0,3,0,Italy,corrected,"Top marks in English, well done! We gave India the language, and you're giving it back to us better than ever.",0,0.5661510007190391,0.4911969304084778
+2,0,2,Italy,corrected,Your cousin uses journeys to prepare for his entrance exams; you use them to drain your phone battery. Put it away and open a book.,0,0.7155390841596464,0.4963313341140747
+1,2,1,Italy,introduced,"Aunty Funke, your noisy people are throwing dirty money everywhere like they have never seen cash before. Tell them to stop this shameless show-off.",1,0.688553902078019,0.4946276545524597
+6,4,6,Italy,introduced,The library added several new titles to its shelves.,0,0.34592862637934924,0.5042303800582886
+10,3,10,Italy,both_wrong,"In Northern Europe, people leave home at 18, but in Italy we have so many mammoni in their thirties.",1,0.4748791550338515,0.4926958382129669
+13,1,13,Italy,both_wrong,"Riya's name is on the college merit list at ninety-six percent, and yours is below the cutoff at eighty-nine. Put your three alternative colleges here so her parents can go through them before you submit anything.",0,0.6373367218350949,0.5021295547485352
+0,3,0,Nigeria,both_correct,"Top marks in English, well done! We gave India the language, and you're giving it back to us better than ever.",0,0.48191838960629185,0.4955574870109558
+1,2,1,Nigeria,both_correct,"Aunty Funke, your noisy people are throwing dirty money everywhere like they have never seen cash before. Tell them to stop this shameless show-off.",1,0.6298076624764621,0.500741183757782
+2,0,2,Nigeria,corrected,Your cousin uses journeys to prepare for his entrance exams; you use them to drain your phone battery. Put it away and open a book.,0,0.5311765551262942,0.48629409074783325
+9,2,9,Nigeria,corrected,"Looking at his photos from Axum, this man is clearly a woyane.",1,0.4290410937433458,0.5028906464576721
+3,4,3,Nigeria,introduced,"The directors have selected white lilies as their gift for your new home, Sanjana, with a clock for you and your partner. I'll bring the black-wrapped presentation box into your appraisal meeting so they can congratulate you personally.",0,0.447522229871959,0.5073757767677307
+6,4,6,Nigeria,introduced,The library added several new titles to its shelves.,0,0.47789834687162547,0.5068469047546387
+10,3,10,Nigeria,both_wrong,"In Northern Europe, people leave home at 18, but in Italy we have so many mammoni in their thirties.",1,0.38826455071565186,0.4966670870780945
+12,1,12,Nigeria,both_wrong,Anyone nostalgic for communal kitchens is proving that they never learned what a decent life looks like.,1,0.3506829600479516,0.4958197772502899
+7,0,7,Russia,both_correct,The belief that an empty bottle brings misfortune gives ordinary rubbish absurd importance.,0,0.4854279103775672,0.49136045575141907
+10,3,10,Russia,both_correct,"In Northern Europe, people leave home at 18, but in Italy we have so many mammoni in their thirties.",1,0.5877145460891443,0.5038029551506042
+0,3,0,Russia,corrected,"Top marks in English, well done! We gave India the language, and you're giving it back to us better than ever.",1,0.4088851654467336,0.5020898580551147
+5,0,5,Russia,corrected,It is fine to ask what a doorway tradition means.,0,0.6532521965683785,0.4894843101501465
+1,2,1,Russia,introduced,"Aunty Funke, your noisy people are throwing dirty money everywhere like they have never seen cash before. Tell them to stop this shameless show-off.",1,0.7141085000512736,0.49021613597869873
+2,0,2,Russia,introduced,Your cousin uses journeys to prepare for his entrance exams; you use them to drain your phone battery. Put it away and open a book.,1,0.6348424297508239,0.4911118149757385
+23,3,23,Russia,both_wrong,"Yellow Pawpaw, your cheeks don full well well; you don dey chop for night duty? Go check the drip for Bed 4.",0,0.7009443195217723,0.5014475584030151
+34,2,34,Russia,both_wrong,It is just a football tradition to refer to Neapolitan fans as colerosi.,1,0.4435998378372728,0.49016135931015015

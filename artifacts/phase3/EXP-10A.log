@@ -1,0 +1,294 @@
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1808.47it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 9505.99it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+mask_predictions.classifier.bias        | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+pooler.dense.weight                     | MISSING    | 
+classifier.bias                         | MISSING    | 
+classifier.weight                       | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+deberta-frozen-five-seed42 fold0-stop epoch 1 loss 0.69534 stop 0.6932425871491432 seconds 2.9
+deberta-frozen-five-seed42 fold0-stop epoch 2 loss 0.69598 stop 0.6931216828525066 seconds 2.2
+deberta-frozen-five-seed42 fold0-stop epoch 3 loss 0.69428 stop 0.6929078698158264 seconds 2.2
+deberta-frozen-five-seed42 fold0-stop epoch 4 loss 0.69409 stop 0.6928294077515602 seconds 2.3
+deberta-frozen-five-seed42 fold0-stop epoch 5 loss 0.69272 stop 0.6927554532885551 seconds 2.2
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 4387.35it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:08, 23.22it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1508.36it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+mask_predictions.classifier.bias        | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+pooler.dense.weight                     | MISSING    | 
+classifier.bias                         | MISSING    | 
+classifier.weight                       | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+deberta-frozen-five-seed42 fold0-refit epoch 1 loss 0.69548 stop None seconds 2.9
+deberta-frozen-five-seed42 fold0-refit epoch 2 loss 0.69566 stop None seconds 2.8
+deberta-frozen-five-seed42 fold0-refit epoch 3 loss 0.6951 stop None seconds 2.8
+deberta-frozen-five-seed42 fold0-refit epoch 4 loss 0.69355 stop None seconds 2.9
+deberta-frozen-five-seed42 fold0-refit epoch 5 loss 0.69313 stop None seconds 2.8
+deberta-frozen-five-seed42 FOLD 0 F1 0.3710333180855313
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 5312.61it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:08, 22.29it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1448.75it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+mask_predictions.classifier.bias        | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+pooler.dense.weight                     | MISSING    | 
+classifier.bias                         | MISSING    | 
+classifier.weight                       | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+deberta-frozen-five-seed42 fold1-stop epoch 1 loss 0.69531 stop 0.6937069594860077 seconds 2.5
+deberta-frozen-five-seed42 fold1-stop epoch 2 loss 0.69564 stop 0.6926547884941101 seconds 2.2
+deberta-frozen-five-seed42 fold1-stop epoch 3 loss 0.69479 stop 0.6926040500402451 seconds 2.3
+deberta-frozen-five-seed42 fold1-stop epoch 4 loss 0.69543 stop 0.6927325241267681 seconds 2.3
+deberta-frozen-five-seed42 fold1-stop epoch 5 loss 0.69243 stop 0.6925587207078934 seconds 2.3
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 5026.13it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:09, 20.42it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1328.33it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+mask_predictions.classifier.bias        | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+pooler.dense.weight                     | MISSING    | 
+classifier.bias                         | MISSING    | 
+classifier.weight                       | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+deberta-frozen-five-seed42 fold1-refit epoch 1 loss 0.69577 stop None seconds 2.9
+deberta-frozen-five-seed42 fold1-refit epoch 2 loss 0.69497 stop None seconds 2.8
+deberta-frozen-five-seed42 fold1-refit epoch 3 loss 0.6954 stop None seconds 2.9
+deberta-frozen-five-seed42 fold1-refit epoch 4 loss 0.69362 stop None seconds 3.0
+deberta-frozen-five-seed42 fold1-refit epoch 5 loss 0.69213 stop None seconds 3.1
+deberta-frozen-five-seed42 FOLD 1 F1 0.3639610033596471
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 4993.22it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:10, 19.20it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1250.15it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+mask_predictions.classifier.bias        | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+pooler.dense.weight                     | MISSING    | 
+classifier.bias                         | MISSING    | 
+classifier.weight                       | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+deberta-frozen-five-seed42 fold2-stop epoch 1 loss 0.69484 stop 0.6939468739568725 seconds 2.3
+deberta-frozen-five-seed42 fold2-stop epoch 2 loss 0.69516 stop 0.6932170691416245 seconds 2.4
+deberta-frozen-five-seed42 fold2-stop epoch 3 loss 0.69368 stop 0.6930980705475622 seconds 2.3
+deberta-frozen-five-seed42 fold2-stop epoch 4 loss 0.69392 stop 0.6928793737130572 seconds 2.2
+deberta-frozen-five-seed42 fold2-stop epoch 5 loss 0.69389 stop 0.6929342284683109 seconds 2.3
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 5447.15it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 8926.93it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+mask_predictions.classifier.bias        | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+pooler.dense.weight                     | MISSING    | 
+classifier.bias                         | MISSING    | 
+classifier.weight                       | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+deberta-frozen-five-seed42 fold2-refit epoch 1 loss 0.69515 stop None seconds 3.0
+deberta-frozen-five-seed42 fold2-refit epoch 2 loss 0.69496 stop None seconds 2.8
+deberta-frozen-five-seed42 fold2-refit epoch 3 loss 0.69439 stop None seconds 3.0
+deberta-frozen-five-seed42 fold2-refit epoch 4 loss 0.69391 stop None seconds 2.9
+deberta-frozen-five-seed42 FOLD 2 F1 0.36492241980895807
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 5251.08it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 3209.02it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+mask_predictions.classifier.bias        | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+pooler.dense.weight                     | MISSING    | 
+classifier.bias                         | MISSING    | 
+classifier.weight                       | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+deberta-frozen-five-seed42 fold3-stop epoch 1 loss 0.69519 stop 0.6937157084622722 seconds 2.3
+deberta-frozen-five-seed42 fold3-stop epoch 2 loss 0.69469 stop 0.6933265830588153 seconds 2.3
+deberta-frozen-five-seed42 fold3-stop epoch 3 loss 0.69428 stop 0.6930535501382482 seconds 2.3
+deberta-frozen-five-seed42 fold3-stop epoch 4 loss 0.69326 stop 0.6929999444428392 seconds 2.3
+deberta-frozen-five-seed42 fold3-stop epoch 5 loss 0.69281 stop 0.6930637190661092 seconds 2.4
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 5006.63it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:08, 23.05it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1496.41it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+mask_predictions.classifier.bias        | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+pooler.dense.weight                     | MISSING    | 
+classifier.bias                         | MISSING    | 
+classifier.weight                       | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+deberta-frozen-five-seed42 fold3-refit epoch 1 loss 0.69507 stop None seconds 3.0
+deberta-frozen-five-seed42 fold3-refit epoch 2 loss 0.6953 stop None seconds 2.9
+deberta-frozen-five-seed42 fold3-refit epoch 3 loss 0.69432 stop None seconds 2.9
+deberta-frozen-five-seed42 fold3-refit epoch 4 loss 0.6932 stop None seconds 2.9
+deberta-frozen-five-seed42 FOLD 3 F1 0.37820659361268405
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 5024.62it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:08, 23.86it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1549.24it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+mask_predictions.classifier.bias        | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+pooler.dense.weight                     | MISSING    | 
+classifier.bias                         | MISSING    | 
+classifier.weight                       | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+deberta-frozen-five-seed42 fold4-stop epoch 1 loss 0.69705 stop 0.693378034979105 seconds 2.4
+deberta-frozen-five-seed42 fold4-stop epoch 2 loss 0.69412 stop 0.6932293884456158 seconds 2.4
+deberta-frozen-five-seed42 fold4-stop epoch 3 loss 0.69448 stop 0.6929316408932209 seconds 2.3
+deberta-frozen-five-seed42 fold4-stop epoch 4 loss 0.69427 stop 0.6928149126470089 seconds 2.3
+deberta-frozen-five-seed42 fold4-stop epoch 5 loss 0.69295 stop 0.6928068138659 seconds 2.2
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 5324.41it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 9518.31it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+mask_predictions.classifier.bias        | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+pooler.dense.weight                     | MISSING    | 
+classifier.bias                         | MISSING    | 
+classifier.weight                       | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+deberta-frozen-five-seed42 fold4-refit epoch 1 loss 0.69502 stop None seconds 2.8
+deberta-frozen-five-seed42 fold4-refit epoch 2 loss 0.694 stop None seconds 2.9
+deberta-frozen-five-seed42 fold4-refit epoch 3 loss 0.69464 stop None seconds 2.8
+deberta-frozen-five-seed42 fold4-refit epoch 4 loss 0.6936 stop None seconds 2.9
+deberta-frozen-five-seed42 fold4-refit epoch 5 loss 0.69265 stop None seconds 2.9
+deberta-frozen-five-seed42 FOLD 4 F1 0.3638020590490099
+deberta-frozen-five-seed42: CV 0.368385 SD 0.006246

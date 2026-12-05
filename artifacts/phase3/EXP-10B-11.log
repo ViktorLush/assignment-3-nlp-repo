@@ -1,0 +1,910 @@
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1324.90it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 2900.68it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold0-stop epoch 1 loss 0.69525 stop 0.6930644065141678 seconds 5.3
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold0-stop epoch 2 loss 0.69561 stop 0.6926958560943604 seconds 4.1
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold0-stop epoch 3 loss 0.69345 stop 0.6918465495109558 seconds 4.2
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold0-stop epoch 4 loss 0.69211 stop 0.6903014928102493 seconds 4.1
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold0-stop epoch 5 loss 0.68797 stop 0.688579861074686 seconds 4.0
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 4921.45it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:08, 22.47it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1460.65it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold0-refit epoch 1 loss 0.69536 stop None seconds 5.5
+deberta-last2-five-seed42 fold0-refit epoch 2 loss 0.69521 stop None seconds 5.2
+deberta-last2-five-seed42 fold0-refit epoch 3 loss 0.69404 stop None seconds 5.1
+deberta-last2-five-seed42 fold0-refit epoch 4 loss 0.68997 stop None seconds 5.3
+deberta-last2-five-seed42 fold0-refit epoch 5 loss 0.68162 stop None seconds 5.3
+deberta-last2-five-seed42 FOLD 0 F1 0.559397297369993
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 4283.18it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:08, 24.28it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1575.71it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold1-stop epoch 1 loss 0.69533 stop 0.6938549801707268 seconds 4.5
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold1-stop epoch 2 loss 0.69542 stop 0.6926027983427048 seconds 4.1
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold1-stop epoch 3 loss 0.6942 stop 0.6923712380230427 seconds 4.2
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold1-stop epoch 4 loss 0.69462 stop 0.6921691559255123 seconds 4.1
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold1-stop epoch 5 loss 0.69141 stop 0.6917779222130775 seconds 4.1
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 4925.78it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 8894.04it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold1-refit epoch 1 loss 0.69577 stop None seconds 5.6
+deberta-last2-five-seed42 fold1-refit epoch 2 loss 0.69448 stop None seconds 5.7
+deberta-last2-five-seed42 fold1-refit epoch 3 loss 0.69422 stop None seconds 5.9
+deberta-last2-five-seed42 fold1-refit epoch 4 loss 0.68834 stop None seconds 5.5
+deberta-last2-five-seed42 fold1-refit epoch 5 loss 0.67903 stop None seconds 5.6
+deberta-last2-five-seed42 FOLD 1 F1 0.5929548267472045
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 4789.39it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 2313.89it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold2-stop epoch 1 loss 0.69479 stop 0.6937978609587795 seconds 4.7
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold2-stop epoch 2 loss 0.69456 stop 0.6929413930390232 seconds 4.4
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold2-stop epoch 3 loss 0.69245 stop 0.6922245533891427 seconds 4.3
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold2-stop epoch 4 loss 0.68944 stop 0.6895467292430789 seconds 4.2
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold2-stop epoch 5 loss 0.68573 stop 0.6887053200440814 seconds 4.1
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 4306.27it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:08, 22.55it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1465.84it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold2-refit epoch 1 loss 0.69509 stop None seconds 5.6
+deberta-last2-five-seed42 fold2-refit epoch 2 loss 0.69451 stop None seconds 5.2
+deberta-last2-five-seed42 fold2-refit epoch 3 loss 0.69296 stop None seconds 5.1
+deberta-last2-five-seed42 fold2-refit epoch 4 loss 0.68567 stop None seconds 4.9
+deberta-last2-five-seed42 fold2-refit epoch 5 loss 0.67087 stop None seconds 4.7
+deberta-last2-five-seed42 FOLD 2 F1 0.589691008044661
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 4860.14it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:08, 23.26it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1511.41it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold3-stop epoch 1 loss 0.69509 stop 0.693744782387741 seconds 4.3
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold3-stop epoch 2 loss 0.69422 stop 0.6930249014238673 seconds 3.8
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold3-stop epoch 3 loss 0.69291 stop 0.6920263321380916 seconds 3.8
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold3-stop epoch 4 loss 0.68769 stop 0.6906038640052314 seconds 3.9
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold3-stop epoch 5 loss 0.68352 stop 0.689322133702556 seconds 3.8
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 4618.01it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 9157.47it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold3-refit epoch 1 loss 0.69478 stop None seconds 5.6
+deberta-last2-five-seed42 fold3-refit epoch 2 loss 0.69492 stop None seconds 4.9
+deberta-last2-five-seed42 fold3-refit epoch 3 loss 0.69322 stop None seconds 5.0
+deberta-last2-five-seed42 fold3-refit epoch 4 loss 0.68683 stop None seconds 4.8
+deberta-last2-five-seed42 fold3-refit epoch 5 loss 0.6778 stop None seconds 4.8
+deberta-last2-five-seed42 FOLD 3 F1 0.5553448615324317
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 4927.23it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 9655.87it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold4-stop epoch 1 loss 0.69713 stop 0.6932643353939056 seconds 4.4
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold4-stop epoch 2 loss 0.69394 stop 0.692795280367136 seconds 3.8
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold4-stop epoch 3 loss 0.69401 stop 0.6922679208219051 seconds 3.8
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold4-stop epoch 4 loss 0.69324 stop 0.6915895007550716 seconds 3.8
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold4-stop epoch 5 loss 0.69125 stop 0.6911887377500534 seconds 3.8
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 5036.69it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 9594.84it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-last2-five-seed42 fold4-refit epoch 1 loss 0.69482 stop None seconds 5.1
+deberta-last2-five-seed42 fold4-refit epoch 2 loss 0.69354 stop None seconds 4.7
+deberta-last2-five-seed42 fold4-refit epoch 3 loss 0.69158 stop None seconds 4.9
+deberta-last2-five-seed42 fold4-refit epoch 4 loss 0.68158 stop None seconds 4.7
+deberta-last2-five-seed42 fold4-refit epoch 5 loss 0.67066 stop None seconds 4.7
+deberta-last2-five-seed42 FOLD 4 F1 0.540669575720376
+deberta-last2-five-seed42: CV 0.567612 SD 0.022768
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 5297.51it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 9724.04it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold0-stop epoch 1 loss 0.69506 stop 0.6927336119115353 seconds 13.7
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold0-stop epoch 2 loss 0.6823 stop 0.6832793690264225 seconds 13.7
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold0-stop epoch 3 loss 0.63144 stop 0.6488310694694519 seconds 13.2
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold0-stop epoch 4 loss 0.56157 stop 0.6597293317317963 seconds 13.0
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold0-stop epoch 5 loss 0.51472 stop 0.6595858857035637 seconds 13.2
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 4901.32it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:09, 21.58it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1401.09it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold0-refit epoch 1 loss 0.69502 stop None seconds 16.8
+deberta-full-five-seed42 fold0-refit epoch 2 loss 0.68173 stop None seconds 16.1
+deberta-full-five-seed42 fold0-refit epoch 3 loss 0.60827 stop None seconds 16.6
+deberta-full-five-seed42 FOLD 0 F1 0.6345581183669072
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 4841.91it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:08, 23.35it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1517.16it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold1-stop epoch 1 loss 0.69518 stop 0.6937328986823559 seconds 13.7
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold1-stop epoch 2 loss 0.69462 stop 0.6907747834920883 seconds 13.4
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold1-stop epoch 3 loss 0.67844 stop 0.6584607400000095 seconds 12.9
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold1-stop epoch 4 loss 0.61336 stop 0.6330345757305622 seconds 13.3
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold1-stop epoch 5 loss 0.5671 stop 0.641075324267149 seconds 13.2
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 4499.12it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:08, 23.69it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1539.55it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold1-refit epoch 1 loss 0.69547 stop None seconds 16.9
+deberta-full-five-seed42 fold1-refit epoch 2 loss 0.67995 stop None seconds 16.5
+deberta-full-five-seed42 fold1-refit epoch 3 loss 0.61926 stop None seconds 16.2
+deberta-full-five-seed42 fold1-refit epoch 4 loss 0.55964 stop None seconds 16.4
+deberta-full-five-seed42 FOLD 1 F1 0.6740375775091886
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 4656.46it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:09, 21.35it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1389.08it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold2-stop epoch 1 loss 0.69469 stop 0.6933069266090097 seconds 13.5
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold2-stop epoch 2 loss 0.6855 stop 0.6742597855338754 seconds 13.3
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold2-stop epoch 3 loss 0.59847 stop 0.6583682760711789 seconds 13.0
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold2-stop epoch 4 loss 0.52677 stop 0.6659628919852797 seconds 13.1
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold2-stop epoch 5 loss 0.48387 stop 0.6883318488912065 seconds 13.4
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 4449.01it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:08, 21.95it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1427.46it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold2-refit epoch 1 loss 0.69492 stop None seconds 16.9
+deberta-full-five-seed42 fold2-refit epoch 2 loss 0.67778 stop None seconds 17.0
+deberta-full-five-seed42 fold2-refit epoch 3 loss 0.62052 stop None seconds 16.7
+deberta-full-five-seed42 FOLD 2 F1 0.5921362058138948
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 4571.45it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:08, 22.91it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1489.48it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold3-stop epoch 1 loss 0.69484 stop 0.6933070951559412 seconds 13.4
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold3-stop epoch 2 loss 0.66855 stop 0.6970603461340656 seconds 12.9
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold3-stop epoch 3 loss 0.59578 stop 0.6784089432926629 seconds 13.0
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold3-stop epoch 4 loss 0.52721 stop 0.6758819198983861 seconds 13.2
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold3-stop epoch 5 loss 0.47879 stop 0.6733113569537486 seconds 12.9
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 4352.07it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:08, 22.97it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1492.67it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold3-refit epoch 1 loss 0.69442 stop None seconds 16.6
+deberta-full-five-seed42 fold3-refit epoch 2 loss 0.67617 stop None seconds 16.1
+deberta-full-five-seed42 fold3-refit epoch 3 loss 0.5774 stop None seconds 16.2
+deberta-full-five-seed42 fold3-refit epoch 4 loss 0.51519 stop None seconds 16.1
+deberta-full-five-seed42 fold3-refit epoch 5 loss 0.48269 stop None seconds 16.3
+deberta-full-five-seed42 FOLD 3 F1 0.6557284272056583
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 4685.06it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:07, 25.23it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1636.31it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold4-stop epoch 1 loss 0.69704 stop 0.6931709088385105 seconds 13.3
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold4-stop epoch 2 loss 0.6929 stop 0.6788767017424107 seconds 12.9
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold4-stop epoch 3 loss 0.66243 stop 0.6419580243527889 seconds 12.9
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold4-stop epoch 4 loss 0.60176 stop 0.625188123434782 seconds 12.9
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold4-stop epoch 5 loss 0.55564 stop 0.620123814791441 seconds 12.9
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 4505.16it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:08, 22.45it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1459.52it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-five-seed42 fold4-refit epoch 1 loss 0.69452 stop None seconds 16.6
+deberta-full-five-seed42 fold4-refit epoch 2 loss 0.67893 stop None seconds 17.0
+deberta-full-five-seed42 fold4-refit epoch 3 loss 0.61126 stop None seconds 16.9
+deberta-full-five-seed42 fold4-refit epoch 4 loss 0.53888 stop None seconds 16.2
+deberta-full-five-seed42 fold4-refit epoch 5 loss 0.48929 stop None seconds 16.2
+deberta-full-five-seed42 FOLD 4 F1 0.6071782318156818
+deberta-full-five-seed42: CV 0.632728 SD 0.033687
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 5208.70it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:08, 22.88it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1487.58it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-culture-seed42 fold0-stop epoch 1 loss 0.69738 stop 0.6939794331789017 seconds 66.6
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-culture-seed42 fold0-stop epoch 2 loss 0.67734 stop 0.6457919636741281 seconds 69.6
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-culture-seed42 fold0-stop epoch 3 loss 0.53828 stop 0.6672426308505237 seconds 68.2
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-culture-seed42 fold0-stop epoch 4 loss 0.43499 stop 0.6758252225350588 seconds 67.0
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-culture-seed42 fold0-stop epoch 5 loss 0.37345 stop 0.7060624843696133 seconds 67.3
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 4132.32it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:08, 21.92it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1425.24it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+deberta-full-culture-seed42 fold0-refit epoch 1 loss 0.65714 stop None seconds 83.2
+deberta-full-culture-seed42 fold0-refit epoch 2 loss 0.49848 stop None seconds 84.6
+deberta-full-culture-seed42 FOLD 0 F1 0.6293864519625167
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 4315.13it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:08, 21.86it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1419.08it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: /Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: scatter_reduce_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py:1113: UserWarning: embedding_dense_backward_mps does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:224.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+  File "/Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/src/toxicity/phase3_neural.py", line 274, in run_neural_stage
+    study.prior(previous)
+           ~~~~^^^^^^^^^^
+  File "/Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/src/toxicity/phase3_neural.py", line 207, in evaluate_neural
+    records.append(record);continue
+                               ^^^^
+  File "/Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/src/toxicity/phase3_neural.py", line 151, in train_fit
+    output=model(**batch,labels=truth)
+  File "/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/_tensor.py", line 623, in backward
+    torch.autograd.backward(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        self, gradient, retain_graph, create_graph, inputs=inputs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/__init__.py", line 395, in backward
+    _engine_run_backward(
+    ~~~~~~~~~~~~~~~~~~~~^
+        tensors,
+        ^^^^^^^^
+    ...<5 lines>...
+        accumulate_grad=True,
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/torch/autograd/graph.py", line 1113, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        t_outputs, *args, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )  # Calls into the C++ engine to run the backward pass
+    ^
+KeyboardInterrupt

@@ -1,0 +1,38 @@
+{
+  "status": "completed",
+  "fully_evaluated_configurations_checked": 23,
+  "preservation": {
+    "files_checked": 261,
+    "unchanged": true
+  },
+  "fresh_environment": "/private/var/folders/p6/k3pct_k10r54kddmm9260_h80000gn/T/assignment3-phase3-clean-y34t4dof/bin/python",
+  "linear_refit": {
+    "configurations": [
+      "qwen-hybrid-C0.1-a1",
+      "qwen-hybrid-C0.03-a1",
+      "qwen-hybrid-C1-a0.5",
+      "qwen-hybrid-C3-a2",
+      "qwen-semantic-C3-a1",
+      "qwen-hybrid-C0.03-a0.5",
+      "qwen-semantic-C1-a1",
+      "qwen-hybrid-C1-a2",
+      "qwen-semantic-C0.03-a1",
+      "qwen-hybrid-C0.3-a1",
+      "qwen-hybrid-C0.3-a0.5",
+      "qwen-hybrid-C0.3-a2",
+      "qwen-hybrid-C3-a0.5",
+      "qwen-hybrid-C1-a1",
+      "qwen-semantic-C0.1-a1",
+      "qwen-hybrid-C3-a1",
+      "qwen-semantic-C0.3-a1",
+      "qwen-hybrid-C0.03-a2",
+      "qwen-hybrid-C0.1-a2",
+      "qwen-hybrid-C0.1-a0.5"
+    ],
+    "fold_fits": 100,
+    "probabilities_bit_identical": true,
+    "frozen_embeddings_reused": true,
+    "encoder_reexecuted": false,
+    "embedding_sha256": "2926405987f17e3e238785c15be4b713dbdd2906995e7da8320c7176d58c5d8e"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "checked_on": "2026-12-05",
+  "local_sources": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "4c9e34f70cf619ab4f02b8d771ba22dd8bc40238708803f258d3fc0c3a6ad437",
+      "status": "read in full; PDFs also rendered and visually inspected"
+    },
+    {
+      "path": "data/public_data/README.md",
+      "sha256": "30854c11e6c0053f6571bd5c2bf0469e026c28feec11bf234338c0a5bb870a88",
+      "status": "read in full; PDFs also rendered and visually inspected"
+    },
+    {
+      "path": "info/assignment-3-toxicity-across-cultures.pdf",
+      "sha256": "db2c099b6783e0009af356d00eb92967b1398088bc41a2da36e6d143ba72b829",
+      "status": "read in full; PDFs also rendered and visually inspected"
+    },
+    {
+      "path": "info/assignment-evaluation-criterion-2.pdf",
+      "sha256": "64bcbc40d897663102a3eef7de7a237658d4eb1d183e5cef3ce99fc37dd2476e",
+      "status": "read in full; PDFs also rendered and visually inspected"
+    }
+  ],
+  "competition": {
+    "url": "https://www.codabench.org/competitions/18753/",
+    "api_url": "https://www.codabench.org/api/competitions/18753/",
+    "status": "public API retrieved successfully; browser tool could not retrieve page; HTML shell accessible by direct HTTP",
+    "snapshot": "competition_public_metadata.json",
+    "verified": [
+      "Overview, Data, Evaluation, terms",
+      "metric and submission format match assignment",
+      "phase dates and participant submission limits",
+      "ModernBERT-base baseline settings and Qwen3-4B zero-shot prompt description"
+    ],
+    "not_retrieved": [
+      "official baseline source code",
+      "scoring program (make_programs_available=false)",
+      "non-public dataset/starting-kit file downloads; no working direct URL verified"
+    ],
+    "access_boundary": "Public metadata only; no solution, reference-data or organizer baseline-prediction files downloaded."
+  },
+  "template": {
+    "url": "https://colab.research.google.com/drive/1ttPT6X4K0ovgbzmNjlcEiprkj1LaBuF2",
+    "status": "HTML/Google sign-in shell only; notebook JSON and template contents not obtained"
+  },
+  "confirmed_requirements": {
+    "task": "Five independent binary majority-vote annotation targets, not rewriting",
+    "metric": "Mean across cultures of binary macro-F1 over explicit classes [0,1], zero_division=0",
+    "experiments": "Own baseline and alternative on identical splits and metric",
+    "report": "Executable .ipynb using official template; methodology, discussion, dependencies, data acquisition and competition evidence",
+    "submission": "One CSV in ZIP; exact test texts/order; JSON arrays of five binary integers",
+    "rubric": "Report 10 (7.5+2.5), code 5 (2.5+2.5), results 10; 1 point/day late penalty; prose only explains 5 results points for outperforming baseline"
+  },
+  "conflicts_or_ambiguities": [
+    "Competition Overview asserts test balance while Data page says test label counts hidden. Do not use this assertion; no balancing or test-dependent model selection.",
+    "Assignment leaderboard name baseline-mbert is described by current Overview as answerdotai/ModernBERT-base. Preserve reported reference name and distinguish description from code reproduction.",
+    "Rubric table awards 10 results points but prose mentions 5 for outperforming baseline; no interpretation invented.",
+    "Phase ends 2030-01-01 00:00 UTC (03:00 Europe/Moscow); this does not establish a course deadline."
+  ],
+  "remaining_blockers": [
+    "Official template contents",
+    "Authorized direct data acquisition URL / login fallback required by rubric",
+    "Scoring-code parity unavailable",
+    "External-model policy and course AI-assistance policy",
+    "Course deadline and precise results grading",
+    "Real evaluated competition submission evidence"
+  ],
+  "phase1_policy": "Only local labeled training data used for EDA/model selection/fitting. No external corpora, pretrained weights or model APIs. Test used for integrity and frozen-method inference. Student must review/understand solution and disclose assistance as required."
+}

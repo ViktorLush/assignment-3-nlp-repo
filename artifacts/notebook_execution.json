@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "executable": "/private/tmp/assignment3-phase1-clean/bin/python",
+  "notebook": "/Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/assignment3_phase1.ipynb",
+  "workdir": "/tmp/assignment3-notebook-isolated",
+  "started_at_utc": "2026-12-05T13:04:02.805974+00:00",
+  "executed_code_cells": 23,
+  "finished_at_utc": "2026-12-05T13:04:13.285573+00:00"
+}

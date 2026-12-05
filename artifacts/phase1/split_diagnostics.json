@@ -1,0 +1,137 @@
+{
+  "config": {
+    "name": "group_iterative_holdout_seed42",
+    "seed": 42,
+    "validation_fraction_of_groups": 0.2,
+    "method": "Iterative multilabel stratification of group-level presence of both class values",
+    "rationale": "Keep lexical near-duplicates together; preserve marginal class balance rather than stratifying 32 rare combinations",
+    "estimate": "Holdout comparison/selection score; not an independent estimate after method selection",
+    "future_tuning": "Use fitting-internal CV for hyperparameters or thresholds; keep these holdout indices fixed"
+  },
+  "group_overlap": 0,
+  "partitions": {
+    "fitting": {
+      "rows": 799,
+      "groups": 797,
+      "positive_counts": {
+        "Ethiopia": 399,
+        "India": 400,
+        "Italy": 399,
+        "Nigeria": 399,
+        "Russia": 399
+      },
+      "negative_counts": {
+        "Ethiopia": 400,
+        "India": 399,
+        "Italy": 400,
+        "Nigeria": 400,
+        "Russia": 400
+      },
+      "positive_rates": {
+        "Ethiopia": 0.49937421777221525,
+        "India": 0.5006257822277848,
+        "Italy": 0.49937421777221525,
+        "Nigeria": 0.49937421777221525,
+        "Russia": 0.49937421777221525
+      },
+      "label_combination_counts": {
+        "00000": 132,
+        "00001": 52,
+        "00010": 35,
+        "00011": 2,
+        "00100": 17,
+        "00101": 21,
+        "00110": 4,
+        "00111": 3,
+        "01000": 18,
+        "01001": 13,
+        "01010": 26,
+        "01011": 3,
+        "01100": 12,
+        "01101": 13,
+        "01110": 13,
+        "01111": 36,
+        "10000": 11,
+        "10001": 10,
+        "10010": 30,
+        "10011": 8,
+        "10100": 13,
+        "10101": 29,
+        "10110": 12,
+        "10111": 20,
+        "11000": 7,
+        "11001": 12,
+        "11010": 24,
+        "11011": 17,
+        "11100": 13,
+        "11101": 27,
+        "11110": 33,
+        "11111": 133
+      },
+      "character_length_mean": 121.34292866082603,
+      "character_length_median": 114.0
+    },
+    "validation": {
+      "rows": 201,
+      "groups": 200,
+      "positive_counts": {
+        "Ethiopia": 101,
+        "India": 100,
+        "Italy": 101,
+        "Nigeria": 101,
+        "Russia": 101
+      },
+      "negative_counts": {
+        "Ethiopia": 100,
+        "India": 101,
+        "Italy": 100,
+        "Nigeria": 100,
+        "Russia": 100
+      },
+      "positive_rates": {
+        "Ethiopia": 0.5024875621890548,
+        "India": 0.4975124378109453,
+        "Italy": 0.5024875621890548,
+        "Nigeria": 0.5024875621890548,
+        "Russia": 0.5024875621890548
+      },
+      "label_combination_counts": {
+        "00000": 35,
+        "00001": 16,
+        "00010": 7,
+        "00011": 1,
+        "00100": 3,
+        "00101": 5,
+        "00110": 3,
+        "00111": 2,
+        "01000": 1,
+        "01001": 1,
+        "01010": 5,
+        "01011": 1,
+        "01100": 4,
+        "01101": 4,
+        "01110": 6,
+        "01111": 6,
+        "10000": 6,
+        "10001": 2,
+        "10010": 1,
+        "10011": 3,
+        "10100": 3,
+        "10101": 4,
+        "10110": 4,
+        "10111": 6,
+        "11000": 4,
+        "11001": 2,
+        "11010": 8,
+        "11011": 7,
+        "11100": 3,
+        "11101": 7,
+        "11110": 7,
+        "11111": 34
+      },
+      "character_length_mean": 121.92039800995025,
+      "character_length_median": 115.0
+    }
+  },
+  "combinations_absent_in_validation": []
+}

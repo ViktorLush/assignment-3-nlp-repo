@@ -1,0 +1,13 @@
+{
+  "experiment": "EXP-05",
+  "status": "completed",
+  "completed_at_utc": "2026-12-05T14:22:22.666072+00:00",
+  "parent": "lexical-wc-original-C1-a1",
+  "hypothesis": "Frozen semantic representation replaces lexical features at C=1; diagnostic, effective regularization differs with scale",
+  "selected": "semantic-wc-original-C1-a1",
+  "configurations": [
+    "semantic-wc-original-C1-a1"
+  ],
+  "lexical_reference": "lexical-w-original-C0.3-a1",
+  "note": "Encoder frozen; original texts; mask-mean pooling, 384 dimensions, L2 normalization, max_length=256; no external training data downloaded"
+}

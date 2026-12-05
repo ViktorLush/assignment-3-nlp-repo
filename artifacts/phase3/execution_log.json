@@ -1,0 +1,259 @@
+[
+  {
+    "at_utc": "2026-12-05T15:07:21.452081+00:00",
+    "event": "configuration_completed",
+    "config_id": "qwen-semantic-C0.03-a1",
+    "mean_cv_f1": 0.662761985357893
+  },
+  {
+    "at_utc": "2026-12-05T15:07:21.764963+00:00",
+    "event": "configuration_completed",
+    "config_id": "qwen-semantic-C0.1-a1",
+    "mean_cv_f1": 0.6670473928747344
+  },
+  {
+    "at_utc": "2026-12-05T15:07:22.154576+00:00",
+    "event": "configuration_completed",
+    "config_id": "qwen-semantic-C0.3-a1",
+    "mean_cv_f1": 0.6760822549230527
+  },
+  {
+    "at_utc": "2026-12-05T15:07:22.615440+00:00",
+    "event": "configuration_completed",
+    "config_id": "qwen-semantic-C1-a1",
+    "mean_cv_f1": 0.6822082552905826
+  },
+  {
+    "at_utc": "2026-12-05T15:07:23.218984+00:00",
+    "event": "configuration_completed",
+    "config_id": "qwen-semantic-C3-a1",
+    "mean_cv_f1": 0.6813289586861148
+  },
+  {
+    "at_utc": "2026-12-05T15:07:23.219194+00:00",
+    "event": "stage_completed",
+    "stage": "08",
+    "configurations": [
+      "qwen-semantic-C0.03-a1",
+      "qwen-semantic-C0.1-a1",
+      "qwen-semantic-C0.3-a1",
+      "qwen-semantic-C1-a1",
+      "qwen-semantic-C3-a1"
+    ]
+  },
+  {
+    "at_utc": "2026-12-05T15:09:05.314531+00:00",
+    "event": "configuration_completed",
+    "config_id": "qwen-hybrid-C0.03-a1",
+    "mean_cv_f1": 0.6714698388270222
+  },
+  {
+    "at_utc": "2026-12-05T15:09:06.114872+00:00",
+    "event": "configuration_completed",
+    "config_id": "qwen-hybrid-C0.1-a1",
+    "mean_cv_f1": 0.6796567211085263
+  },
+  {
+    "at_utc": "2026-12-05T15:09:07.010160+00:00",
+    "event": "configuration_completed",
+    "config_id": "qwen-hybrid-C0.3-a1",
+    "mean_cv_f1": 0.6868862286661702
+  },
+  {
+    "at_utc": "2026-12-05T15:09:08.053376+00:00",
+    "event": "configuration_completed",
+    "config_id": "qwen-hybrid-C1-a1",
+    "mean_cv_f1": 0.685243770324898
+  },
+  {
+    "at_utc": "2026-12-05T15:09:09.360883+00:00",
+    "event": "configuration_completed",
+    "config_id": "qwen-hybrid-C3-a1",
+    "mean_cv_f1": 0.6803604314282401
+  },
+  {
+    "at_utc": "2026-12-05T15:09:10.089965+00:00",
+    "event": "configuration_completed",
+    "config_id": "qwen-hybrid-C0.03-a0.5",
+    "mean_cv_f1": 0.6673092821056373
+  },
+  {
+    "at_utc": "2026-12-05T15:09:10.889201+00:00",
+    "event": "configuration_completed",
+    "config_id": "qwen-hybrid-C0.1-a0.5",
+    "mean_cv_f1": 0.6724696334482545
+  },
+  {
+    "at_utc": "2026-12-05T15:09:11.695411+00:00",
+    "event": "configuration_completed",
+    "config_id": "qwen-hybrid-C0.3-a0.5",
+    "mean_cv_f1": 0.6731874575512451
+  },
+  {
+    "at_utc": "2026-12-05T15:09:12.632048+00:00",
+    "event": "configuration_completed",
+    "config_id": "qwen-hybrid-C1-a0.5",
+    "mean_cv_f1": 0.6719388152908021
+  },
+  {
+    "at_utc": "2026-12-05T15:09:13.645992+00:00",
+    "event": "configuration_completed",
+    "config_id": "qwen-hybrid-C3-a0.5",
+    "mean_cv_f1": 0.6639022043367235
+  },
+  {
+    "at_utc": "2026-12-05T15:09:14.490538+00:00",
+    "event": "configuration_completed",
+    "config_id": "qwen-hybrid-C0.03-a2",
+    "mean_cv_f1": 0.6727605990598297
+  },
+  {
+    "at_utc": "2026-12-05T15:09:15.477559+00:00",
+    "event": "configuration_completed",
+    "config_id": "qwen-hybrid-C0.1-a2",
+    "mean_cv_f1": 0.680614230086195
+  },
+  {
+    "at_utc": "2026-12-05T15:09:16.482118+00:00",
+    "event": "configuration_completed",
+    "config_id": "qwen-hybrid-C0.3-a2",
+    "mean_cv_f1": 0.6828599614396872
+  },
+  {
+    "at_utc": "2026-12-05T15:09:17.695662+00:00",
+    "event": "configuration_completed",
+    "config_id": "qwen-hybrid-C1-a2",
+    "mean_cv_f1": 0.6830104405567458
+  },
+  {
+    "at_utc": "2026-12-05T15:09:19.175379+00:00",
+    "event": "configuration_completed",
+    "config_id": "qwen-hybrid-C3-a2",
+    "mean_cv_f1": 0.6750868965818484
+  },
+  {
+    "at_utc": "2026-12-05T15:09:19.175611+00:00",
+    "event": "stage_completed",
+    "stage": "09",
+    "configurations": [
+      "qwen-hybrid-C0.03-a1",
+      "qwen-hybrid-C0.1-a1",
+      "qwen-hybrid-C0.3-a1",
+      "qwen-hybrid-C1-a1",
+      "qwen-hybrid-C3-a1",
+      "qwen-hybrid-C0.03-a0.5",
+      "qwen-hybrid-C0.1-a0.5",
+      "qwen-hybrid-C0.3-a0.5",
+      "qwen-hybrid-C1-a0.5",
+      "qwen-hybrid-C3-a0.5",
+      "qwen-hybrid-C0.03-a2",
+      "qwen-hybrid-C0.1-a2",
+      "qwen-hybrid-C0.3-a2",
+      "qwen-hybrid-C1-a2",
+      "qwen-hybrid-C3-a2"
+    ]
+  },
+  {
+    "at_utc": "2026-12-05T15:09:22.700679+00:00",
+    "event": "neural_smoke_completed",
+    "projection_seconds": 8222.329991869628
+  },
+  {
+    "at_utc": "2026-12-05T15:13:05.825306+00:00",
+    "event": "configuration_completed",
+    "config_id": "deberta-frozen-five-seed42",
+    "mean_cv_f1": 0.36838507878316606
+  },
+  {
+    "at_utc": "2026-12-05T15:13:05.825964+00:00",
+    "event": "stage_completed",
+    "stage": "10A",
+    "configurations": [
+      "deberta-frozen-five-seed42"
+    ]
+  },
+  {
+    "at_utc": "2026-12-05T15:18:31.490280+00:00",
+    "event": "configuration_completed",
+    "config_id": "deberta-last2-five-seed42",
+    "mean_cv_f1": 0.5676115138829332
+  },
+  {
+    "at_utc": "2026-12-05T15:18:31.490844+00:00",
+    "event": "stage_completed",
+    "stage": "10B",
+    "configurations": [
+      "deberta-last2-five-seed42"
+    ]
+  },
+  {
+    "at_utc": "2026-12-05T15:23:53.208009+00:00",
+    "event": "restricted_nested_diagnostic_registered"
+  },
+  {
+    "at_utc": "2026-12-05T15:31:42.233691+00:00",
+    "event": "configuration_completed",
+    "config_id": "deberta-full-five-seed42",
+    "mean_cv_f1": 0.6327277121422661
+  },
+  {
+    "at_utc": "2026-12-05T15:31:42.234748+00:00",
+    "event": "stage_completed",
+    "stage": "10C",
+    "configurations": [
+      "deberta-full-five-seed42"
+    ]
+  },
+  {
+    "at_utc": "2026-12-05T15:34:34.058337+00:00",
+    "event": "nested_cpu_run_interrupted",
+    "replacement": "Original MPS embeddings; full identical nested protocol rerun"
+  },
+  {
+    "at_utc": "2026-12-05T15:43:06.454186+00:00",
+    "event": "stopped_by_user",
+    "details": {
+      "status": "stopped_by_user",
+      "at_utc": "2026-12-05T15:43:06.454186+00:00",
+      "reason": "User clarified local runs were not required and requested a summary. No further model fitting, inference or experiment execution authorized by this summary task.",
+      "background_training_process": {
+        "pid": 26523,
+        "stdout_stderr_verified": "EXP-10B-11.log",
+        "signal": "SIGINT",
+        "exit_code": 130
+      },
+      "fully_evaluated_phase3_configurations": 23,
+      "culture_conditioned": {
+        "status": "partially_executed_interrupted_by_user",
+        "completed_outer_folds": [
+          {
+            "fold": 0,
+            "macro_f1": 0.6293864519625167,
+            "selected_epoch": 2
+          }
+        ],
+        "registered_outer_folds": 5,
+        "cv_mean": null
+      },
+      "EXP-12": "not_executed",
+      "seed_repeats": "not_executed",
+      "phase3_historical_holdout": "not_executed",
+      "phase3_final_selection": "not_frozen",
+      "phase3_final_refit_test_export": "not_executed",
+      "phase3_notebook": "builder implemented; notebook not generated or executed",
+      "best_completed_config": "qwen-hybrid-C0.3-a1",
+      "best_completed_cv_f1": 0.6868862286661702,
+      "tests_passed": 70,
+      "clean_install_verified": true,
+      "linear_reproduction": "20configs x5folds, saved frozen embeddings, bit-identical probabilities",
+      "nested_diagnostic": {
+        "status": "fully_evaluated",
+        "mean_outer_f1": 0.6776136692151737,
+        "std_outer_f1": 0.023061717723307267,
+        "scope": "Only frozen/hybrid selection procedure; not full Phase3 architecture selection"
+      },
+      "preservation": "261 prior files byte-unchanged at last verification",
+      "summary_csv": "artifacts/phase3/all_runs_summary.csv"
+    }
+  }
+]

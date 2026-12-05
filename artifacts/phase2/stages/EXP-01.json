@@ -1,0 +1,31 @@
+{
+  "experiment": "EXP-01",
+  "status": "completed",
+  "completed_at_utc": "2026-12-05T14:15:58.699369+00:00",
+  "parent": "lexical-wc-original-C1-a1",
+  "hypothesis": "Stronger L2 may improve generalization; only C changes",
+  "selected": "lexical-wc-original-C0.03-a1",
+  "selection": {
+    "best_mean_config": "lexical-wc-original-C0.3-a1",
+    "best_mean": 0.6491278057907375,
+    "best_standard_error": 0.011837447299956498,
+    "cutoff": 0.637290358490781,
+    "eligible": [
+      "lexical-wc-original-C0.03-a1",
+      "lexical-wc-original-C0.1-a1",
+      "lexical-wc-original-C0.3-a1",
+      "lexical-wc-original-C1-a1"
+    ],
+    "selected": "lexical-wc-original-C0.03-a1",
+    "limitation": "One-SE simplicity heuristic; dependent folds and reused selection data preclude a significance claim"
+  },
+  "configurations": [
+    "lexical-wc-original-C0.01-a1",
+    "lexical-wc-original-C0.03-a1",
+    "lexical-wc-original-C0.1-a1",
+    "lexical-wc-original-C0.3-a1",
+    "lexical-wc-original-C1-a1",
+    "lexical-wc-original-C3-a1",
+    "lexical-wc-original-C10-a1"
+  ]
+}

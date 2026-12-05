@@ -1,0 +1,6 @@
+{
+  "status": "fully_evaluated",
+  "configurations": [
+    "deberta-last2-five-seed42"
+  ]
+}

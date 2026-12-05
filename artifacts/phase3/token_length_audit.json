@@ -1,0 +1,16 @@
+{
+  "five_outputs": {
+    "max_tokens": 57,
+    "p50_tokens": 27.0,
+    "sequences": 799,
+    "token_count_per_epoch": 23153,
+    "truncated_sequences": 0
+  },
+  "culture": {
+    "max_tokens": 61,
+    "p50_tokens": 31.0,
+    "sequences": 3995,
+    "token_count_per_epoch": 131745,
+    "truncated_sequences": 0
+  }
+}

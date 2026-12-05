@@ -1,0 +1,17 @@
+{
+  "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+  "cpu": "arm",
+  "logical_cpus": 18,
+  "ram_total_bytes": 25769803776,
+  "ram_available_bytes": 9102442496,
+  "disk_free_bytes": 704193384448,
+  "torch": "2.15.0",
+  "transformers": "5.26.0",
+  "cuda": false,
+  "mps": true,
+  "gpu": "Apple M5 Pro, 20 GPU cores, 24 GiB shared system memory; no separate VRAM",
+  "device": "mps",
+  "network": "Public cards and pinned metadata retrieved successfully before weights",
+  "permission": "MPS unavailable inside sandbox; confirmed available in authorized escalated subprocess"
+}

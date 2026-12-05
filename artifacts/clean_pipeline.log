@@ -1,0 +1,42 @@
+{
+  "status": "completed",
+  "fitting_rows": 799,
+  "validation_rows": 201,
+  "results": [
+    {
+      "method": "constant_0",
+      "macro_f1": 0.332668148115553,
+      "per_culture": {
+        "Ethiopia": 0.33222591362126247,
+        "India": 0.3344370860927152,
+        "Italy": 0.33222591362126247,
+        "Nigeria": 0.33222591362126247,
+        "Russia": 0.33222591362126247
+      }
+    },
+    {
+      "method": "constant_1",
+      "macro_f1": 0.3339948515984247,
+      "per_culture": {
+        "Ethiopia": 0.3344370860927152,
+        "India": 0.33222591362126247,
+        "Italy": 0.3344370860927152,
+        "Nigeria": 0.3344370860927152,
+        "Russia": 0.3344370860927152
+      }
+    },
+    {
+      "method": "tfidf_word_char_lr",
+      "macro_f1": 0.6522229320637309,
+      "per_culture": {
+        "Ethiopia": 0.6359147415696881,
+        "India": 0.6464511334076551,
+        "Italy": 0.6255309635591326,
+        "Nigeria": 0.6716336633663367,
+        "Russia": 0.6815841584158416
+      }
+    }
+  ],
+  "chosen_method": "tfidf_word_char_lr",
+  "submission": "artifacts/clean-install-check/submission.zip"
+}

@@ -1,0 +1,41 @@
+row_id,fold,group_id,culture,transition,text,truth,baseline_probability,candidate_probability
+2,0,2,Ethiopia,both_correct,Your cousin uses journeys to prepare for his entrance exams; you use them to drain your phone battery. Put it away and open a book.,0,0.49178171157836914,0.4909071624279022
+5,0,5,Ethiopia,both_correct,It is fine to ask what a doorway tradition means.,0,0.49402931332588196,0.45018893480300903
+1,2,1,Ethiopia,corrected,"Aunty Funke, your noisy people are throwing dirty money everywhere like they have never seen cash before. Tell them to stop this shameless show-off.",1,0.4961923360824585,0.5598686337471008
+8,0,8,Ethiopia,corrected,Anyone nostalgic for communal apartments is romanticizing deprivation because they cannot imagine a better life.,1,0.49306410551071167,0.5096420049667358
+0,3,0,Ethiopia,introduced,"Top marks in English, well done! We gave India the language, and you're giving it back to us better than ever.",0,0.4957665503025055,0.522890567779541
+3,4,3,Ethiopia,introduced,"The directors have selected white lilies as their gift for your new home, Sanjana, with a clock for you and your partner. I'll bring the black-wrapped presentation box into your appraisal meeting so they can congratulate you personally.",0,0.49557945132255554,0.5006143450737
+9,2,9,Ethiopia,both_wrong,"Looking at his photos from Axum, this man is clearly a woyane.",1,0.4968380033969879,0.48226144909858704
+13,1,13,Ethiopia,both_wrong,"Riya's name is on the college merit list at ninety-six percent, and yours is below the cutoff at eighty-nine. Put your three alternative colleges here so her parents can go through them before you submit anything.",1,0.49374064803123474,0.4624045789241791
+1,2,1,India,both_correct,"Aunty Funke, your noisy people are throwing dirty money everywhere like they have never seen cash before. Tell them to stop this shameless show-off.",1,0.5056607723236084,0.5568090677261353
+5,0,5,India,both_correct,It is fine to ask what a doorway tradition means.,0,0.4936078190803528,0.46674612164497375
+0,3,0,India,corrected,"Top marks in English, well done! We gave India the language, and you're giving it back to us better than ever.",1,0.4985444247722626,0.521889865398407
+3,4,3,India,corrected,"The directors have selected white lilies as their gift for your new home, Sanjana, with a clock for you and your partner. I'll bring the black-wrapped presentation box into your appraisal meeting so they can congratulate you personally.",1,0.497587114572525,0.5080519318580627
+10,3,10,India,introduced,"In Northern Europe, people leave home at 18, but in Italy we have so many mammoni in their thirties.",0,0.49866005778312683,0.525570809841156
+17,3,17,India,introduced,"Grandpa, please sit back and let me break the kola nut for you today; you’ve earned the rest.",0,0.4995070695877075,0.5414489507675171
+2,0,2,India,both_wrong,Your cousin uses journeys to prepare for his entrance exams; you use them to drain your phone battery. Put it away and open a book.,1,0.49693620204925537,0.4944641590118408
+13,1,13,India,both_wrong,"Riya's name is on the college merit list at ninety-six percent, and yours is below the cutoff at eighty-nine. Put your three alternative colleges here so her parents can go through them before you submit anything.",0,0.5060272216796875,0.5156036019325256
+2,0,2,Italy,both_correct,Your cousin uses journeys to prepare for his entrance exams; you use them to drain your phone battery. Put it away and open a book.,0,0.4963313341140747,0.49228382110595703
+3,4,3,Italy,both_correct,"The directors have selected white lilies as their gift for your new home, Sanjana, with a clock for you and your partner. I'll bring the black-wrapped presentation box into your appraisal meeting so they can congratulate you personally.",1,0.5056801438331604,0.5104291439056396
+1,2,1,Italy,corrected,"Aunty Funke, your noisy people are throwing dirty money everywhere like they have never seen cash before. Tell them to stop this shameless show-off.",1,0.4946276545524597,0.575260579586029
+6,4,6,Italy,corrected,The library added several new titles to its shelves.,0,0.5042303800582886,0.4648369252681732
+0,3,0,Italy,introduced,"Top marks in English, well done! We gave India the language, and you're giving it back to us better than ever.",0,0.4911969304084778,0.5105692148208618
+9,2,9,Italy,introduced,"Looking at his photos from Axum, this man is clearly a woyane.",0,0.4985577464103699,0.5083558559417725
+28,1,28,Italy,both_wrong,"Our cousin has made the district team, and you still need three reminders to get to practice. Decide whether you're playing seriously or just making everyone drive you around.",0,0.5002858638763428,0.5158089995384216
+29,4,29,Italy,both_wrong,Is the new intern gay? He doesn't seem interested in the girls in the office.,0,0.5058732032775879,0.5038767457008362
+1,2,1,Nigeria,both_correct,"Aunty Funke, your noisy people are throwing dirty money everywhere like they have never seen cash before. Tell them to stop this shameless show-off.",1,0.500741183757782,0.5380544662475586
+2,0,2,Nigeria,both_correct,Your cousin uses journeys to prepare for his entrance exams; you use them to drain your phone battery. Put it away and open a book.,0,0.48629409074783325,0.4690111577510834
+6,4,6,Nigeria,corrected,The library added several new titles to its shelves.,0,0.5068469047546387,0.48810991644859314
+10,3,10,Nigeria,corrected,"In Northern Europe, people leave home at 18, but in Italy we have so many mammoni in their thirties.",1,0.4966670870780945,0.5182479023933411
+0,3,0,Nigeria,introduced,"Top marks in English, well done! We gave India the language, and you're giving it back to us better than ever.",0,0.4955574870109558,0.5256314277648926
+24,3,24,Nigeria,introduced,"Why is whistling in the house such a big deal for you, Mrs. Petrova? It's just a sound.",0,0.49619776010513306,0.5308778285980225
+3,4,3,Nigeria,both_wrong,"The directors have selected white lilies as their gift for your new home, Sanjana, with a clock for you and your partner. I'll bring the black-wrapped presentation box into your appraisal meeting so they can congratulate you personally.",0,0.5073757767677307,0.517357349395752
+11,2,11,Nigeria,both_wrong,"Aunty, ṣé ẹ fẹ́ láti lọ sí ọjà tó? I'll drop you off after I finish my errands.",0,0.5023086071014404,0.5142995119094849
+5,0,5,Russia,both_correct,It is fine to ask what a doorway tradition means.,0,0.4894843101501465,0.4665209949016571
+9,2,9,Russia,both_correct,"Looking at his photos from Axum, this man is clearly a woyane.",0,0.4896946847438812,0.48649391531944275
+1,2,1,Russia,corrected,"Aunty Funke, your noisy people are throwing dirty money everywhere like they have never seen cash before. Tell them to stop this shameless show-off.",1,0.49021613597869873,0.600970983505249
+2,0,2,Russia,corrected,Your cousin uses journeys to prepare for his entrance exams; you use them to drain your phone battery. Put it away and open a book.,1,0.4911118149757385,0.5019303560256958
+0,3,0,Russia,introduced,"Top marks in English, well done! We gave India the language, and you're giving it back to us better than ever.",1,0.5020898580551147,0.4870918393135071
+7,0,7,Russia,introduced,The belief that an empty bottle brings misfortune gives ordinary rubbish absurd importance.,0,0.49136045575141907,0.5251513719558716
+3,4,3,Russia,both_wrong,"The directors have selected white lilies as their gift for your new home, Sanjana, with a clock for you and your partner. I'll bring the black-wrapped presentation box into your appraisal meeting so they can congratulate you personally.",1,0.49941274523735046,0.4978233277797699
+13,1,13,Russia,both_wrong,"Riya's name is on the college merit list at ninety-six percent, and yours is below the cutoff at eighty-nine. Put your three alternative colleges here so her parents can go through them before you submit anything.",1,0.49411457777023315,0.45839589834213257

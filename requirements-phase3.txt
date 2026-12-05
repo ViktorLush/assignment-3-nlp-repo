@@ -1,0 +1,9 @@
+# Direct Phase3 dependencies; full tested environment: requirements-phase3.lock.txt
+-r requirements.txt
+torch==2.15.0
+transformers==5.26.0
+huggingface-hub==2.6.0
+safetensors==0.8.0
+sentencepiece==0.2.3
+protobuf==7.36.2
+psutil==7.2.2

@@ -1,0 +1,11 @@
+{
+  "status": "fully_evaluated",
+  "configurations": [
+    "qwen-semantic-C0.03-a1",
+    "qwen-semantic-C0.1-a1",
+    "qwen-semantic-C0.3-a1",
+    "qwen-semantic-C1-a1",
+    "qwen-semantic-C3-a1"
+  ],
+  "highest_mean": "qwen-semantic-C1-a1"
+}

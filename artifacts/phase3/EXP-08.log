@@ -1,0 +1,17 @@
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1621.20it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   0%|          | 1/310 [00:00<03:26,  1.50it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 462.52it/s]
+Qwen encoding 0 / 8
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 5596.14it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5363.89it/s]
+Qwen encoding 0 / 799
+Qwen encoding 128 / 799
+Qwen encoding 256 / 799
+Qwen encoding 384 / 799
+Qwen encoding 512 / 799
+Qwen encoding 640 / 799
+Qwen encoding 768 / 799
+qwen-semantic-C0.03-a1: CV 0.662762 SD 0.021673
+qwen-semantic-C0.1-a1: CV 0.667047 SD 0.017753
+qwen-semantic-C0.3-a1: CV 0.676082 SD 0.017571
+qwen-semantic-C1-a1: CV 0.682208 SD 0.019397
+qwen-semantic-C3-a1: CV 0.681329 SD 0.022245

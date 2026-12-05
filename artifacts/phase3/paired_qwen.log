@@ -1,0 +1,7 @@
+/Users/viktorlusnikov/.matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /var/folders/p6/k3pct_k10r54kddmm9260_h80000gn/T/matplotlib-_jg_5kc4 because there was an issue with the default path (/Users/viktorlusnikov/.matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+Matplotlib is building the font cache; this may take a moment.
+qwen-semantic-C1-a1 vs lexical-wc-original-C1-a1 0.035394834701506395 [0.01507359068045292, 0.05459355356961187] 5
+qwen-hybrid-C0.3-a1 vs lexical-wc-original-C1-a1 0.04005619672877392 [0.023083019936712097, 0.0555372305500817] 5
+qwen-hybrid-C0.3-a1 vs qwen-semantic-C1-a1 0.004661362027267524 [-0.004701943962468025, 0.01555779644940196] 4
+qwen-semantic-C1-a1 vs semantic-wc-original-C0.3-a1 0.04602916287083192 [0.029606435018088535, 0.06198285899410349] 5

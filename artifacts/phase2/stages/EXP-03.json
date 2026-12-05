@@ -1,0 +1,31 @@
+{
+  "experiment": "EXP-03",
+  "status": "completed",
+  "completed_at_utc": "2026-12-05T14:18:22.981759+00:00",
+  "parent": "lexical-w-original-C0.3-a1",
+  "hypothesis": "Only word tokenization changes; character processing is unchanged",
+  "diagnostic_only": false,
+  "primary_alternative": "lexical-w-apostrophe-C0.3-a1",
+  "primary_selection": {
+    "best_mean_config": "lexical-w-original-C0.3-a1",
+    "best_mean": 0.6412136525240718,
+    "best_standard_error": 0.01280100988696779,
+    "cutoff": 0.6284126426371041,
+    "eligible": [
+      "lexical-w-original-C0.3-a1",
+      "lexical-w-apostrophe-C0.3-a1"
+    ],
+    "selected": "lexical-w-original-C0.3-a1",
+    "limitation": "One-SE simplicity heuristic; dependent folds and reused selection data preclude a significance claim"
+  },
+  "alternative_supported": false,
+  "retuning": {
+    "status": "not_run",
+    "reason": "Primary one-SE comparison did not support changing tokenizer"
+  },
+  "selected": "lexical-w-original-C0.3-a1",
+  "configurations": [
+    "lexical-w-original-C0.3-a1",
+    "lexical-w-apostrophe-C0.3-a1"
+  ]
+}

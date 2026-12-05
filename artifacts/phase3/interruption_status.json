@@ -1,0 +1,43 @@
+{
+  "status": "stopped_by_user",
+  "at_utc": "2026-12-05T15:43:06.454186+00:00",
+  "reason": "User clarified local runs were not required and requested a summary. No further model fitting, inference or experiment execution authorized by this summary task.",
+  "background_training_process": {
+    "pid": 26523,
+    "stdout_stderr_verified": "EXP-10B-11.log",
+    "signal": "SIGINT",
+    "exit_code": 130
+  },
+  "fully_evaluated_phase3_configurations": 23,
+  "culture_conditioned": {
+    "status": "partially_executed_interrupted_by_user",
+    "completed_outer_folds": [
+      {
+        "fold": 0,
+        "macro_f1": 0.6293864519625167,
+        "selected_epoch": 2
+      }
+    ],
+    "registered_outer_folds": 5,
+    "cv_mean": null
+  },
+  "EXP-12": "not_executed",
+  "seed_repeats": "not_executed",
+  "phase3_historical_holdout": "not_executed",
+  "phase3_final_selection": "not_frozen",
+  "phase3_final_refit_test_export": "not_executed",
+  "phase3_notebook": "builder implemented; notebook not generated or executed",
+  "best_completed_config": "qwen-hybrid-C0.3-a1",
+  "best_completed_cv_f1": 0.6868862286661702,
+  "tests_passed": 70,
+  "clean_install_verified": true,
+  "linear_reproduction": "20configs x5folds, saved frozen embeddings, bit-identical probabilities",
+  "nested_diagnostic": {
+    "status": "fully_evaluated",
+    "mean_outer_f1": 0.6776136692151737,
+    "std_outer_f1": 0.023061717723307267,
+    "scope": "Only frozen/hybrid selection procedure; not full Phase3 architecture selection"
+  },
+  "preservation": "261 prior files byte-unchanged at last verification",
+  "summary_csv": "artifacts/phase3/all_runs_summary.csv"
+}

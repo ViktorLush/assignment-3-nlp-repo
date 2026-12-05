@@ -1,0 +1,6 @@
+{
+  "status": "fully_evaluated",
+  "configurations": [
+    "deberta-frozen-five-seed42"
+  ]
+}

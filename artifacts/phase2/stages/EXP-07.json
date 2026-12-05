@@ -1,0 +1,56 @@
+{
+  "experiment": "EXP-07",
+  "status": "completed",
+  "completed_at_utc": "2026-12-05T14:24:33.874787+00:00",
+  "parent": "lexical-w-original-C0.3-a1",
+  "hypothesis": "Add semantic features to unchanged lexical block; fixed-weight comparison then conditional predefined weight/C grid",
+  "selected": "hybrid-w-original-C0.1-a1",
+  "selection": {
+    "best_mean_config": "hybrid-w-original-C1-a1",
+    "best_mean": 0.6561041997939665,
+    "best_standard_error": 0.010884988267909628,
+    "cutoff": 0.6452192115260569,
+    "eligible": [
+      "hybrid-w-original-C0.3-a1",
+      "hybrid-w-original-C0.1-a0.25",
+      "hybrid-w-original-C0.3-a0.25",
+      "hybrid-w-original-C1-a0.25",
+      "hybrid-w-original-C3-a0.25",
+      "hybrid-w-original-C0.1-a1",
+      "hybrid-w-original-C1-a1"
+    ],
+    "selected": "hybrid-w-original-C0.1-a1",
+    "limitation": "One-SE simplicity heuristic; dependent folds and reused selection data preclude a significance claim"
+  },
+  "fixed_weight_configuration": "hybrid-w-original-C0.3-a1",
+  "semantic_same_C_control": "semantic-wc-original-C0.3-a1",
+  "optimized_semantic_reference": "semantic-wc-original-C0.3-a1",
+  "tuning_condition": {
+    "cutoff": 0.6284126426371041,
+    "fixed_hybrid_mean": 0.6510865402991456,
+    "grid_warranted": true
+  },
+  "configurations": [
+    "hybrid-w-original-C0.3-a1",
+    "hybrid-w-original-C0.01-a0.25",
+    "hybrid-w-original-C0.03-a0.25",
+    "hybrid-w-original-C0.1-a0.25",
+    "hybrid-w-original-C0.3-a0.25",
+    "hybrid-w-original-C1-a0.25",
+    "hybrid-w-original-C3-a0.25",
+    "hybrid-w-original-C10-a0.25",
+    "hybrid-w-original-C0.01-a1",
+    "hybrid-w-original-C0.03-a1",
+    "hybrid-w-original-C0.1-a1",
+    "hybrid-w-original-C1-a1",
+    "hybrid-w-original-C3-a1",
+    "hybrid-w-original-C10-a1",
+    "hybrid-w-original-C0.01-a4",
+    "hybrid-w-original-C0.03-a4",
+    "hybrid-w-original-C0.1-a4",
+    "hybrid-w-original-C0.3-a4",
+    "hybrid-w-original-C1-a4",
+    "hybrid-w-original-C3-a4",
+    "hybrid-w-original-C10-a4"
+  ]
+}

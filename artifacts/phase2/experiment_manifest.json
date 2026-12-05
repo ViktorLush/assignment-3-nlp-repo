@@ -1,0 +1,481 @@
+{
+  "created_before_model_runs_at_utc": "2026-12-05T14:14:58.016882+00:00",
+  "train_sha256": "183ae70b5600a97dfe2a783bd1287c293e88680e06fefd0632bbf878e0739748",
+  "phase1_split_sha256": "9f9f6300fa9fdf4d5956ca1c2f3a51f6914c370e9023391cf4ba07d311e4876f",
+  "preserved_files": {
+    "AGENTS.md": "4c9e34f70cf619ab4f02b8d771ba22dd8bc40238708803f258d3fc0c3a6ad437",
+    "artifacts/phase1/data_audit.json": "e63e63502f2cfffb998a77785e0e10ec62c8b7626968bf330357014b18ea8be2",
+    "artifacts/phase1/export_validation.json": "c2c8bd3a612830e05405bf43c6bb4eefc549f0cc83b041ce4b65761be8824184",
+    "artifacts/phase1/metrics.json": "6e037f70a4b1ea81db635f3348abb3ebd36f111fbe60b78ec31211133ed72e66",
+    "artifacts/phase1/model_selection.json": "944f4bb3b0502fe4843fba51dabbb20365d7771d7ad2e2557ccd6a78842bd9f9",
+    "artifacts/phase1/run.json": "dfef5b66deac6d53d99a707ab6773460a8f7b1099e13e889bfda498e9ce76539",
+    "artifacts/phase1/run_history.jsonl": "b112145bc9b8b89102da0721e3986dcf915f9ff0e656b6acc83c2250a4c5d6d9",
+    "artifacts/phase1/split.json": "9f9f6300fa9fdf4d5956ca1c2f3a51f6914c370e9023391cf4ba07d311e4876f",
+    "artifacts/phase1/split_diagnostics.json": "b29898aeb4e3fa1b22f5e118f4e56426d9eced8eee8748988c8d979468848639",
+    "artifacts/phase1/train_eda.json": "5ffca871709712e00e6af3f2a4a1a2e1d5b9c36220038ee1f59b4e4d997ae107",
+    "artifacts/phase1/train_eda.png": "959dcda2684cbfbf3a88e136edd793c4a4298ff3fffe237a02873bd4bbe51b34",
+    "artifacts/phase1/validation_errors.json": "59f8a8315c72ce2b86f1f6ce0d1bcaf71d1fa485013274c154b7fa9f68f98a41",
+    "artifacts/phase1/validation_predictions.npz": "d32ac879fa331fd2c7ef50b722213d6500c0d13780ee6d7b911e2f84529442ee",
+    "artifacts/submission.zip": "bc4cc9dcb9b51fcd63fc134181f69ae57d616d3d0732b055b7fb89ecdf5ffa0f",
+    "assignment3_phase1.ipynb": "093309ec835f462dae191a060134c7ca53247f377617bdca4da586a450b28449",
+    "data/public_data/README.md": "30854c11e6c0053f6571bd5c2bf0469e026c28feec11bf234338c0a5bb870a88",
+    "data/public_data/train.csv": "183ae70b5600a97dfe2a783bd1287c293e88680e06fefd0632bbf878e0739748",
+    "data/submission-2.csv": "e72d3816737320855097ab1d56123b052be14986746d1396f3e10f9a11fb72cd",
+    "data/submission.csv": "7f31a56c64a0ee0ed7c1c48090ef4f218385be4b88215b174fd37dee3018a797",
+    "data/test.csv": "5f659c69a4adf7cced8c3d3d34cffd36e8df4650d72ac70536241c61454b616f",
+    "info/assignment-3-toxicity-across-cultures.pdf": "db2c099b6783e0009af356d00eb92967b1398088bc41a2da36e6d143ba72b829",
+    "info/assignment-evaluation-criterion-2.pdf": "64bcbc40d897663102a3eef7de7a237658d4eb1d183e5cef3ce99fc37dd2476e",
+    "requirements.lock.txt": "cce5b0c5548695e931ac7e5c84acc59ca8c938414083ec5ea733a934d258cd8f",
+    "requirements.txt": "860850a958dac44d60066fde1aa957f480765f7ef9b25727a78ddeb7b47eb73e",
+    "src/toxicity/__init__.py": "eb8bc67369eeb9a9b5e6209ece8712182a12c5cc7879800b30c2544bb450ebdf",
+    "src/toxicity/data.py": "d6db3c0bd2012bcc9ac199e384f710c89eafeb5c9e55a52d169bdf9816f6669d",
+    "src/toxicity/exploration.py": "3dbd1b0b19c7fe30f94bc7385ea5c0b49a3e3f8f8223565e55f4180426360d14",
+    "src/toxicity/export.py": "f3410ccbb0ddc78457ae3781b7eae586cf23486da32ed7f3f3ec1b2ede6b7183",
+    "src/toxicity/metrics.py": "bb6a2ce394fb56684dd393b325b4d258a357412a2a84d650ae33219fa433d9eb",
+    "src/toxicity/models.py": "1b84ba66ff02150185e7603c68428d833af3b5d51451bdd86e1806acb6174747",
+    "src/toxicity/phase1.py": "f917df4916de0b3628554b918d857052e749cfbf1caadc12e63f7bee51039b01",
+    "src/toxicity/validation.py": "eb6375fbabc88c30027e6a7e5d360840697b23990a66ed3eeb32fe627b5cf461"
+  },
+  "environment_at_registration": {
+    "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]",
+    "executable": "/Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/.venv/bin/python",
+    "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+    "device": "CPU",
+    "threads": 1,
+    "versions": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "iterative-stratification": "0.1.9",
+      "matplotlib": "3.11.2",
+      "pytest": "9.2.0",
+      "nbformat": "5.11.1",
+      "nbclient": "0.11.0",
+      "ipykernel": "7.4.0"
+    },
+    "threadpools": [
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libomp",
+        "filepath": "/Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/.venv/lib/python3.14/site-packages/sklearn/.dylibs/libomp.dylib",
+        "version": null
+      }
+    ],
+    "nondeterminism": "Seeded split and liblinear; single-thread CPU. Floating-point/library differences may affect results on other environments."
+  },
+  "seed": 42,
+  "fold_count": 5,
+  "cv_protocol": "Group-level iterative stratification using presence of each of ten culture/class events; preserve Phase 1 groups and outer fitting rows",
+  "primary_metric": "Mean inner-fold official Macro F1; sample SD (ddof=1); pooled OOF additionally reported",
+  "selection_rule": "One standard error: shortlist mean >= best mean - SD(best)/sqrt(5). Prefer lexical over semantic over hybrid; word over char over both; original tokenizer; smaller C; alpha nearest 1. This is a simplicity heuristic, not a significance test.",
+  "C_grid": [
+    0.01,
+    0.03,
+    0.1,
+    0.3,
+    1.0,
+    3.0,
+    10.0
+  ],
+  "lexical_candidates": [
+    {
+      "kind": "lexical",
+      "representation": "word",
+      "C": 0.01,
+      "tokenizer": "original",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "word",
+      "C": 0.03,
+      "tokenizer": "original",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "word",
+      "C": 0.1,
+      "tokenizer": "original",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "word",
+      "C": 0.3,
+      "tokenizer": "original",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "word",
+      "C": 1.0,
+      "tokenizer": "original",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "word",
+      "C": 3.0,
+      "tokenizer": "original",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "word",
+      "C": 10.0,
+      "tokenizer": "original",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "char",
+      "C": 0.01,
+      "tokenizer": "original",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "char",
+      "C": 0.03,
+      "tokenizer": "original",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "char",
+      "C": 0.1,
+      "tokenizer": "original",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "char",
+      "C": 0.3,
+      "tokenizer": "original",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "char",
+      "C": 1.0,
+      "tokenizer": "original",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "char",
+      "C": 3.0,
+      "tokenizer": "original",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "char",
+      "C": 10.0,
+      "tokenizer": "original",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "word_char",
+      "C": 0.01,
+      "tokenizer": "original",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "word_char",
+      "C": 0.03,
+      "tokenizer": "original",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "word_char",
+      "C": 0.1,
+      "tokenizer": "original",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "word_char",
+      "C": 0.3,
+      "tokenizer": "original",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "word_char",
+      "C": 1.0,
+      "tokenizer": "original",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "word_char",
+      "C": 3.0,
+      "tokenizer": "original",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "word_char",
+      "C": 10.0,
+      "tokenizer": "original",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "word",
+      "C": 0.01,
+      "tokenizer": "apostrophe",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "word",
+      "C": 0.03,
+      "tokenizer": "apostrophe",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "word",
+      "C": 0.1,
+      "tokenizer": "apostrophe",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "word",
+      "C": 0.3,
+      "tokenizer": "apostrophe",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "word",
+      "C": 1.0,
+      "tokenizer": "apostrophe",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "word",
+      "C": 3.0,
+      "tokenizer": "apostrophe",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "word",
+      "C": 10.0,
+      "tokenizer": "apostrophe",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "word_char",
+      "C": 0.01,
+      "tokenizer": "apostrophe",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "word_char",
+      "C": 0.03,
+      "tokenizer": "apostrophe",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "word_char",
+      "C": 0.1,
+      "tokenizer": "apostrophe",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "word_char",
+      "C": 0.3,
+      "tokenizer": "apostrophe",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "word_char",
+      "C": 1.0,
+      "tokenizer": "apostrophe",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "word_char",
+      "C": 3.0,
+      "tokenizer": "apostrophe",
+      "alpha": 1.0
+    },
+    {
+      "kind": "lexical",
+      "representation": "word_char",
+      "C": 10.0,
+      "tokenizer": "apostrophe",
+      "alpha": 1.0
+    }
+  ],
+  "base_model_config": {
+    "word": {
+      "analyzer": "word",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2,
+      "max_df": 1.0,
+      "max_features": 30000,
+      "sublinear_tf": true,
+      "lowercase": true,
+      "strip_accents": null,
+      "norm": "l2",
+      "use_idf": true,
+      "smooth_idf": true,
+      "binary": false,
+      "token_pattern": "(?u)\\b\\w\\w+\\b"
+    },
+    "char": {
+      "analyzer": "char_wb",
+      "ngram_range": [
+        3,
+        5
+      ],
+      "min_df": 2,
+      "max_df": 1.0,
+      "max_features": 50000,
+      "sublinear_tf": true,
+      "lowercase": true,
+      "strip_accents": null,
+      "norm": "l2",
+      "use_idf": true,
+      "smooth_idf": true,
+      "binary": false
+    },
+    "logistic_regression": {
+      "C": 1.0,
+      "solver": "liblinear",
+      "max_iter": 1000,
+      "tol": 0.0001,
+      "fit_intercept": true,
+      "class_weight": null,
+      "random_state": 42
+    },
+    "threshold": 0.5,
+    "description": "Independent binary LR outputs; concatenated word and character TF-IDF; no tuning"
+  },
+  "fixed_settings": "Five independent L2 logistic heads, liblinear, random_state=42, tol=1e-4, max_iter=1000, threshold>=0.5. No tuning on holdout/test.",
+  "sequence": {
+    "EXP-00": {
+      "parent": "Phase 1",
+      "hypothesis": "Exact baseline reproduces saved holdout predictions and supplies inner-CV reference",
+      "config": {
+        "kind": "lexical",
+        "representation": "word_char",
+        "C": 1.0,
+        "tokenizer": "original",
+        "alpha": 1.0
+      }
+    },
+    "EXP-01": {
+      "parent": "EXP-00",
+      "change": "Only C over declared grid; choose by one-SE rule"
+    },
+    "EXP-02": {
+      "parent": "EXP-01",
+      "change": "Only lexical representation at C=1 and EXP-01 C, then independently optimize C for each representation and jointly select by one-SE"
+    },
+    "EXP-03": {
+      "parent": "EXP-02 word-containing winner (diagnostic if overall winner is char-only)",
+      "change": "Only word tokenizer at fixed selected C; normalize curly apostrophes, preserve internal apostrophes, keep single-character token exclusion. Retune C over grid only if primary one-SE comparison retains alternative."
+    },
+    "EXP-04": {
+      "parent": "EXP-02/03",
+      "change": "Freeze one-SE selection between feature winner and supported tokenizer candidate; no further search"
+    },
+    "EXP-05": {
+      "parent": "EXP-00/04",
+      "change": "Frozen normalized MiniLM embeddings replace lexical features; C=1; diagnostic scaling difference acknowledged"
+    },
+    "EXP-06": {
+      "parent": "EXP-05",
+      "change": "Only embedding-head C over identical grid, select by one-SE"
+    },
+    "EXP-07": {
+      "parent": "EXP-04",
+      "change": "Add frozen embeddings at C=lexical winner C, alpha=1; compare semantic-only at same C too. If fixed hybrid mean >= max(individual optimized means)-SE(best individual), search declared alpha x C grid, otherwise stop hybrid tuning."
+    }
+  },
+  "encoder": {
+    "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "license": "apache-2.0",
+    "permission_source": "Project owner clarification in this conversation",
+    "pooling": "attention-mask mean pooling",
+    "normalization": "L2 row normalization",
+    "dimensions": 384,
+    "max_length": 256,
+    "batch_size": 32,
+    "device": "cpu",
+    "dtype": "float32",
+    "seed": 42,
+    "input": "Original unmodified text; no query prefix; checkpoint's own tokenizer",
+    "frozen": true
+  },
+  "hybrid": {
+    "alphas": [
+      0.25,
+      1.0,
+      4.0
+    ],
+    "C_grid": [
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0,
+      3.0,
+      10.0
+    ],
+    "lexical_scaling": "Original individual TF-IDF blocks stay L2 normalized; no additional learned scaling",
+    "semantic_weight": "alpha * sqrt(number of lexical branches), matching nominal block norms; sparse hstack, no TF-IDF densification",
+    "selection": "One-SE; pure lexical preferred over semantic over hybrid if within uncertainty"
+  },
+  "final_selection": "One-SE across frozen lexical winner, independently regularized semantic winner and hybrid winner. Freeze before final holdout batch. Do not revise based on holdout ranking.",
+  "candidate_export": "If retained final config differs from original and has strictly higher inner-CV mean, refit on all 1000 train rows and export a separate phase2 ZIP; otherwise retain Phase 1 archive",
+  "diagnostics": {
+    "bootstrap": {
+      "repetitions": 1000,
+      "seed": 42,
+      "unit": "group resampled within fold",
+      "interval": "paired pooled F1 percentile 95%; descriptive after selection"
+    },
+    "character_bins": [
+      0,
+      80,
+      120,
+      160,
+      1000000
+    ],
+    "second_person_regex": "\\b(?:you|your|yours|yourself|yourselves)\\b",
+    "examples": "At most 3 examples per transition per culture, ascending original row ID; save locally for independent review, never use as selection criteria"
+  },
+  "claims_to_verify": {
+    "Grok_full_review": "Not found in repository; pasted summary only",
+    "Grok_in_sample_f1": 0.9795,
+    "owner_reported_codabench_f1": 0.658505219039076,
+    "leaderboard_evidence": "Owner report only; no ID/link/screenshot verified. Not used for selection."
+  },
+  "limitations": "OOF selection diagnostics are not unbiased generalization estimates. Previously inspected holdout is not independent of hypothesis development. No statistical-established improvement is assumed."
+}

@@ -1,0 +1,12 @@
+{
+  "status": "interrupted_by_user",
+  "completed_outer_folds": [
+    {
+      "fold": 0,
+      "macro_f1": 0.6293864519625167,
+      "selected_epoch": 2
+    }
+  ],
+  "cv_mean": null,
+  "at_utc": "2026-12-05T15:43:06.454186+00:00"
+}

@@ -1,0 +1,85 @@
+{
+  "status": "completed",
+  "source_and_test_bundle_matches_repository": true,
+  "embedded_files": 17,
+  "all_original_phase1_source_tests_notebook_and_artifacts_preserved": true,
+  "preserved_file_count": 32,
+  "unique_completed_configurations": 50,
+  "fold_fits": 250,
+  "independent_binary_head_fits": 1250,
+  "primary_score": "mean five inner-fold official Macro F1; SD ddof=1",
+  "fresh_kernel_execution": {
+    "status": "completed",
+    "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]",
+    "executable": "/private/tmp/assignment3-phase1-clean/bin/python",
+    "notebook": "assignment3_phase2.ipynb",
+    "workdir": "/tmp/assignment3-phase2-notebook-isolated",
+    "started_at_utc": "2026-12-05T14:34:08.672284+00:00",
+    "executed_code_cells": 36,
+    "finished_at_utc": "2026-12-05T14:35:40.580339+00:00"
+  },
+  "notebook_replay_output": "/tmp/assignment3-phase2-notebook-isolated/artifacts/phase2_notebook_reproduction",
+  "replay_identical_splits_true_labels_predicted_labels_metrics_selection_holdout_predictions": true,
+  "max_replay_oof_probability_abs_difference": 0.0,
+  "all_oof_metrics_recomputed_from_prediction_arrays": true,
+  "tests": {
+    "count": 61,
+    "status": "passed",
+    "command": "PYTHONDONTWRITEBYTECODE=1 /tmp/assignment3-phase1-clean/bin/python -m pytest -q",
+    "log": "tests_final.log",
+    "notebook_log": "notebook_tests.log"
+  },
+  "dependencies": {
+    "base_lock": "requirements.lock.txt",
+    "phase2_lock": "requirements-phase2.lock.txt",
+    "encoder_install_command": "/tmp/assignment3-phase1-clean/bin/python -m pip install --disable-pip-version-check --no-cache-dir torch transformers",
+    "encoder_install_log": "encoder_install.log",
+    "lock_install_log": "lock_install_check.log",
+    "pip_check_log": "pip_check.log"
+  },
+  "baseline_reproduced_train_799": {
+    "macro_f1": 0.9794732316366058,
+    "per_culture": {
+      "Ethiopia": 0.9749655345281363,
+      "India": 0.9799741844931513,
+      "Italy": 0.9774709575547953,
+      "Nigeria": 0.9824780701754385,
+      "Russia": 0.9824774114315075
+    }
+  },
+  "selected_config": "lexical-w-original-C0.3-a1",
+  "selection_fixed_before_holdout": true,
+  "candidate_export": "Not generated: registered export criterion not met. No test inference for Phase 2.",
+  "phase1_submission_sha256": "bc4cc9dcb9b51fcd63fc134181f69ae57d616d3d0732b055b7fb89ecdf5ffa0f",
+  "study_commands": [
+    "PYTHONPATH=src .venv/bin/python -m toxicity.phase2 --stage init",
+    "PYTHONPATH=src .venv/bin/python -m toxicity.phase2 --stage 00",
+    "PYTHONPATH=src .venv/bin/python -m toxicity.phase2 --stage 01",
+    "PYTHONPATH=src .venv/bin/python -m toxicity.phase2 --stage 02",
+    "PYTHONPATH=src .venv/bin/python -m toxicity.phase2 --stage 03",
+    "PYTHONPATH=src .venv/bin/python -m toxicity.phase2 --stage 04",
+    "PYTHONPATH=src /tmp/assignment3-phase1-clean/bin/python -m toxicity.phase2 --stage 05",
+    "PYTHONPATH=src /tmp/assignment3-phase1-clean/bin/python -m toxicity.phase2 --stage 06",
+    "PYTHONPATH=src /tmp/assignment3-phase1-clean/bin/python -m toxicity.phase2 --stage 07",
+    "PYTHONPATH=src HF_HUB_OFFLINE=1 /tmp/assignment3-phase1-clean/bin/python -m toxicity.phase2 --stage final",
+    "PYTHONPATH=src MPLCONFIGDIR=.cache/matplotlib XDG_CACHE_HOME=.cache .venv/bin/python -m toxicity.phase2_report",
+    ".venv/bin/python scripts/build_phase2_notebook.py"
+  ],
+  "notebook_execution_command": "TOXICITY_TRAIN_PATH=<official train path> TOXICITY_TEST_PATH=<official test path> PHASE2_CHECKPOINT_CACHE=<artifacts/phase2/cache/checkpoint> HF_HUB_OFFLINE=1 /tmp/assignment3-phase1-clean/bin/python scripts/execute_notebook.py --notebook assignment3_phase2.ipynb --workdir /tmp/assignment3-phase2-notebook-isolated --log artifacts/phase2/notebook_execution.json",
+  "bootstrap": "1000 paired group resamples within folds, seed42; descriptive selected-OOF intervals only",
+  "remaining_limitations": [
+    "Official template unavailable",
+    "Authorized direct dataset acquisition URL unverified",
+    "Official scoring-code parity unavailable",
+    "AI-assistance disclosure policy, course deadline, results grading unresolved",
+    "Unknown encoder pretraining overlap; no test-text search",
+    "Original full Grok review absent; semantic error category adjudication pending",
+    "Owner-reported Phase1 leaderboard score lacks ID/link/screenshot; no Phase2 upload"
+  ],
+  "resume_verified": {
+    "command": "PYTHONPATH=src HF_HUB_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m toxicity.phase2 --stage all",
+    "status": "passed",
+    "protected_phase2_artifacts_byte_identical": 120,
+    "no_retraining_or_repeat_holdout": true
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "registered_at_utc": "2026-12-05T15:23:53.207646+00:00",
+  "timing": "Supplement registered after ordinary Qwen CV scores were observed, before executing any nested diagnostic fits. Not an untouched confirmatory experiment.",
+  "scope": "Only the same 20 already-registered frozen/hybrid configurations; no new model, threshold, C, or feature choices. Excluded from global ranking and export decisions.",
+  "outer": "Identical five registered grouped folds on799rows",
+  "inner": "Four grouped multilabel folds inside each outer fitting partition; same seed42",
+  "selection": "Highest mean inner-fold official F1; exact ties semantic before hybrid, then smaller C, then alpha nearest1. Applied once per outer fit.",
+  "candidates": [
+    {
+      "kind": "semantic",
+      "C": 0.03,
+      "alpha": 1.0
+    },
+    {
+      "kind": "semantic",
+      "C": 0.1,
+      "alpha": 1.0
+    },
+    {
+      "kind": "semantic",
+      "C": 0.3,
+      "alpha": 1.0
+    },
+    {
+      "kind": "semantic",
+      "C": 1.0,
+      "alpha": 1.0
+    },
+    {
+      "kind": "semantic",
+      "C": 3.0,
+      "alpha": 1.0
+    },
+    {
+      "kind": "hybrid",
+      "C": 0.03,
+      "alpha": 0.5
+    },
+    {
+      "kind": "hybrid",
+      "C": 0.1,
+      "alpha": 0.5
+    },
+    {
+      "kind": "hybrid",
+      "C": 0.3,
+      "alpha": 0.5
+    },
+    {
+      "kind": "hybrid",
+      "C": 1.0,
+      "alpha": 0.5
+    },
+    {
+      "kind": "hybrid",
+      "C": 3.0,
+      "alpha": 0.5
+    },
+    {
+      "kind": "hybrid",
+      "C": 0.03,
+      "alpha": 1.0
+    },
+    {
+      "kind": "hybrid",
+      "C": 0.1,
+      "alpha": 1.0
+    },
+    {
+      "kind": "hybrid",
+      "C": 0.3,
+      "alpha": 1.0
+    },
+    {
+      "kind": "hybrid",
+      "C": 1.0,
+      "alpha": 1.0
+    },
+    {
+      "kind": "hybrid",
+      "C": 3.0,
+      "alpha": 1.0
+    },
+    {
+      "kind": "hybrid",
+      "C": 0.03,
+      "alpha": 2.0
+    },
+    {
+      "kind": "hybrid",
+      "C": 0.1,
+      "alpha": 2.0
+    },
+    {
+      "kind": "hybrid",
+      "C": 0.3,
+      "alpha": 2.0
+    },
+    {
+      "kind": "hybrid",
+      "C": 1.0,
+      "alpha": 2.0
+    },
+    {
+      "kind": "hybrid",
+      "C": 3.0,
+      "alpha": 2.0
+    }
+  ],
+  "interpretation": "Nested evaluation of restricted frozen-family selection only; full Phase3 architecture-selection procedure is not nested. Earlier hypotheses and checkpoints were informed by reused data."
+}

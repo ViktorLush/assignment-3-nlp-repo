@@ -1,0 +1,30 @@
+{
+  "experiment": "EXP-06",
+  "status": "completed",
+  "completed_at_utc": "2026-12-05T14:23:37.377258+00:00",
+  "parent": "semantic-wc-original-C1-a1",
+  "hypothesis": "Only C changes for frozen semantic features; compare independently regularized representations",
+  "selected": "semantic-wc-original-C0.3-a1",
+  "selection": {
+    "best_mean_config": "semantic-wc-original-C1-a1",
+    "best_mean": 0.6379841553708889,
+    "best_standard_error": 0.011276645893898759,
+    "cutoff": 0.6267075094769902,
+    "eligible": [
+      "semantic-wc-original-C0.3-a1",
+      "semantic-wc-original-C1-a1",
+      "semantic-wc-original-C3-a1"
+    ],
+    "selected": "semantic-wc-original-C0.3-a1",
+    "limitation": "One-SE simplicity heuristic; dependent folds and reused selection data preclude a significance claim"
+  },
+  "configurations": [
+    "semantic-wc-original-C0.01-a1",
+    "semantic-wc-original-C0.03-a1",
+    "semantic-wc-original-C0.1-a1",
+    "semantic-wc-original-C0.3-a1",
+    "semantic-wc-original-C1-a1",
+    "semantic-wc-original-C3-a1",
+    "semantic-wc-original-C10-a1"
+  ]
+}

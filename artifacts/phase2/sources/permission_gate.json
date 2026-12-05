@@ -1,0 +1,41 @@
+{
+  "status": "permitted",
+  "checked_on": "2026-12-05",
+  "permission_source": "Project owner clarification in this conversation",
+  "permission_text": "you can use pretrained models and frozen embeddings. In architectural way you can use whatever you want, but do not use another data sources to train models. only official data",
+  "course_context": "Assignment section 3.1 also suggests encoder and checkpoint-based methods; competition public terms contain no external-model restriction. User confirms permission for this project.",
+  "checkpoint": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "license": "apache-2.0",
+  "model_card_url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/blob/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md",
+  "selection_rationale": "One small English general sentence encoder for CPU efficiency; selected before examining its performance. No other encoder benchmark.",
+  "known_training_sources": [
+    "s2orc",
+    "flax-sentence-embeddings/stackexchange_xml",
+    "ms_marco",
+    "gooaq",
+    "yahoo_answers_topics",
+    "code_search_net",
+    "search_qa",
+    "eli5",
+    "snli",
+    "multi_nli",
+    "wikihow",
+    "natural_questions",
+    "trivia_qa",
+    "embedding-data/sentence-compression",
+    "embedding-data/flickr30k-captions",
+    "embedding-data/altlex",
+    "embedding-data/simple-wiki",
+    "embedding-data/QQP",
+    "embedding-data/SPECTER",
+    "embedding-data/PAQ_pairs",
+    "embedding-data/WikiAnswers"
+  ],
+  "overlap_risk": "Model card lists broad web/sentence-pair corpora. Dataset source provenance is not sufficient to rule out overlap. No exact overlap check or test-text search performed. No known assignment-specific training is established.",
+  "downstream_data": "Only the official 799 fitting texts during selection, 1,000 labeled train texts for final refit; no external corpora will be downloaded.",
+  "remaining_restrictions": [
+    "Frozen encoder only, no fine-tuning, SetFit, threshold optimization, probability ensembles or external labeled data in this phase.",
+    "AI-assistance disclosure policy and official template remain unresolved."
+  ]
+}

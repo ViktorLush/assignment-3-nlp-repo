@@ -1,0 +1,72 @@
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1495.12it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   0%|          | 1/310 [00:01<09:29,  1.84s/it]Loading weights:  97%|█████████▋| 300/310 [00:01<00:00, 215.57it/s]Loading weights: 100%|██████████| 310/310 [00:01<00:00, 156.85it/s]
+Qwen encoding 0 / 799
+Qwen encoding 128 / 799
+Qwen encoding 256 / 799
+Qwen encoding 384 / 799
+Qwen encoding 512 / 799
+Qwen encoding 640 / 799
+Qwen encoding 768 / 799
+Restricted nested outer fold 0 0.6425261476993758 {'kind': 'hybrid', 'C': 3.0, 'alpha': 2.0}
+Restricted nested outer fold 1 0.6972282478941304 {'kind': 'semantic', 'C': 1.0, 'alpha': 1.0}
+Restricted nested outer fold 2 0.6726566659540725 {'kind': 'hybrid', 'C': 1.0, 'alpha': 2.0}
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+  File "/Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/src/toxicity/phase3_nested.py", line 61, in run
+    _,pv,_=fit_linear(cfg['kind'],cfg['C'],cfg['alpha'],study.texts[f],study.y[f],study.texts[v],embeddings[f],embeddings[v])
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/src/toxicity/phase3_core.py", line 140, in fit_linear
+    heads.fit(xf,fit_y)
+    ~~~~~~~~~^^^^^^^^^^
+  File "/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/sklearn/multioutput.py", line 540, in fit
+    super().fit(X, Y, sample_weight=sample_weight, **fit_params)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/sklearn/base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/sklearn/multioutput.py", line 271, in fit
+    self.estimators_ = Parallel(n_jobs=self.n_jobs)(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        delayed(_fit_estimator)(
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        for i in range(y.shape[1])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/sklearn/utils/parallel.py", line 91, in __call__
+    return super().__call__(iterable_with_config_and_warning_filters)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/joblib/parallel.py", line 2012, in __call__
+    return output if self.return_generator else list(output)
+                                                ~~~~^^^^^^^^
+  File "/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/joblib/parallel.py", line 1940, in _get_sequential_output
+    res = func(*args, **kwargs)
+  File "/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/sklearn/utils/parallel.py", line 184, in __call__
+    return self.function(*args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/sklearn/multioutput.py", line 64, in _fit_estimator
+    estimator.fit(X, y, **fit_params)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/sklearn/base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/sklearn/linear_model/_logistic.py", line 1478, in fit
+    self.coef_, self.intercept_, self.n_iter_ = _fit_liblinear(
+                                                ~~~~~~~~~~~~~~^
+        X,
+        ^^
+    ...<11 lines>...
+        sample_weight=sample_weight,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/private/tmp/assignment3-phase1-clean/lib/python3.14/site-packages/sklearn/svm/_base.py", line 1275, in _fit_liblinear
+    raw_coef_, n_iter_ = liblinear.train_wrap(
+                         ~~~~~~~~~~~~~~~~~~~~^
+        X,
+        ^^
+    ...<10 lines>...
+        sample_weight,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+KeyboardInterrupt

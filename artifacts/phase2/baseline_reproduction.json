@@ -1,0 +1,165 @@
+{
+  "training": {
+    "macro_f1": 0.9794732316366058,
+    "per_culture": {
+      "Ethiopia": 0.9749655345281363,
+      "India": 0.9799741844931513,
+      "Italy": 0.9774709575547953,
+      "Nigeria": 0.9824780701754385,
+      "Russia": 0.9824774114315075
+    }
+  },
+  "holdout": {
+    "macro_f1": 0.6522229320637309,
+    "per_culture": {
+      "Ethiopia": 0.6359147415696881,
+      "India": 0.6464511334076551,
+      "Italy": 0.6255309635591326,
+      "Nigeria": 0.6716336633663367,
+      "Russia": 0.6815841584158416
+    }
+  },
+  "identical_saved_holdout_predictions": true,
+  "feature_counts": {
+    "word": 3317,
+    "char": 14316
+  },
+  "total_dimensions": 17633,
+  "training_and_inference_seconds": 0.1439801660599187,
+  "holdout_exception": "EXP-00 explicitly verifies the already-recorded baseline only; no new candidate evaluated here",
+  "word_coefficient_diagnostics": {
+    "you": {
+      "Ethiopia": {
+        "coefficient": 1.1106311712137518,
+        "absolute_rank_in_word_branch": 1
+      },
+      "India": {
+        "coefficient": 0.48086407424239,
+        "absolute_rank_in_word_branch": 29
+      },
+      "Italy": {
+        "coefficient": 1.1526621537235797,
+        "absolute_rank_in_word_branch": 1
+      },
+      "Nigeria": {
+        "coefficient": 0.44992952109632056,
+        "absolute_rank_in_word_branch": 34
+      },
+      "Russia": {
+        "coefficient": 0.17001027523543144,
+        "absolute_rank_in_word_branch": 904
+      }
+    },
+    "your": {
+      "Ethiopia": {
+        "coefficient": 1.0011956429948152,
+        "absolute_rank_in_word_branch": 2
+      },
+      "India": {
+        "coefficient": 1.1818364084915411,
+        "absolute_rank_in_word_branch": 1
+      },
+      "Italy": {
+        "coefficient": 1.0346031882769013,
+        "absolute_rank_in_word_branch": 2
+      },
+      "Nigeria": {
+        "coefficient": 0.1267549993057648,
+        "absolute_rank_in_word_branch": 1569
+      },
+      "Russia": {
+        "coefficient": 0.6329732035482061,
+        "absolute_rank_in_word_branch": 7
+      }
+    },
+    "re": {
+      "Ethiopia": {
+        "coefficient": 0.3013658417984204,
+        "absolute_rank_in_word_branch": 157
+      },
+      "India": {
+        "coefficient": 0.35020094312432987,
+        "absolute_rank_in_word_branch": 102
+      },
+      "Italy": {
+        "coefficient": 0.11891646573659721,
+        "absolute_rank_in_word_branch": 1562
+      },
+      "Nigeria": {
+        "coefficient": 0.5369286539628413,
+        "absolute_rank_in_word_branch": 17
+      },
+      "Russia": {
+        "coefficient": -0.37726106119375163,
+        "absolute_rank_in_word_branch": 78
+      }
+    },
+    "ve": {
+      "Ethiopia": {
+        "coefficient": -0.7018226611794338,
+        "absolute_rank_in_word_branch": 3
+      },
+      "India": {
+        "coefficient": 0.31304264467794896,
+        "absolute_rank_in_word_branch": 152
+      },
+      "Italy": {
+        "coefficient": -0.021254889509126677,
+        "absolute_rank_in_word_branch": 2883
+      },
+      "Nigeria": {
+        "coefficient": 0.2946552638023448,
+        "absolute_rank_in_word_branch": 183
+      },
+      "Russia": {
+        "coefficient": -0.3508584046485857,
+        "absolute_rank_in_word_branch": 100
+      }
+    },
+    "don": {
+      "Ethiopia": {
+        "coefficient": 0.2844638533623878,
+        "absolute_rank_in_word_branch": 198
+      },
+      "India": {
+        "coefficient": 0.2557625225500499,
+        "absolute_rank_in_word_branch": 284
+      },
+      "Italy": {
+        "coefficient": 0.19544239892659687,
+        "absolute_rank_in_word_branch": 624
+      },
+      "Nigeria": {
+        "coefficient": 0.2951579872651687,
+        "absolute_rank_in_word_branch": 180
+      },
+      "Russia": {
+        "coefficient": 0.1131945600334266,
+        "absolute_rank_in_word_branch": 1667
+      }
+    },
+    "won": {
+      "Ethiopia": {
+        "coefficient": 0.25073560136403844,
+        "absolute_rank_in_word_branch": 305
+      },
+      "India": {
+        "coefficient": 0.27228265954928677,
+        "absolute_rank_in_word_branch": 232
+      },
+      "Italy": {
+        "coefficient": -0.05200104010483696,
+        "absolute_rank_in_word_branch": 2372
+      },
+      "Nigeria": {
+        "coefficient": 0.3593541506522201,
+        "absolute_rank_in_word_branch": 80
+      },
+      "Russia": {
+        "coefficient": -0.02557846716703859,
+        "absolute_rank_in_word_branch": 2809
+      }
+    }
+  },
+  "claim_limit": "Large coefficients do not establish causal shortcuts or semantic error mechanisms. Implicit/compositional toxicity has not been manually annotated."
+}

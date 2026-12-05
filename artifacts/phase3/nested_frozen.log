@@ -1,0 +1,5 @@
+Restricted nested outer fold 0 0.6425261476993758 {'kind': 'hybrid', 'C': 3.0, 'alpha': 2.0}
+Restricted nested outer fold 1 0.6972282478941304 {'kind': 'semantic', 'C': 1.0, 'alpha': 1.0}
+Restricted nested outer fold 2 0.6726566659540725 {'kind': 'hybrid', 'C': 1.0, 'alpha': 2.0}
+Restricted nested outer fold 3 0.6996236031460314 {'kind': 'hybrid', 'C': 0.3, 'alpha': 2.0}
+Restricted nested outer fold 4 0.6760336813822582 {'kind': 'hybrid', 'C': 1.0, 'alpha': 1.0}

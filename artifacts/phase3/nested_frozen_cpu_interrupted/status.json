@@ -1,0 +1,7 @@
+{
+  "status": "partially_executed_interrupted",
+  "included_in_global_selection": false,
+  "included_in_final_nested_estimate": false,
+  "reason": "Sandbox hid MPS, creating a separate CPU embedding cache. Restarted with original MPS embeddings for exact representation alignment. Three completed outer folds retained as partial evidence; no aggregate score reported.",
+  "process_stop": "First request rejected due unproven process identity. Read-only lsof confirmed nested log FD association; conditional SIGINT approved and completed. Clean-install and GPU training unaffected."
+}

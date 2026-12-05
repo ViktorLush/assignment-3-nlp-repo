@@ -1,0 +1,104 @@
+{
+  "experiment": "EXP-02",
+  "status": "completed",
+  "completed_at_utc": "2026-12-05T14:17:20.126563+00:00",
+  "parent": "lexical-wc-original-C0.03-a1",
+  "hypothesis": "Measure word and character contributions at fixed C, then with independent regularization",
+  "controlled": [
+    "lexical-w-original-C0.03-a1",
+    "lexical-c-original-C0.03-a1",
+    "lexical-wc-original-C0.03-a1",
+    "lexical-w-original-C1-a1",
+    "lexical-c-original-C1-a1",
+    "lexical-wc-original-C1-a1"
+  ],
+  "independently_optimized": {
+    "word": {
+      "best_mean_config": "lexical-w-original-C1-a1",
+      "best_mean": 0.6433145017636731,
+      "best_standard_error": 0.015005904246965667,
+      "cutoff": 0.6283085975167074,
+      "eligible": [
+        "lexical-w-original-C0.03-a1",
+        "lexical-w-original-C0.1-a1",
+        "lexical-w-original-C0.3-a1",
+        "lexical-w-original-C1-a1",
+        "lexical-w-original-C3-a1",
+        "lexical-w-original-C10-a1"
+      ],
+      "selected": "lexical-w-original-C0.03-a1",
+      "limitation": "One-SE simplicity heuristic; dependent folds and reused selection data preclude a significance claim"
+    },
+    "char": {
+      "best_mean_config": "lexical-c-original-C0.1-a1",
+      "best_mean": 0.642831344812865,
+      "best_standard_error": 0.011938691125138224,
+      "cutoff": 0.6308926536877267,
+      "eligible": [
+        "lexical-c-original-C0.03-a1",
+        "lexical-c-original-C0.1-a1",
+        "lexical-c-original-C0.3-a1",
+        "lexical-c-original-C1-a1",
+        "lexical-c-original-C3-a1"
+      ],
+      "selected": "lexical-c-original-C0.03-a1",
+      "limitation": "One-SE simplicity heuristic; dependent folds and reused selection data preclude a significance claim"
+    },
+    "word_char": {
+      "best_mean_config": "lexical-wc-original-C0.3-a1",
+      "best_mean": 0.6491278057907375,
+      "best_standard_error": 0.011837447299956498,
+      "cutoff": 0.637290358490781,
+      "eligible": [
+        "lexical-wc-original-C0.03-a1",
+        "lexical-wc-original-C0.1-a1",
+        "lexical-wc-original-C0.3-a1",
+        "lexical-wc-original-C1-a1"
+      ],
+      "selected": "lexical-wc-original-C0.03-a1",
+      "limitation": "One-SE simplicity heuristic; dependent folds and reused selection data preclude a significance claim"
+    }
+  },
+  "selected": "lexical-w-original-C0.3-a1",
+  "selection": {
+    "best_mean_config": "lexical-wc-original-C0.3-a1",
+    "best_mean": 0.6491278057907375,
+    "best_standard_error": 0.011837447299956498,
+    "cutoff": 0.637290358490781,
+    "eligible": [
+      "lexical-w-original-C0.3-a1",
+      "lexical-w-original-C1-a1",
+      "lexical-c-original-C0.03-a1",
+      "lexical-c-original-C0.1-a1",
+      "lexical-wc-original-C0.03-a1",
+      "lexical-wc-original-C0.1-a1",
+      "lexical-wc-original-C0.3-a1",
+      "lexical-wc-original-C1-a1"
+    ],
+    "selected": "lexical-w-original-C0.3-a1",
+    "limitation": "One-SE simplicity heuristic; dependent folds and reused selection data preclude a significance claim"
+  },
+  "configurations": [
+    "lexical-w-original-C0.01-a1",
+    "lexical-w-original-C0.03-a1",
+    "lexical-w-original-C0.1-a1",
+    "lexical-w-original-C0.3-a1",
+    "lexical-w-original-C1-a1",
+    "lexical-w-original-C3-a1",
+    "lexical-w-original-C10-a1",
+    "lexical-c-original-C0.01-a1",
+    "lexical-c-original-C0.03-a1",
+    "lexical-c-original-C0.1-a1",
+    "lexical-c-original-C0.3-a1",
+    "lexical-c-original-C1-a1",
+    "lexical-c-original-C3-a1",
+    "lexical-c-original-C10-a1",
+    "lexical-wc-original-C0.01-a1",
+    "lexical-wc-original-C0.03-a1",
+    "lexical-wc-original-C0.1-a1",
+    "lexical-wc-original-C0.3-a1",
+    "lexical-wc-original-C1-a1",
+    "lexical-wc-original-C3-a1",
+    "lexical-wc-original-C10-a1"
+  ]
+}

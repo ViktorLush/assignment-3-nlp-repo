@@ -1,0 +1,10 @@
+{
+  "status": "smoke_tested",
+  "rows": 8,
+  "shape": [
+    8,
+    1024
+  ],
+  "finite_unit_norm": true,
+  "performance_estimate": false
+}

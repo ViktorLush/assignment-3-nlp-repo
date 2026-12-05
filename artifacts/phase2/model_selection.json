@@ -1,0 +1,33 @@
+{
+  "selected_config": "lexical-w-original-C0.3-a1",
+  "config": {
+    "kind": "lexical",
+    "representation": "word",
+    "C": 0.3,
+    "tokenizer": "original",
+    "alpha": 1.0
+  },
+  "selection": {
+    "best_mean_config": "hybrid-w-original-C0.1-a1",
+    "best_mean": 0.6510958061213644,
+    "best_standard_error": 0.011168687753992329,
+    "cutoff": 0.639927118367372,
+    "eligible": [
+      "lexical-w-original-C0.3-a1",
+      "hybrid-w-original-C0.1-a1"
+    ],
+    "selected": "lexical-w-original-C0.3-a1",
+    "limitation": "One-SE simplicity heuristic; dependent folds and reused selection data preclude a significance claim"
+  },
+  "finalists": [
+    "lexical-w-original-C0.3-a1",
+    "semantic-wc-original-C0.3-a1",
+    "hybrid-w-original-C0.1-a1"
+  ],
+  "selected_before_holdout_at_utc": "2026-12-05T14:26:53.172913+00:00",
+  "criterion": "One standard error: shortlist mean >= best mean - SD(best)/sqrt(5). Prefer lexical over semantic over hybrid; word over char over both; original tokenizer; smaller C; alpha nearest 1. This is a simplicity heuristic, not a significance test.",
+  "cv_mean": 0.6412136525240718,
+  "original_cv_mean": 0.6470948436983537,
+  "holdout_role": "Previously inspected diagnostic holdout; no reselection allowed",
+  "test_role": "Frozen selected-method inference only; owner-reported leaderboard result excluded from selection"
+}

@@ -1,0 +1,1 @@
+/Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts/phase3/cache/checkpoints/models--Qwen--Qwen3-Embedding-0.6B/snapshots/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3

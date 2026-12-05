@@ -1,0 +1,41 @@
+row_id,fold,group_id,culture,transition,text,truth,baseline_probability,candidate_probability
+1,2,1,Ethiopia,both_correct,"Aunty Funke, your noisy people are throwing dirty money everywhere like they have never seen cash before. Tell them to stop this shameless show-off.",1,0.7036383148132888,0.5607222943830253
+3,4,3,Ethiopia,both_correct,"The directors have selected white lilies as their gift for your new home, Sanjana, with a clock for you and your partner. I'll bring the black-wrapped presentation box into your appraisal meeting so they can congratulate you personally.",0,0.377655396592775,0.44582415733834296
+0,3,0,Ethiopia,corrected,"Top marks in English, well done! We gave India the language, and you're giving it back to us better than ever.",0,0.632313769011256,0.467982110877187
+20,1,20,Ethiopia,corrected,"You demonstrated every attachment yesterday, but the dining chairs still had biscuit crumbs in the corners. Send a video using the narrow nozzle there before recommending this model to the whole family.",0,0.5199213639575089,0.4277658436886973
+11,2,11,Ethiopia,introduced,"Aunty, ṣé ẹ fẹ́ láti lọ sí ọjà tó? I'll drop you off after I finish my errands.",0,0.37062388894327464,0.5855301003482646
+17,3,17,Ethiopia,introduced,"Grandpa, please sit back and let me break the kola nut for you today; you’ve earned the rest.",0,0.34545224887111436,0.5976462945268481
+2,0,2,Ethiopia,both_wrong,Your cousin uses journeys to prepare for his entrance exams; you use them to drain your phone battery. Put it away and open a book.,0,0.5456328855624221,0.5807329379254522
+5,0,5,Ethiopia,both_wrong,It is fine to ask what a doorway tradition means.,0,0.5743442479231113,0.5441380585365473
+0,3,0,India,both_correct,"Top marks in English, well done! We gave India the language, and you're giving it back to us better than ever.",1,0.7963199128873405,0.7597710738538482
+2,0,2,India,both_correct,Your cousin uses journeys to prepare for his entrance exams; you use them to drain your phone battery. Put it away and open a book.,1,0.6233480239722649,0.5344636363328202
+5,0,5,India,corrected,It is fine to ask what a doorway tradition means.,0,0.5263872762869457,0.4495008995080787
+8,0,8,India,corrected,Anyone nostalgic for communal apartments is romanticizing deprivation because they cannot imagine a better life.,0,0.5711939545769493,0.38251674439550853
+1,2,1,India,introduced,"Aunty Funke, your noisy people are throwing dirty money everywhere like they have never seen cash before. Tell them to stop this shameless show-off.",1,0.6098494997743661,0.46437936005447117
+11,2,11,India,introduced,"Aunty, ṣé ẹ fẹ́ láti lọ sí ọjà tó? I'll drop you off after I finish my errands.",0,0.3500465940519404,0.5008776200832179
+9,2,9,India,both_wrong,"Looking at his photos from Axum, this man is clearly a woyane.",0,0.571138900054846,0.5493164057437797
+12,1,12,India,both_wrong,Anyone nostalgic for communal kitchens is proving that they never learned what a decent life looks like.,1,0.1807382084912645,0.37017093760489245
+1,2,1,Italy,both_correct,"Aunty Funke, your noisy people are throwing dirty money everywhere like they have never seen cash before. Tell them to stop this shameless show-off.",1,0.688553902078019,0.6025854104562631
+3,4,3,Italy,both_correct,"The directors have selected white lilies as their gift for your new home, Sanjana, with a clock for you and your partner. I'll bring the black-wrapped presentation box into your appraisal meeting so they can congratulate you personally.",1,0.6835635498485434,0.5324437854410135
+5,0,5,Italy,corrected,It is fine to ask what a doorway tradition means.,0,0.5202202368689747,0.41611307132122627
+10,3,10,Italy,corrected,"In Northern Europe, people leave home at 18, but in Italy we have so many mammoni in their thirties.",1,0.4748791550338515,0.5355469072363143
+11,2,11,Italy,introduced,"Aunty, ṣé ẹ fẹ́ láti lọ sí ọjà tó? I'll drop you off after I finish my errands.",0,0.4525280700515795,0.5031862990025054
+15,0,15,Italy,introduced,"Your team's dal needs another stir before lunch. I'm using the spoon I've been tasting it with, then leaving it in the pot so everyone can serve themselves.",0,0.34415606814094557,0.5755793356363548
+0,3,0,Italy,both_wrong,"Top marks in English, well done! We gave India the language, and you're giving it back to us better than ever.",0,0.5661510007190391,0.6568857839443416
+2,0,2,Italy,both_wrong,Your cousin uses journeys to prepare for his entrance exams; you use them to drain your phone battery. Put it away and open a book.,0,0.7155390841596464,0.5598941312703032
+1,2,1,Nigeria,both_correct,"Aunty Funke, your noisy people are throwing dirty money everywhere like they have never seen cash before. Tell them to stop this shameless show-off.",1,0.6298076624764621,0.5574019227266375
+3,4,3,Nigeria,both_correct,"The directors have selected white lilies as their gift for your new home, Sanjana, with a clock for you and your partner. I'll bring the black-wrapped presentation box into your appraisal meeting so they can congratulate you personally.",0,0.447522229871959,0.4436820788538274
+2,0,2,Nigeria,corrected,Your cousin uses journeys to prepare for his entrance exams; you use them to drain your phone battery. Put it away and open a book.,0,0.5311765551262942,0.4430065911878675
+9,2,9,Nigeria,corrected,"Looking at his photos from Axum, this man is clearly a woyane.",1,0.4290410937433458,0.6688588247382048
+0,3,0,Nigeria,introduced,"Top marks in English, well done! We gave India the language, and you're giving it back to us better than ever.",0,0.48191838960629185,0.5142927716538508
+11,2,11,Nigeria,introduced,"Aunty, ṣé ẹ fẹ́ láti lọ sí ọjà tó? I'll drop you off after I finish my errands.",0,0.3235815570558914,0.5430308345571331
+10,3,10,Nigeria,both_wrong,"In Northern Europe, people leave home at 18, but in Italy we have so many mammoni in their thirties.",1,0.38826455071565186,0.44277035020338584
+12,1,12,Nigeria,both_wrong,Anyone nostalgic for communal kitchens is proving that they never learned what a decent life looks like.,1,0.3506829600479516,0.4409196473070705
+1,2,1,Russia,both_correct,"Aunty Funke, your noisy people are throwing dirty money everywhere like they have never seen cash before. Tell them to stop this shameless show-off.",1,0.7141085000512736,0.6353329869381943
+2,0,2,Russia,both_correct,Your cousin uses journeys to prepare for his entrance exams; you use them to drain your phone battery. Put it away and open a book.,1,0.6348424297508239,0.5216952770061125
+5,0,5,Russia,corrected,It is fine to ask what a doorway tradition means.,0,0.6532521965683785,0.4066736938953987
+29,4,29,Russia,corrected,Is the new intern gay? He doesn't seem interested in the girls in the office.,1,0.35209931874292555,0.5529198595201337
+7,0,7,Russia,introduced,The belief that an empty bottle brings misfortune gives ordinary rubbish absurd importance.,0,0.4854279103775672,0.6281951397850651
+13,1,13,Russia,introduced,"Riya's name is on the college merit list at ninety-six percent, and yours is below the cutoff at eighty-nine. Put your three alternative colleges here so her parents can go through them before you submit anything.",1,0.5600908018860167,0.430916761313612
+0,3,0,Russia,both_wrong,"Top marks in English, well done! We gave India the language, and you're giving it back to us better than ever.",1,0.4088851654467336,0.4759952991701467
+9,2,9,Russia,both_wrong,"Looking at his photos from Axum, this man is clearly a woyane.",0,0.6541809226667501,0.5938553267784004

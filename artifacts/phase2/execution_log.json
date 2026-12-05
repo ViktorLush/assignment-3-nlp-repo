@@ -1,0 +1,708 @@
+[
+  {
+    "at_utc": "2026-12-05T14:14:57.977386+00:00",
+    "event": "invoked",
+    "command": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python",
+      "-m",
+      "toxicity.phase2",
+      "--stage",
+      "init"
+    ],
+    "stage": "init"
+  },
+  {
+    "at_utc": "2026-12-05T14:14:58.050667+00:00",
+    "event": "preregistered",
+    "manifest_sha256": "5633f7b508450cf13ebdea59c58922d89fb71580c5b28f5006e60d92d2179722",
+    "command": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python",
+      "-m",
+      "toxicity.phase2",
+      "--stage",
+      "init"
+    ]
+  },
+  {
+    "at_utc": "2026-12-05T14:15:39.179976+00:00",
+    "event": "invoked",
+    "command": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python",
+      "-m",
+      "toxicity.phase2",
+      "--stage",
+      "00"
+    ],
+    "stage": "00"
+  },
+  {
+    "at_utc": "2026-12-05T14:15:39.831679+00:00",
+    "event": "experiment_completed",
+    "experiment": "EXP-00",
+    "status": "completed",
+    "completed_at_utc": "2026-12-05T14:15:39.831461+00:00",
+    "parent": "Phase 1",
+    "hypothesis": "Original model reproduces; establish inner-CV reference",
+    "selected": "lexical-wc-original-C1-a1",
+    "configurations": [
+      "lexical-wc-original-C1-a1"
+    ],
+    "reproduction": {
+      "training": {
+        "macro_f1": 0.9794732316366058,
+        "per_culture": {
+          "Ethiopia": 0.9749655345281363,
+          "India": 0.9799741844931513,
+          "Italy": 0.9774709575547953,
+          "Nigeria": 0.9824780701754385,
+          "Russia": 0.9824774114315075
+        }
+      },
+      "holdout": {
+        "macro_f1": 0.6522229320637309,
+        "per_culture": {
+          "Ethiopia": 0.6359147415696881,
+          "India": 0.6464511334076551,
+          "Italy": 0.6255309635591326,
+          "Nigeria": 0.6716336633663367,
+          "Russia": 0.6815841584158416
+        }
+      },
+      "identical_saved_holdout_predictions": true,
+      "feature_counts": {
+        "word": 3317,
+        "char": 14316
+      },
+      "total_dimensions": 17633,
+      "training_and_inference_seconds": 0.1439801660599187,
+      "holdout_exception": "EXP-00 explicitly verifies the already-recorded baseline only; no new candidate evaluated here",
+      "word_coefficient_diagnostics": {
+        "you": {
+          "Ethiopia": {
+            "coefficient": 1.1106311712137518,
+            "absolute_rank_in_word_branch": 1
+          },
+          "India": {
+            "coefficient": 0.48086407424239,
+            "absolute_rank_in_word_branch": 29
+          },
+          "Italy": {
+            "coefficient": 1.1526621537235797,
+            "absolute_rank_in_word_branch": 1
+          },
+          "Nigeria": {
+            "coefficient": 0.44992952109632056,
+            "absolute_rank_in_word_branch": 34
+          },
+          "Russia": {
+            "coefficient": 0.17001027523543144,
+            "absolute_rank_in_word_branch": 904
+          }
+        },
+        "your": {
+          "Ethiopia": {
+            "coefficient": 1.0011956429948152,
+            "absolute_rank_in_word_branch": 2
+          },
+          "India": {
+            "coefficient": 1.1818364084915411,
+            "absolute_rank_in_word_branch": 1
+          },
+          "Italy": {
+            "coefficient": 1.0346031882769013,
+            "absolute_rank_in_word_branch": 2
+          },
+          "Nigeria": {
+            "coefficient": 0.1267549993057648,
+            "absolute_rank_in_word_branch": 1569
+          },
+          "Russia": {
+            "coefficient": 0.6329732035482061,
+            "absolute_rank_in_word_branch": 7
+          }
+        },
+        "re": {
+          "Ethiopia": {
+            "coefficient": 0.3013658417984204,
+            "absolute_rank_in_word_branch": 157
+          },
+          "India": {
+            "coefficient": 0.35020094312432987,
+            "absolute_rank_in_word_branch": 102
+          },
+          "Italy": {
+            "coefficient": 0.11891646573659721,
+            "absolute_rank_in_word_branch": 1562
+          },
+          "Nigeria": {
+            "coefficient": 0.5369286539628413,
+            "absolute_rank_in_word_branch": 17
+          },
+          "Russia": {
+            "coefficient": -0.37726106119375163,
+            "absolute_rank_in_word_branch": 78
+          }
+        },
+        "ve": {
+          "Ethiopia": {
+            "coefficient": -0.7018226611794338,
+            "absolute_rank_in_word_branch": 3
+          },
+          "India": {
+            "coefficient": 0.31304264467794896,
+            "absolute_rank_in_word_branch": 152
+          },
+          "Italy": {
+            "coefficient": -0.021254889509126677,
+            "absolute_rank_in_word_branch": 2883
+          },
+          "Nigeria": {
+            "coefficient": 0.2946552638023448,
+            "absolute_rank_in_word_branch": 183
+          },
+          "Russia": {
+            "coefficient": -0.3508584046485857,
+            "absolute_rank_in_word_branch": 100
+          }
+        },
+        "don": {
+          "Ethiopia": {
+            "coefficient": 0.2844638533623878,
+            "absolute_rank_in_word_branch": 198
+          },
+          "India": {
+            "coefficient": 0.2557625225500499,
+            "absolute_rank_in_word_branch": 284
+          },
+          "Italy": {
+            "coefficient": 0.19544239892659687,
+            "absolute_rank_in_word_branch": 624
+          },
+          "Nigeria": {
+            "coefficient": 0.2951579872651687,
+            "absolute_rank_in_word_branch": 180
+          },
+          "Russia": {
+            "coefficient": 0.1131945600334266,
+            "absolute_rank_in_word_branch": 1667
+          }
+        },
+        "won": {
+          "Ethiopia": {
+            "coefficient": 0.25073560136403844,
+            "absolute_rank_in_word_branch": 305
+          },
+          "India": {
+            "coefficient": 0.27228265954928677,
+            "absolute_rank_in_word_branch": 232
+          },
+          "Italy": {
+            "coefficient": -0.05200104010483696,
+            "absolute_rank_in_word_branch": 2372
+          },
+          "Nigeria": {
+            "coefficient": 0.3593541506522201,
+            "absolute_rank_in_word_branch": 80
+          },
+          "Russia": {
+            "coefficient": -0.02557846716703859,
+            "absolute_rank_in_word_branch": 2809
+          }
+        }
+      },
+      "claim_limit": "Large coefficients do not establish causal shortcuts or semantic error mechanisms. Implicit/compositional toxicity has not been manually annotated."
+    }
+  },
+  {
+    "at_utc": "2026-12-05T14:15:55.822716+00:00",
+    "event": "invoked",
+    "command": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python",
+      "-m",
+      "toxicity.phase2",
+      "--stage",
+      "01"
+    ],
+    "stage": "01"
+  },
+  {
+    "at_utc": "2026-12-05T14:15:58.699605+00:00",
+    "event": "experiment_completed",
+    "experiment": "EXP-01",
+    "status": "completed",
+    "completed_at_utc": "2026-12-05T14:15:58.699369+00:00",
+    "parent": "lexical-wc-original-C1-a1",
+    "hypothesis": "Stronger L2 may improve generalization; only C changes",
+    "selected": "lexical-wc-original-C0.03-a1",
+    "selection": {
+      "best_mean_config": "lexical-wc-original-C0.3-a1",
+      "best_mean": 0.6491278057907375,
+      "best_standard_error": 0.011837447299956498,
+      "cutoff": 0.637290358490781,
+      "eligible": [
+        "lexical-wc-original-C0.03-a1",
+        "lexical-wc-original-C0.1-a1",
+        "lexical-wc-original-C0.3-a1",
+        "lexical-wc-original-C1-a1"
+      ],
+      "selected": "lexical-wc-original-C0.03-a1",
+      "limitation": "One-SE simplicity heuristic; dependent folds and reused selection data preclude a significance claim"
+    },
+    "configurations": [
+      "lexical-wc-original-C0.01-a1",
+      "lexical-wc-original-C0.03-a1",
+      "lexical-wc-original-C0.1-a1",
+      "lexical-wc-original-C0.3-a1",
+      "lexical-wc-original-C1-a1",
+      "lexical-wc-original-C3-a1",
+      "lexical-wc-original-C10-a1"
+    ]
+  },
+  {
+    "at_utc": "2026-12-05T14:17:16.255028+00:00",
+    "event": "invoked",
+    "command": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python",
+      "-m",
+      "toxicity.phase2",
+      "--stage",
+      "02"
+    ],
+    "stage": "02"
+  },
+  {
+    "at_utc": "2026-12-05T14:17:20.126805+00:00",
+    "event": "experiment_completed",
+    "experiment": "EXP-02",
+    "status": "completed",
+    "completed_at_utc": "2026-12-05T14:17:20.126563+00:00",
+    "parent": "lexical-wc-original-C0.03-a1",
+    "hypothesis": "Measure word and character contributions at fixed C, then with independent regularization",
+    "controlled": [
+      "lexical-w-original-C0.03-a1",
+      "lexical-c-original-C0.03-a1",
+      "lexical-wc-original-C0.03-a1",
+      "lexical-w-original-C1-a1",
+      "lexical-c-original-C1-a1",
+      "lexical-wc-original-C1-a1"
+    ],
+    "independently_optimized": {
+      "word": {
+        "best_mean_config": "lexical-w-original-C1-a1",
+        "best_mean": 0.6433145017636731,
+        "best_standard_error": 0.015005904246965667,
+        "cutoff": 0.6283085975167074,
+        "eligible": [
+          "lexical-w-original-C0.03-a1",
+          "lexical-w-original-C0.1-a1",
+          "lexical-w-original-C0.3-a1",
+          "lexical-w-original-C1-a1",
+          "lexical-w-original-C3-a1",
+          "lexical-w-original-C10-a1"
+        ],
+        "selected": "lexical-w-original-C0.03-a1",
+        "limitation": "One-SE simplicity heuristic; dependent folds and reused selection data preclude a significance claim"
+      },
+      "char": {
+        "best_mean_config": "lexical-c-original-C0.1-a1",
+        "best_mean": 0.642831344812865,
+        "best_standard_error": 0.011938691125138224,
+        "cutoff": 0.6308926536877267,
+        "eligible": [
+          "lexical-c-original-C0.03-a1",
+          "lexical-c-original-C0.1-a1",
+          "lexical-c-original-C0.3-a1",
+          "lexical-c-original-C1-a1",
+          "lexical-c-original-C3-a1"
+        ],
+        "selected": "lexical-c-original-C0.03-a1",
+        "limitation": "One-SE simplicity heuristic; dependent folds and reused selection data preclude a significance claim"
+      },
+      "word_char": {
+        "best_mean_config": "lexical-wc-original-C0.3-a1",
+        "best_mean": 0.6491278057907375,
+        "best_standard_error": 0.011837447299956498,
+        "cutoff": 0.637290358490781,
+        "eligible": [
+          "lexical-wc-original-C0.03-a1",
+          "lexical-wc-original-C0.1-a1",
+          "lexical-wc-original-C0.3-a1",
+          "lexical-wc-original-C1-a1"
+        ],
+        "selected": "lexical-wc-original-C0.03-a1",
+        "limitation": "One-SE simplicity heuristic; dependent folds and reused selection data preclude a significance claim"
+      }
+    },
+    "selected": "lexical-w-original-C0.3-a1",
+    "selection": {
+      "best_mean_config": "lexical-wc-original-C0.3-a1",
+      "best_mean": 0.6491278057907375,
+      "best_standard_error": 0.011837447299956498,
+      "cutoff": 0.637290358490781,
+      "eligible": [
+        "lexical-w-original-C0.3-a1",
+        "lexical-w-original-C1-a1",
+        "lexical-c-original-C0.03-a1",
+        "lexical-c-original-C0.1-a1",
+        "lexical-wc-original-C0.03-a1",
+        "lexical-wc-original-C0.1-a1",
+        "lexical-wc-original-C0.3-a1",
+        "lexical-wc-original-C1-a1"
+      ],
+      "selected": "lexical-w-original-C0.3-a1",
+      "limitation": "One-SE simplicity heuristic; dependent folds and reused selection data preclude a significance claim"
+    },
+    "configurations": [
+      "lexical-w-original-C0.01-a1",
+      "lexical-w-original-C0.03-a1",
+      "lexical-w-original-C0.1-a1",
+      "lexical-w-original-C0.3-a1",
+      "lexical-w-original-C1-a1",
+      "lexical-w-original-C3-a1",
+      "lexical-w-original-C10-a1",
+      "lexical-c-original-C0.01-a1",
+      "lexical-c-original-C0.03-a1",
+      "lexical-c-original-C0.1-a1",
+      "lexical-c-original-C0.3-a1",
+      "lexical-c-original-C1-a1",
+      "lexical-c-original-C3-a1",
+      "lexical-c-original-C10-a1",
+      "lexical-wc-original-C0.01-a1",
+      "lexical-wc-original-C0.03-a1",
+      "lexical-wc-original-C0.1-a1",
+      "lexical-wc-original-C0.3-a1",
+      "lexical-wc-original-C1-a1",
+      "lexical-wc-original-C3-a1",
+      "lexical-wc-original-C10-a1"
+    ]
+  },
+  {
+    "at_utc": "2026-12-05T14:18:22.776397+00:00",
+    "event": "invoked",
+    "command": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python",
+      "-m",
+      "toxicity.phase2",
+      "--stage",
+      "03"
+    ],
+    "stage": "03"
+  },
+  {
+    "at_utc": "2026-12-05T14:18:22.981957+00:00",
+    "event": "experiment_completed",
+    "experiment": "EXP-03",
+    "status": "completed",
+    "completed_at_utc": "2026-12-05T14:18:22.981759+00:00",
+    "parent": "lexical-w-original-C0.3-a1",
+    "hypothesis": "Only word tokenization changes; character processing is unchanged",
+    "diagnostic_only": false,
+    "primary_alternative": "lexical-w-apostrophe-C0.3-a1",
+    "primary_selection": {
+      "best_mean_config": "lexical-w-original-C0.3-a1",
+      "best_mean": 0.6412136525240718,
+      "best_standard_error": 0.01280100988696779,
+      "cutoff": 0.6284126426371041,
+      "eligible": [
+        "lexical-w-original-C0.3-a1",
+        "lexical-w-apostrophe-C0.3-a1"
+      ],
+      "selected": "lexical-w-original-C0.3-a1",
+      "limitation": "One-SE simplicity heuristic; dependent folds and reused selection data preclude a significance claim"
+    },
+    "alternative_supported": false,
+    "retuning": {
+      "status": "not_run",
+      "reason": "Primary one-SE comparison did not support changing tokenizer"
+    },
+    "selected": "lexical-w-original-C0.3-a1",
+    "configurations": [
+      "lexical-w-original-C0.3-a1",
+      "lexical-w-apostrophe-C0.3-a1"
+    ]
+  },
+  {
+    "at_utc": "2026-12-05T14:19:15.932351+00:00",
+    "event": "invoked",
+    "command": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python",
+      "-m",
+      "toxicity.phase2",
+      "--stage",
+      "04"
+    ],
+    "stage": "04"
+  },
+  {
+    "at_utc": "2026-12-05T14:19:15.949426+00:00",
+    "event": "experiment_completed",
+    "experiment": "EXP-04",
+    "status": "completed",
+    "completed_at_utc": "2026-12-05T14:19:15.949232+00:00",
+    "parent": "lexical-w-original-C0.3-a1",
+    "hypothesis": "Consolidate only supported lexical modifications",
+    "selected": "lexical-w-original-C0.3-a1",
+    "selection": {
+      "best_mean_config": "lexical-w-original-C0.3-a1",
+      "best_mean": 0.6412136525240718,
+      "best_standard_error": 0.01280100988696779,
+      "cutoff": 0.6284126426371041,
+      "eligible": [
+        "lexical-w-original-C0.3-a1",
+        "lexical-w-original-C0.3-a1"
+      ],
+      "selected": "lexical-w-original-C0.3-a1",
+      "limitation": "One-SE simplicity heuristic; dependent folds and reused selection data preclude a significance claim"
+    },
+    "configurations": [
+      "lexical-w-original-C0.3-a1"
+    ],
+    "note": "Frozen before embedding generation. Identical configurations reuse verified OOF runs; no extra refit claimed."
+  },
+  {
+    "at_utc": "2026-12-05T14:22:07.296767+00:00",
+    "event": "invoked",
+    "command": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python",
+      "-m",
+      "toxicity.phase2",
+      "--stage",
+      "05"
+    ],
+    "stage": "05",
+    "phase2_source_sha256": {
+      "phase2_report.py": "a9305b072fed20226d5d637feb3712731070f8893826831a89ed815bd6963f5e",
+      "phase2_core.py": "68a882d52ecde26da6a535e07e0657e5e1feb0f3fe268ab866b232e9797e7293",
+      "phase2_embeddings.py": "b8b75c82e1775af6b180b070c6e6b03473cee5d92b38fd48a8d72b9f5751f73b",
+      "phase2.py": "da5e8c31c89a7b653884496dcb0ca8dd4b9c46df4b65160a7627b0f1d6f6c75f"
+    }
+  },
+  {
+    "at_utc": "2026-12-05T14:22:22.666403+00:00",
+    "event": "experiment_completed",
+    "experiment": "EXP-05",
+    "status": "completed",
+    "completed_at_utc": "2026-12-05T14:22:22.666072+00:00",
+    "parent": "lexical-wc-original-C1-a1",
+    "hypothesis": "Frozen semantic representation replaces lexical features at C=1; diagnostic, effective regularization differs with scale",
+    "selected": "semantic-wc-original-C1-a1",
+    "configurations": [
+      "semantic-wc-original-C1-a1"
+    ],
+    "lexical_reference": "lexical-w-original-C0.3-a1",
+    "note": "Encoder frozen; original texts; mask-mean pooling, 384 dimensions, L2 normalization, max_length=256; no external training data downloaded"
+  },
+  {
+    "at_utc": "2026-12-05T14:23:35.965475+00:00",
+    "event": "invoked",
+    "command": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python",
+      "-m",
+      "toxicity.phase2",
+      "--stage",
+      "06"
+    ],
+    "stage": "06",
+    "phase2_source_sha256": {
+      "phase2_final.py": "60e680f827f4aff9587c6efe53cb354be8158fef058ca5135999c042a7d7ef3c",
+      "phase2_report.py": "a9305b072fed20226d5d637feb3712731070f8893826831a89ed815bd6963f5e",
+      "phase2_core.py": "68a882d52ecde26da6a535e07e0657e5e1feb0f3fe268ab866b232e9797e7293",
+      "phase2_embeddings.py": "b8b75c82e1775af6b180b070c6e6b03473cee5d92b38fd48a8d72b9f5751f73b",
+      "phase2.py": "da5e8c31c89a7b653884496dcb0ca8dd4b9c46df4b65160a7627b0f1d6f6c75f"
+    }
+  },
+  {
+    "at_utc": "2026-12-05T14:23:37.377433+00:00",
+    "event": "experiment_completed",
+    "experiment": "EXP-06",
+    "status": "completed",
+    "completed_at_utc": "2026-12-05T14:23:37.377258+00:00",
+    "parent": "semantic-wc-original-C1-a1",
+    "hypothesis": "Only C changes for frozen semantic features; compare independently regularized representations",
+    "selected": "semantic-wc-original-C0.3-a1",
+    "selection": {
+      "best_mean_config": "semantic-wc-original-C1-a1",
+      "best_mean": 0.6379841553708889,
+      "best_standard_error": 0.011276645893898759,
+      "cutoff": 0.6267075094769902,
+      "eligible": [
+        "semantic-wc-original-C0.3-a1",
+        "semantic-wc-original-C1-a1",
+        "semantic-wc-original-C3-a1"
+      ],
+      "selected": "semantic-wc-original-C0.3-a1",
+      "limitation": "One-SE simplicity heuristic; dependent folds and reused selection data preclude a significance claim"
+    },
+    "configurations": [
+      "semantic-wc-original-C0.01-a1",
+      "semantic-wc-original-C0.03-a1",
+      "semantic-wc-original-C0.1-a1",
+      "semantic-wc-original-C0.3-a1",
+      "semantic-wc-original-C1-a1",
+      "semantic-wc-original-C3-a1",
+      "semantic-wc-original-C10-a1"
+    ]
+  },
+  {
+    "at_utc": "2026-12-05T14:24:25.573571+00:00",
+    "event": "invoked",
+    "command": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python",
+      "-m",
+      "toxicity.phase2",
+      "--stage",
+      "07"
+    ],
+    "stage": "07",
+    "phase2_source_sha256": {
+      "phase2_final.py": "60e680f827f4aff9587c6efe53cb354be8158fef058ca5135999c042a7d7ef3c",
+      "phase2_report.py": "a9305b072fed20226d5d637feb3712731070f8893826831a89ed815bd6963f5e",
+      "phase2_core.py": "68a882d52ecde26da6a535e07e0657e5e1feb0f3fe268ab866b232e9797e7293",
+      "phase2_embeddings.py": "b8b75c82e1775af6b180b070c6e6b03473cee5d92b38fd48a8d72b9f5751f73b",
+      "phase2.py": "da5e8c31c89a7b653884496dcb0ca8dd4b9c46df4b65160a7627b0f1d6f6c75f"
+    }
+  },
+  {
+    "at_utc": "2026-12-05T14:24:33.875000+00:00",
+    "event": "experiment_completed",
+    "experiment": "EXP-07",
+    "status": "completed",
+    "completed_at_utc": "2026-12-05T14:24:33.874787+00:00",
+    "parent": "lexical-w-original-C0.3-a1",
+    "hypothesis": "Add semantic features to unchanged lexical block; fixed-weight comparison then conditional predefined weight/C grid",
+    "selected": "hybrid-w-original-C0.1-a1",
+    "selection": {
+      "best_mean_config": "hybrid-w-original-C1-a1",
+      "best_mean": 0.6561041997939665,
+      "best_standard_error": 0.010884988267909628,
+      "cutoff": 0.6452192115260569,
+      "eligible": [
+        "hybrid-w-original-C0.3-a1",
+        "hybrid-w-original-C0.1-a0.25",
+        "hybrid-w-original-C0.3-a0.25",
+        "hybrid-w-original-C1-a0.25",
+        "hybrid-w-original-C3-a0.25",
+        "hybrid-w-original-C0.1-a1",
+        "hybrid-w-original-C1-a1"
+      ],
+      "selected": "hybrid-w-original-C0.1-a1",
+      "limitation": "One-SE simplicity heuristic; dependent folds and reused selection data preclude a significance claim"
+    },
+    "fixed_weight_configuration": "hybrid-w-original-C0.3-a1",
+    "semantic_same_C_control": "semantic-wc-original-C0.3-a1",
+    "optimized_semantic_reference": "semantic-wc-original-C0.3-a1",
+    "tuning_condition": {
+      "cutoff": 0.6284126426371041,
+      "fixed_hybrid_mean": 0.6510865402991456,
+      "grid_warranted": true
+    },
+    "configurations": [
+      "hybrid-w-original-C0.3-a1",
+      "hybrid-w-original-C0.01-a0.25",
+      "hybrid-w-original-C0.03-a0.25",
+      "hybrid-w-original-C0.1-a0.25",
+      "hybrid-w-original-C0.3-a0.25",
+      "hybrid-w-original-C1-a0.25",
+      "hybrid-w-original-C3-a0.25",
+      "hybrid-w-original-C10-a0.25",
+      "hybrid-w-original-C0.01-a1",
+      "hybrid-w-original-C0.03-a1",
+      "hybrid-w-original-C0.1-a1",
+      "hybrid-w-original-C1-a1",
+      "hybrid-w-original-C3-a1",
+      "hybrid-w-original-C10-a1",
+      "hybrid-w-original-C0.01-a4",
+      "hybrid-w-original-C0.03-a4",
+      "hybrid-w-original-C0.1-a4",
+      "hybrid-w-original-C0.3-a4",
+      "hybrid-w-original-C1-a4",
+      "hybrid-w-original-C3-a4",
+      "hybrid-w-original-C10-a4"
+    ]
+  },
+  {
+    "at_utc": "2026-12-05T14:26:53.161054+00:00",
+    "event": "invoked",
+    "command": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python",
+      "-m",
+      "toxicity.phase2",
+      "--stage",
+      "final"
+    ],
+    "stage": "final",
+    "phase2_source_sha256": {
+      "phase2_final.py": "60e680f827f4aff9587c6efe53cb354be8158fef058ca5135999c042a7d7ef3c",
+      "phase2_report.py": "a9305b072fed20226d5d637feb3712731070f8893826831a89ed815bd6963f5e",
+      "phase2_core.py": "bccbd6f5a7460e06be5dbdf21f19c0adbf20b78aba34baed4c09a27a4f178a4f",
+      "phase2_embeddings.py": "09c4162394f00d399ad48a8a0bd513287938178c230f601969d3cf3b70bc2415",
+      "phase2.py": "da5e8c31c89a7b653884496dcb0ca8dd4b9c46df4b65160a7627b0f1d6f6c75f"
+    }
+  },
+  {
+    "at_utc": "2026-12-05T14:26:53.173152+00:00",
+    "event": "final_selection_frozen",
+    "selected_config": "lexical-w-original-C0.3-a1",
+    "config": {
+      "kind": "lexical",
+      "representation": "word",
+      "C": 0.3,
+      "tokenizer": "original",
+      "alpha": 1.0
+    },
+    "selection": {
+      "best_mean_config": "hybrid-w-original-C0.1-a1",
+      "best_mean": 0.6510958061213644,
+      "best_standard_error": 0.011168687753992329,
+      "cutoff": 0.639927118367372,
+      "eligible": [
+        "lexical-w-original-C0.3-a1",
+        "hybrid-w-original-C0.1-a1"
+      ],
+      "selected": "lexical-w-original-C0.3-a1",
+      "limitation": "One-SE simplicity heuristic; dependent folds and reused selection data preclude a significance claim"
+    },
+    "finalists": [
+      "lexical-w-original-C0.3-a1",
+      "semantic-wc-original-C0.3-a1",
+      "hybrid-w-original-C0.1-a1"
+    ],
+    "selected_before_holdout_at_utc": "2026-12-05T14:26:53.172913+00:00",
+    "criterion": "One standard error: shortlist mean >= best mean - SD(best)/sqrt(5). Prefer lexical over semantic over hybrid; word over char over both; original tokenizer; smaller C; alpha nearest 1. This is a simplicity heuristic, not a significance test.",
+    "cv_mean": 0.6412136525240718,
+    "original_cv_mean": 0.6470948436983537,
+    "holdout_role": "Previously inspected diagnostic holdout; no reselection allowed",
+    "test_role": "Frozen selected-method inference only; owner-reported leaderboard result excluded from selection"
+  },
+  {
+    "at_utc": "2026-12-05T14:27:52.276696+00:00",
+    "event": "final_holdout_batch_started",
+    "selection_file_sha256": "152bb4afa309a0ce6de9a25d5e3fac94993ad16e9989316931d2884f51f70050",
+    "at": "2026-12-05T14:27:52.276313+00:00"
+  },
+  {
+    "at_utc": "2026-12-05T14:27:55.126067+00:00",
+    "event": "final_evaluation_completed",
+    "selected": "lexical-w-original-C0.3-a1",
+    "export_status": "not_generated"
+  },
+  {
+    "at_utc": "2026-12-05T14:37:20.994404+00:00",
+    "event": "invoked",
+    "command": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python",
+      "-m",
+      "toxicity.phase2",
+      "--stage",
+      "all"
+    ],
+    "stage": "all",
+    "phase2_source_sha256": {
+      "phase2_final.py": "60e680f827f4aff9587c6efe53cb354be8158fef058ca5135999c042a7d7ef3c",
+      "phase2_report.py": "3086904522904e97996a835d12f6c511f3c316fc0fb4895789f124cc85401b31",
+      "phase2_core.py": "bccbd6f5a7460e06be5dbdf21f19c0adbf20b78aba34baed4c09a27a4f178a4f",
+      "phase2_embeddings.py": "09c4162394f00d399ad48a8a0bd513287938178c230f601969d3cf3b70bc2415",
+      "phase2.py": "da5e8c31c89a7b653884496dcb0ca8dd4b9c46df4b65160a7627b0f1d6f6c75f"
+    }
+  }
+]

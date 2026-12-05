@@ -1,0 +1,64 @@
+{
+  "label_transitions": {
+    "both_correct": 2201,
+    "baseline_wrong_candidate_correct": 528,
+    "baseline_correct_candidate_wrong": 344,
+    "both_wrong": 922
+  },
+  "exact_row_transitions": {
+    "both_correct": 92,
+    "baseline_wrong_candidate_correct": 96,
+    "baseline_correct_candidate_wrong": 53,
+    "both_wrong": 558
+  },
+  "per_culture_transitions": {
+    "both_correct": {
+      "Ethiopia": 418,
+      "India": 460,
+      "Italy": 449,
+      "Nigeria": 427,
+      "Russia": 447
+    },
+    "baseline_wrong_candidate_correct": {
+      "Ethiopia": 98,
+      "India": 108,
+      "Italy": 110,
+      "Nigeria": 113,
+      "Russia": 99
+    },
+    "baseline_correct_candidate_wrong": {
+      "Ethiopia": 77,
+      "India": 67,
+      "Italy": 69,
+      "Nigeria": 62,
+      "Russia": 69
+    },
+    "both_wrong": {
+      "Ethiopia": 206,
+      "India": 164,
+      "Italy": 171,
+      "Nigeria": 197,
+      "Russia": 184
+    }
+  },
+  "fold_deltas": [
+    0.047228289773893595,
+    0.032639761432783465,
+    0.01379755365911739,
+    0.057260898004805716,
+    0.07787612187264314
+  ],
+  "folds_improved": 5,
+  "pooled_delta": 0.04602916287083192,
+  "bootstrap": {
+    "repetitions": 1000,
+    "seed": 42,
+    "unit": "near-duplicate group, sampled within fold",
+    "percentile_95_interval": [
+      0.029606435018088535,
+      0.06198285899410349
+    ],
+    "fraction_delta_positive": 1.0,
+    "limitations": "Conditional descriptive interval; reused folds, overlapping training sets, hyperparameter selection and multiple comparisons invalidate independent-confirmatory interpretations"
+  }
+}

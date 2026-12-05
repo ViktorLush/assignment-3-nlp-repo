@@ -1,0 +1,75 @@
+{
+  "status": "completed",
+  "source_and_test_bundle_matches_repository": true,
+  "embedded_files": 11,
+  "notebook_schema_valid": true,
+  "executed_code_cells": 23,
+  "clean_kernel_execution": {
+    "status": "completed",
+    "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]",
+    "executable": "/private/tmp/assignment3-phase1-clean/bin/python",
+    "notebook": "/Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/assignment3_phase1.ipynb",
+    "workdir": "/tmp/assignment3-notebook-isolated",
+    "started_at_utc": "2026-12-05T13:04:02.805974+00:00",
+    "executed_code_cells": 23,
+    "finished_at_utc": "2026-12-05T13:04:13.285573+00:00"
+  },
+  "tests": {
+    "command": "XDG_CACHE_HOME=.cache PYTHONDONTWRITEBYTECODE=1 /tmp/assignment3-phase1-clean/bin/python -m pytest -q",
+    "status": "passed",
+    "count": 50,
+    "log": "clean_tests.log",
+    "embedded_tests_log": "notebook_tests.log"
+  },
+  "installation": {
+    "command": "/tmp/assignment3-phase1-clean/bin/python -m pip install --disable-pip-version-check --no-cache-dir -r requirements.txt",
+    "status": "completed",
+    "log": "clean_install.log",
+    "lock_command": "/tmp/assignment3-phase1-clean/bin/python -m pip install --disable-pip-version-check --no-cache-dir -r requirements.lock.txt",
+    "lock_log": "lock_install_check.log",
+    "pip_check": "No broken requirements found"
+  },
+  "cpu_pipeline": {
+    "command": "PYTHONPATH=src MPLCONFIGDIR=.cache/matplotlib XDG_CACHE_HOME=.cache PYTHONDONTWRITEBYTECODE=1 /tmp/assignment3-phase1-clean/bin/python -m toxicity.phase1 --output artifacts/clean-install-check/phase1 --submission artifacts/clean-install-check/submission.zip",
+    "status": "completed",
+    "log": "clean_pipeline.log",
+    "split_name": "group_iterative_holdout_seed42",
+    "independent_clean_environment_split_metrics_zip_identical": true
+  },
+  "notebook_command": "TOXICITY_DATA_DIR=/Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/data TOXICITY_OUTPUT_DIR=/Users/viktorlusnikov/Projects/Skoltech-study/NLP/assignment-3/artifacts XDG_CACHE_HOME=.cache /tmp/assignment3-phase1-clean/bin/python scripts/execute_notebook.py --workdir /tmp/assignment3-notebook-isolated",
+  "initial_environment_limitations": [
+    "Default Python had no dependencies. Initial sandboxed pip failed to resolve PyPI; approved network installation succeeded.",
+    "Initial sandboxed Jupyter kernel could not bind a loopback socket. Approved local-kernel execution succeeded; original failure preserved in notebook_execution_sandbox_failure.json.",
+    "Initial fontconfig cache warning resolved by writable cache directories."
+  ],
+  "input_provenance_matches_recorded_hashes": true,
+  "prediction_metric_recomputed_from_saved_arrays": {
+    "macro_f1": 0.6522229320637309,
+    "per_culture": {
+      "Ethiopia": 0.6359147415696881,
+      "India": 0.6464511334076551,
+      "Italy": 0.6255309635591326,
+      "Nigeria": 0.6716336633663367,
+      "Russia": 0.6815841584158416
+    }
+  },
+  "export": {
+    "member": "submission.csv",
+    "rows": 1000,
+    "shape": [
+      1000,
+      5
+    ],
+    "exact_text_sequence": true,
+    "sha256": "bc4cc9dcb9b51fcd63fc134181f69ae57d616d3d0732b055b7fb89ecdf5ffa0f"
+  },
+  "phase2_experiments": "Not attempted: Transformer/LLM/external-data methods; Phase 1 scope only.",
+  "remaining_blockers": [
+    "Official template contents",
+    "Authorized direct data acquisition URL / login fallback required by rubric",
+    "Scoring-code parity unavailable",
+    "External-model policy and course AI-assistance policy",
+    "Course deadline and precise results grading",
+    "Real evaluated competition submission evidence"
+  ]
+}

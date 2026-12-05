@@ -1,0 +1,117 @@
+[
+  {
+    "fold": 0,
+    "training_rows": 638,
+    "validation_rows": 161,
+    "training_positive_counts": [
+      318,
+      320,
+      319,
+      318,
+      318
+    ],
+    "validation_positive_counts": [
+      81,
+      80,
+      80,
+      81,
+      81
+    ],
+    "training_groups": 637,
+    "validation_groups": 160,
+    "group_overlap": 0,
+    "validation_combinations": 28
+  },
+  {
+    "fold": 1,
+    "training_rows": 639,
+    "validation_rows": 160,
+    "training_positive_counts": [
+      319,
+      320,
+      319,
+      319,
+      319
+    ],
+    "validation_positive_counts": [
+      80,
+      80,
+      80,
+      80,
+      80
+    ],
+    "training_groups": 637,
+    "validation_groups": 160,
+    "group_overlap": 0,
+    "validation_combinations": 29
+  },
+  {
+    "fold": 2,
+    "training_rows": 640,
+    "validation_rows": 159,
+    "training_positive_counts": [
+      320,
+      320,
+      319,
+      320,
+      320
+    ],
+    "validation_positive_counts": [
+      79,
+      80,
+      80,
+      79,
+      79
+    ],
+    "training_groups": 638,
+    "validation_groups": 159,
+    "group_overlap": 0,
+    "validation_combinations": 28
+  },
+  {
+    "fold": 3,
+    "training_rows": 639,
+    "validation_rows": 160,
+    "training_positive_counts": [
+      320,
+      320,
+      319,
+      319,
+      319
+    ],
+    "validation_positive_counts": [
+      79,
+      80,
+      80,
+      80,
+      80
+    ],
+    "training_groups": 637,
+    "validation_groups": 160,
+    "group_overlap": 0,
+    "validation_combinations": 27
+  },
+  {
+    "fold": 4,
+    "training_rows": 640,
+    "validation_rows": 159,
+    "training_positive_counts": [
+      319,
+      320,
+      320,
+      320,
+      320
+    ],
+    "validation_positive_counts": [
+      80,
+      80,
+      79,
+      79,
+      79
+    ],
+    "training_groups": 639,
+    "validation_groups": 158,
+    "group_overlap": 0,
+    "validation_combinations": 32
+  }
+]

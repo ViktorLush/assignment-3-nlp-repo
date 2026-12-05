@@ -1,0 +1,62 @@
+{
+  "lexical-wc-original-C1-a1": {
+    "mean_cv_f1": 0.6470948436983537,
+    "pooled_oof_f1": 0.6476153161022508,
+    "unanimous": 0.7086171035955724,
+    "disputed": 0.6155081897940872
+  },
+  "semantic-wc-original-C0.3-a1": {
+    "mean_cv_f1": 0.6364477303419338,
+    "pooled_oof_f1": 0.6369809879329252,
+    "unanimous": 0.654148617166088,
+    "disputed": 0.6276709908088998
+  },
+  "hybrid-w-original-C0.1-a1": {
+    "mean_cv_f1": 0.6510958061213644,
+    "pooled_oof_f1": 0.6516573335869895,
+    "unanimous": 0.6646030124782619,
+    "disputed": 0.6440466991220732
+  },
+  "phase1_holdout": {
+    "macro_f1": 0.6522229320637309,
+    "per_culture": {
+      "Ethiopia": 0.6359147415696881,
+      "India": 0.6464511334076551,
+      "Italy": 0.6255309635591326,
+      "Nigeria": 0.6716336633663367,
+      "Russia": 0.6815841584158416
+    }
+  },
+  "lexical-wc-original-C0.3-a1": {
+    "mean_cv_f1": 0.6491278057907375
+  },
+  "hybrid-w-original-C1-a1": {
+    "mean_cv_f1": 0.6561041997939665
+  },
+  "lexical-w-original-C0.3-a1": {
+    "mean_cv_f1": 0.6412136525240718
+  },
+  "owner_reported_codabench": {
+    "macro_f1": 0.658505219039076,
+    "status": "owner report only; no evaluated submission ID/link verified; excluded from selection"
+  },
+  "Grok_full_review": "No separate review file found; current pasted claims are motivation, not verified semantic annotations.",
+  "sources": {
+    "info/assignment-3-toxicity-across-cultures.pdf": "db2c099b6783e0009af356d00eb92967b1398088bc41a2da36e6d143ba72b829",
+    "info/assignment-evaluation-criterion-2.pdf": "64bcbc40d897663102a3eef7de7a237658d4eb1d183e5cef3ce99fc37dd2476e",
+    "AGENTS.md": "4c9e34f70cf619ab4f02b8d771ba22dd8bc40238708803f258d3fc0c3a6ad437",
+    "README.md": "0412effd26d9e92557a7528e6605d3e03173b8f0b03acfd22996461fb26b4ad2",
+    "data/public_data/README.md": "30854c11e6c0053f6571bd5c2bf0469e026c28feec11bf234338c0a5bb870a88"
+  },
+  "competition_retrieval": {
+    "source": "https://www.codabench.org/api/competitions/18753/",
+    "bytes": 13944,
+    "make_programs_available": false,
+    "warning": "No organizer-only files or leaderboard responses downloaded; public page metadata only."
+  },
+  "template": "Retrieved Colab page remains a sign-in shell; official notebook contents not obtained.",
+  "checkpoint_provenance": {
+    "qwen": "Official model card: multilingual Qwen3 embedding model, contrastive/multistage training. Full training examples not enumerated; exact overlap unknown. Apache-2.0. No external downstream data downloaded.",
+    "deberta": "Official card: 12-layer hidden768 encoder pretrained on160GB as DeBERTaV2; 128K vocabulary. MIT. Broad corpus overlap with assignment unknown. Pretraining LM/mask heads discarded; pooler/classifier newly initialized."
+  }
+}

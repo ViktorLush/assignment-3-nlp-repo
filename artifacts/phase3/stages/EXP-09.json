@@ -1,0 +1,21 @@
+{
+  "status": "fully_evaluated",
+  "configurations": [
+    "qwen-hybrid-C0.03-a1",
+    "qwen-hybrid-C0.1-a1",
+    "qwen-hybrid-C0.3-a1",
+    "qwen-hybrid-C1-a1",
+    "qwen-hybrid-C3-a1",
+    "qwen-hybrid-C0.03-a0.5",
+    "qwen-hybrid-C0.1-a0.5",
+    "qwen-hybrid-C0.3-a0.5",
+    "qwen-hybrid-C1-a0.5",
+    "qwen-hybrid-C3-a0.5",
+    "qwen-hybrid-C0.03-a2",
+    "qwen-hybrid-C0.1-a2",
+    "qwen-hybrid-C0.3-a2",
+    "qwen-hybrid-C1-a2",
+    "qwen-hybrid-C3-a2"
+  ],
+  "highest_mean": "qwen-hybrid-C0.3-a1"
+}

@@ -1,0 +1,13 @@
+{
+  "member": "submission.csv",
+  "rows": 3,
+  "shape": [
+    3,
+    5
+  ],
+  "exact_text_sequence": true,
+  "sha256": "ee97e78d0f8d35d58082b92778e92d59ed4ec1b6b3af2c4e610e5aa53f245b40",
+  "status": "smoke_tested",
+  "real_oof_probabilities": true,
+  "competition_test_used": false
+}

@@ -1,0 +1,53 @@
+{
+  "status": "interrupted_by_user",
+  "config_id": "deberta-full-culture-seed42",
+  "config": {
+    "kind": "neural",
+    "adaptation": "full",
+    "conditioned": true,
+    "seed": 42,
+    "checkpoint": {
+      "model_id": "microsoft/deberta-v3-base",
+      "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+      "license": "mit"
+    },
+    "training": {
+      "backbone": "deberta",
+      "head": "Official DebertaV2 sequence classification ContextPooler + dropout + linear; five logits, or one for pairs; BCEWithLogitsLoss explicit in both cases",
+      "adaptations": [
+        "frozen",
+        "last2",
+        "full"
+      ],
+      "encoder_lr": 2e-05,
+      "head_lr": 0.0001,
+      "max_epochs": 5,
+      "micro_batch_size": 4,
+      "effective_batch_size": 16,
+      "weight_decay": 0.01,
+      "warmup_ratio": 0.1,
+      "gradient_clip_norm": 1.0,
+      "threshold": 0.5,
+      "max_length": 128,
+      "precision": "float32; no mixed precision",
+      "optimizer": "AdamW; no decay for bias/LayerNorm",
+      "stopping": "For each outer fitting partition, grouped multilabel five-way split seed42; fold0 is stopping subset. Choose epoch with lowest stopping BCE, ties earliest. Reinitialize from checkpoint and train all outer fitting rows for that many epochs. Outer validation never monitored during training. Final refit uses rounded median of selected fold epochs.",
+      "train_mode": "Standard model.train dropout on all layers in every adaptation; frozen means no parameter updates, not deterministic frozen representations. Same pooling/head/dropout settings across comparisons.",
+      "seeds": [
+        42
+      ],
+      "seed_repeats": "After all seed42 standalone runs, repeat global best neural architecture seeds123,2026 only if measured projected extra runtime <=60 minutes; seed42 remains selection and primary comparison, report all repeats with no best-seed selection.",
+      "local_budget": "Benchmark before full training. If projected EXP10A/B/C combined >4 hours or memory/device incompatibility blocks execution, preserve completed work and provide identical CUDA-ready workflow. No fold reduction or backbone performance search.",
+      "checkpoint": "One resumable per-epoch checkpoint per active fit; retain completed fold predictions/configuration/curves and selected model fingerprint, remove transient optimizer/model states after completion."
+    }
+  },
+  "manifest_sha256": "07e21a0334a4189c47e4ea3327d3679c614e809b1d140b2ae173af75ce4df010",
+  "completed_outer_folds": [
+    {
+      "fold": 0,
+      "macro_f1": 0.6293864519625167,
+      "selected_epoch": 2
+    }
+  ],
+  "stopped_at_utc": "2026-12-05T15:43:06.454186+00:00"
+}
