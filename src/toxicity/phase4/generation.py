@@ -3,6 +3,7 @@
 import json
 import os
 import time
+import traceback
 from contextlib import nullcontext
 from pathlib import Path
 
@@ -90,6 +91,34 @@ class FiniteLogitsProcessor:
                 "Nonfinite generation logits; FP16 smoke/inference failed"
             )
         return scores
+
+
+def environment_failure(exc):
+    """Import, checkpoint-load and CUDA errors are not malformed model JSON.
+
+    A second attempt will not create the missing operator or a GPU. The caller
+    keeps the original exception and its traceback.
+    """
+    if isinstance(
+        exc,
+        (ImportError, ModuleNotFoundError, OSError, MemoryError, FileNotFoundError, ArithmeticError),
+    ):
+        return True
+    if type(exc).__name__ in {"OutOfMemoryError", "AcceleratorError"}:
+        return True
+    if isinstance(exc, RuntimeError):
+        return True
+    text = str(exc)
+    return isinstance(exc, ValueError) and any(
+        marker in text
+        for marker in (
+            "Incomplete pretrained",
+            "context budget",
+            "native BF16",
+            "sm_75",
+            "CUDA",
+        )
+    )
 
 
 def atomic_json(path, value):
@@ -385,6 +414,33 @@ class JsonEngine:
         )
         self.cache_hits = 0
 
+    def _persist_batch(self, batch, attempts, parsed, context, kind, started):
+        records, failures = {}, []
+        for j, (request, key, path, previous) in enumerate(batch):
+            record = dict(
+                key=key,
+                row_id=request["row_id"],
+                request=request,
+                context=context,
+                generation_config=self.config,
+                output_kind=kind,
+                started_at_utc=previous["started_at_utc"] if previous else started,
+                completed_at_utc=utc_now(),
+                invocations=previous.get("invocations", 1) + 1 if previous else 1,
+                attempts=attempts[j],
+                status="completed" if j in parsed else "failed",
+                parsed=parsed.get(j),
+                retries=sum(
+                    a.get("attempt_in_invocation", a["attempt"]) > 1 for a in attempts[j]
+                ),
+            )
+            record["record_sha256"] = fingerprint(record)
+            atomic_json(path, record)
+            records[request["row_id"]] = record
+            if j not in parsed:
+                failures.append(request["row_id"])
+        return records, failures
+
     def run(self, requests, kind, context):
         records, pending = {}, []
         for request in requests:
@@ -448,11 +504,13 @@ class JsonEngine:
                     if len(raw) != len(active):
                         raise ValueError("Generator output count differs from batch")
                 except Exception as exc:
+                    stack = traceback.format_exc()
                     for j in active:
                         attempts[j].append(
                             dict(
                                 raw="",
                                 error=repr(exc),
+                                traceback=stack,
                                 attempt=len(attempts[j]) + 1,
                                 attempt_in_invocation=attempt + 1,
                                 parsing_status="inference_error",
@@ -461,6 +519,12 @@ class JsonEngine:
                                 seconds=time.perf_counter() - tick,
                             )
                         )
+                    if environment_failure(exc):
+                        saved, _ = self._persist_batch(
+                            batch, attempts, parsed, context, kind, started
+                        )
+                        records.update(saved)
+                        raise
                     continue
                 remaining = []
                 row_details = getattr(self.generate, "last_rows", [])
@@ -486,31 +550,10 @@ class JsonEngine:
                 active = remaining
                 if not active:
                     break
-            failures = []
-            for j, (request, key, path, previous) in enumerate(batch):
-                record = dict(
-                    key=key,
-                    row_id=request["row_id"],
-                    request=request,
-                    context=context,
-                    generation_config=self.config,
-                    output_kind=kind,
-                    started_at_utc=previous["started_at_utc"] if previous else started,
-                    completed_at_utc=utc_now(),
-                    invocations=previous.get("invocations", 1) + 1 if previous else 1,
-                    attempts=attempts[j],
-                    status="completed" if j in parsed else "failed",
-                    parsed=parsed.get(j),
-                    retries=sum(
-                        a.get("attempt_in_invocation", a["attempt"]) > 1
-                        for a in attempts[j]
-                    ),
-                )
-                record["record_sha256"] = fingerprint(record)
-                atomic_json(path, record)
-                records[request["row_id"]] = record
-                if j not in parsed:
-                    failures.append(request["row_id"])
+            saved, failures = self._persist_batch(
+                batch, attempts, parsed, context, kind, started
+            )
+            records.update(saved)
             if failures:
                 raise ValueError(
                     f"Unresolved generation failures at row IDs {failures}; no fallback labels"

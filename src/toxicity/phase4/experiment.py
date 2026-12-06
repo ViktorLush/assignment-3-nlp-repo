@@ -807,6 +807,7 @@ class Experiment:
                     identity=self.identity,
                     device="mock" if mock else "cuda",
                     error=f"{type(exc).__name__}: {exc}",
+                    traceback=traceback.format_exc(),
                 ),
             )
             raise

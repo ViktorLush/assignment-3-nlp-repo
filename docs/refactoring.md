@@ -29,4 +29,4 @@ The generator is closed before the encoder is loaded. Cache keys include the req
 
 ## What is not claimed
 
-No Phase 4 score exists. The Kaggle image has not installed these requirements, and the 4B model has not been run on a T4 since this simplification. Local checks were `PYTHONPATH=src python -m toxicity.phase4 check`, a mock smoke, and the unit tests: 93 passed on Python 3.14.6 / PyTorch 2.15.0, and the Phase 4 tests also passed on Python 3.12.13 / PyTorch 2.8.0. The project `.venv` has no PyTorch, so the same suite skips the twelve Torch tests there.
+No Phase 4 cross-validation score exists. A later Tesla T4 smoke of both frozen models passed with Python 3.13.16 and the cu128 wheels `torch==2.8.0`, `torchvision==0.23.0` and `torchaudio==2.8.0`, plus Transformers 5.26.0. Corpus JSON reliability, the fifteen CV scores and a new submission remain unrun. Local checks were `PYTHONPATH=src python -m toxicity.phase4 check`, a mock smoke, and the unit tests.

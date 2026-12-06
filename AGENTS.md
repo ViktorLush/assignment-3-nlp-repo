@@ -136,7 +136,7 @@ At each handoff, summarize actual changes, commands run, results with split name
 
 ## Phase 4 execution
 
-- Install `requirements-phase4.txt` into the kernel that will run the experiment. Do not bootstrap a second Python and do not uninstall a library to get past an import error. Transformers 5.26 requires `kernels`; set `USE_HUB_KERNELS=0` and load the generator with `use_kernels=False`.
+- Install `requirements-phase4.txt` into the Kaggle kernel. The verified T4 smoke used Python 3.13.16, `torch==2.8.0+cu128`, `torchvision==0.23.0+cu128`, `torchaudio==2.8.0+cu128` and `transformers==5.26.0`, with the three PyTorch packages from `https://download.pytorch.org/whl/cu128`. Do not bootstrap a second Python and do not uninstall a library to get past an import error. Transformers 5.26 requires `kernels`; set `USE_HUB_KERNELS=0` and load the generator with `use_kernels=False`. Preflight must pass before a checkpoint download.
 - Set `CUBLAS_WORKSPACE_CONFIG=:4096:8` and `CUDA_VISIBLE_DEVICES` to one GPU before importing Torch. The CLI does this in a fresh process. The generator and encoder are loaded one at a time.
 - A corpus run requires `smoke.json` with status `passed` for the same study identity and a real CUDA device. Mock smoke cannot authorize it. Failed generations stay failed in their cache and are retried on the next invocation; they are never turned into labels.
 - Changing the prompt, checkpoint, candidate list or token limit changes the study identity and requires a new output directory. The same output directory resumes completed folds. Do not rewrite Phase 1–3 artifacts.

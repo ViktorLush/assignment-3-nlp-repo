@@ -1,14 +1,18 @@
-# Kaggle GPU session. Install this file into the notebook kernel.
+# Kaggle GPU session, Python 3.13. Install this file into the notebook kernel.
+# torch, torchvision and torchaudio are taken from the cu128 wheel index.
+# The +cu128 builds are Linux x86_64; this file is not a macOS environment.
 # Transformers 5.26 requires kernels; the runner sets USE_HUB_KERNELS=0.
-# Historical Phase 1–3 locks are separate. requirements-phase4.lock.txt is the
-# earlier audited Linux resolution and is not installed automatically.
+# Historical Phase 1–3 locks are separate and are not installed here.
+--extra-index-url https://download.pytorch.org/whl/cu128
 numpy==2.2.6
 pandas==2.3.3
 scipy==1.15.3
 scikit-learn==1.7.2
 iterative-stratification==0.1.9
 matplotlib==3.10.7
-torch==2.8.0
+torch==2.8.0+cu128
+torchvision==0.23.0+cu128
+torchaudio==2.8.0+cu128
 transformers==5.26.0
 huggingface-hub==2.6.0
 safetensors==0.8.0

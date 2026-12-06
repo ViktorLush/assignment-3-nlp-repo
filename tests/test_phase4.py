@@ -345,7 +345,43 @@ def test_mock_adapter_honors_chat_eos_padding_and_context_budget(tmp_path, monke
         adapter(messages)
 
 
-def test_notebook_calls_the_repository_entrypoint():
+def test_kaggle_requirements_pin_the_verified_cuda_build():
+    text = (ROOT / "requirements-phase4.txt").read_text(encoding="utf-8")
+    assert "https://download.pytorch.org/whl/cu128" in text
+    for pin in (
+        "torch==2.8.0+cu128",
+        "torchvision==0.23.0+cu128",
+        "torchaudio==2.8.0+cu128",
+        "transformers==5.26.0",
+        "numpy==2.2.6",
+        "kernels==0.19.1",
+    ):
+        assert pin in text
+    assert "\ntorch==2.8.0\n" not in text
+
+
+def test_environment_errors_keep_their_traceback(tmp_path):
+    calls = []
+
+    def generate(batch):
+        calls.append(batch)
+        raise RuntimeError("operator torchvision::nms does not exist")
+
+    engine = JsonEngine(generate, dict(max_attempts=2), tmp_path)
+    with pytest.raises(RuntimeError, match="torchvision::nms"):
+        engine.run(
+            [dict(row_id=1, messages=classification_prompt("example"))],
+            "labels",
+            {},
+        )
+    assert len(calls) == 1
+    saved = json.loads(next(tmp_path.glob("*.json")).read_text(encoding="utf-8"))
+    assert saved["status"] == "failed"
+    assert "Traceback" in saved["attempts"][0]["traceback"]
+    assert "torchvision::nms" in saved["attempts"][0]["traceback"]
+
+
+def test_notebook_installs_the_verified_stack_before_model_download():
     notebook = nbformat.read(ROOT / "notebooks/phase4_research_kaggle.ipynb", as_version=4)
     nbformat.validate(notebook)
     code = [cell.source for cell in notebook.cells if cell.cell_type == "code"]
@@ -355,6 +391,14 @@ def test_notebook_calls_the_repository_entrypoint():
     assert 'MODE = "smoke"' in combined
     assert "toxicity.phase4" in combined
     assert "requirements-phase4.txt" in combined
+    assert "https://download.pytorch.org/whl/cu128" in combined
+    assert "Qwen3_5ForCausalLM" in combined
+    assert "AutoModel" in combined
+    assert "preflight.json" in combined
+    assert "environment.json" in combined
+    assert "rev-parse" in combined
+    assert "failure.json" in combined
+    assert combined.index("preflight.json") < combined.index('phase4("smoke")')
     assert 'CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"' in combined
     assert 'USE_HUB_KERNELS"] = "0"' in combined
     assert "uv " not in combined

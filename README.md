@@ -4,7 +4,7 @@ Predict five binary majority-vote annotation targets per English text: Ethiopia,
 
 ## Phase 4 on Kaggle
 
-Use [the Kaggle notebook](notebooks/phase4_research_kaggle.ipynb) and [execution instructions](docs/phase4.md). The notebook installs `requirements-phase4.txt` into its own kernel and calls `python -m toxicity.phase4`. Fifteen configurations are fixed in `src/toxicity/phase4/protocol.py`. Full Phase 4 experiments have **not** run; local verification uses synthetic data and mocks. Default notebook mode is `smoke`; corpus work requires `full` on a CUDA GPU. Previous results and the best completed-model ZIP below are preserved.
+Use [the Kaggle notebook](notebooks/phase4_research_kaggle.ipynb) and [execution instructions](docs/phase4.md). The notebook installs the cu128 PyTorch build that passed a Tesla T4 smoke test of both frozen models, then calls `python -m toxicity.phase4`. Fifteen configurations are fixed in `src/toxicity/phase4/protocol.py`. Full Phase 4 experiments have **not** run. Default notebook mode is `smoke`; corpus work requires `full` on a CUDA GPU. Previous results and the best completed-model ZIP below are preserved.
 
 ## Submission
 
@@ -45,7 +45,7 @@ Data: `data/public_data/train.csv`, `data/test.csv`. The supplied dataset README
 python -m pytest -q
 ```
 
-Tested after this simplification: 93 passed on CPython 3.14.6, PyTorch 2.15.0 and Transformers 5.26.0. The Phase 4 tests also passed on CPython 3.12.13 and PyTorch 2.8.0. CUDA itself has not been executed here. Use `requirements.lock.txt` for CPU baselines and `requirements-phase3.lock.txt` for the earlier full environment; those locks preserve historical dependencies. Frozen weights stay outside version control.
+Tested locally after the Kaggle dependency fix on CPython 3.14.6 with PyTorch 2.15.0, and the Phase 4 tests on CPython 3.12.13 with PyTorch 2.8.0. Those interpreters are not the Kaggle image. The verified Kaggle smoke used Python 3.13.16, `torch==2.8.0+cu128`, `torchvision==0.23.0+cu128`, `torchaudio==2.8.0+cu128` and `transformers==5.26.0` on a Tesla T4. Full Phase 4 runs have not been executed. Use `requirements.lock.txt` for CPU baselines and `requirements-phase3.lock.txt` for the earlier full environment. Frozen weights stay outside version control.
 
 Research runners are separate from submission generation. Do not start local research runs implicitly. For notebook tooling and research status, read [Phase 3 notes](docs/phase3.md). Existing executed Phase 1/2 notebooks retain embedded original source; regenerated drafts use current helpers. The authorized cleanup preserves original source bytes in `artifacts/archive/source_before_cleanup.zip`, with hash-checked migration metadata in `artifacts/cleanup/manifest.json`.
 

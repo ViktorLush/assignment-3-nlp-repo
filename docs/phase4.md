@@ -1,6 +1,17 @@
 # Phase 4: Kaggle research workflow
 
-This is the current way to run Phase 4. The earlier registration, uv bootstrap and multi-manifest design is superseded; its notes remain in `PHASE4_ENGINEERING_AUDIT.md` and `artifacts/phase4/`. No full Phase 4 experiment has run. CUDA execution, corpus JSON reliability, new CV scores and a new submission are still pending. Phase 1–3 results and `artifacts/submission_best.zip` are unchanged.
+This is the current way to run Phase 4. The earlier registration, uv bootstrap and multi-manifest design is superseded; its notes remain in `PHASE4_ENGINEERING_AUDIT.md` and `artifacts/phase4/`. A CUDA smoke of both frozen models, Qwen3-Embedding-0.6B and Qwen3.5-4B, passed on a Tesla T4. Full Phase 4 experiments, corpus JSON rates, new CV scores and a new submission have not run. Phase 1–3 results and `artifacts/submission_best.zip` are unchanged.
+
+The smoke used the notebook kernel, Python 3.13.16, and these builds from `https://download.pytorch.org/whl/cu128`:
+
+```text
+torch==2.8.0+cu128
+torchvision==0.23.0+cu128
+torchaudio==2.8.0+cu128
+transformers==5.26.0
+```
+
+`torchvision` has to be that cu128 build. A preinstalled Kaggle wheel that does not match `torch` raises `operator torchvision::nms does not exist` before either model can run. The notebook installs the three PyTorch packages from that index, checks the versions, imports `AutoModel` and `Qwen3_5ForCausalLM`, and runs a small CUDA addition before any checkpoint download.
 
 ## What is compared
 
@@ -30,7 +41,7 @@ Only `configs/phase4.json` is read, and it stores paths and batch sizes. Model r
 1. Enable Internet and one Tesla T4. Upload `notebooks/phase4_research_kaggle.ipynb`.
 2. Put the repository at `CODE_DIR`, or set `GIT_REVISION` to the commit that should be cloned. The notebook does not install a second Python and does not hash the source tree.
 3. Mount the official CSVs. The notebook's default paths are the existing Kaggle dataset. There is still no verified public download URL; the CodaBench starting kit is the authorized source.
-4. Leave `MODE = "smoke"` and run all cells. Read `smoke.json`. A failure stops there.
+4. Leave `MODE = "smoke"` and run all cells. The install cell records `environment.json` and refuses to continue when the cu128 versions or the CUDA addition do not match. Read `preflight.json`, then `smoke.json`. A failure stops there and keeps the logs already written under the output directory.
 5. Set `MODE = "full"` and the methods to run. Start with `retrieval`. The same `OUTPUT_DIR` reuses completed folds and successful generations. Download the bundle at the end of the session.
 6. To continue later, keep that output directory (or restore the bundle into it) and use the same code, models and batch sizes. A change of prompt, checkpoint or token limit needs a new directory.
 
@@ -45,4 +56,4 @@ PYTHONPATH=src python -m pytest -q
 
 ## What is still unverified
 
-Installation of the pinned requirements on a clean Kaggle image, actual T4 memory use, corpus-wide JSON failures, throughput, the fifteen CV scores, and a new competition submission. A passing local test does not establish those.
+A clean Kaggle session has not been re-run from this notebook revision in the current workspace. The T4 smoke above is the evidence for the package set. Still unmeasured: peak memory during a full method, corpus-wide JSON failures, throughput, the fifteen CV scores, and a new competition submission.
