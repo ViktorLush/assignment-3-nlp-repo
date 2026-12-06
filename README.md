@@ -4,7 +4,7 @@ Predict five binary majority-vote annotation targets per English text: Ethiopia,
 
 ## Phase 4 on Kaggle
 
-Use [the Kaggle notebook](notebooks/phase4_research_kaggle.ipynb) and [execution instructions](docs/phase4.md) for retrieval, norm and pragmatic research. Fifteen configurations are preregistered. Full Phase 4 experiments have **not** run; local verification uses synthetic data and mocks. Push the reviewed changes yourself before cloning them on Kaggle. Default notebook mode is `smoke`; expensive work requires explicit full mode on Kaggle CUDA. Previous results and the best completed-model ZIP below are preserved.
+Use [the Kaggle notebook](notebooks/phase4_research_kaggle.ipynb) and [execution instructions](docs/phase4.md). The notebook installs `requirements-phase4.txt` into its own kernel and calls `python -m toxicity.phase4`. Fifteen configurations are fixed in `src/toxicity/phase4/protocol.py`. Full Phase 4 experiments have **not** run; local verification uses synthetic data and mocks. Default notebook mode is `smoke`; corpus work requires `full` on a CUDA GPU. Previous results and the best completed-model ZIP below are preserved.
 
 ## Submission
 
@@ -23,21 +23,16 @@ Output: **`artifacts/submission_best.zip`**. The script refits only the selected
 
 ```text
 src/toxicity/
-  data.py, metrics.py, export.py    # shared contracts, metric and ZIP format
-  models.py, linear.py             # classifiers and fold-local feature construction
-  embeddings.py, runtime.py        # frozen inference, caches and quiet device setup
-  submission.py                   # selected-model refit and export
-  utils.py, preservation.py        # records and historical integrity checks
-  phase1.py, phase2*.py, phase3*.py # research protocols and diagnostics
-scripts/
-  make_submission.py              # one submission entry point
-  notebooks/                      # three report builders and one executor
-  research/                       # source review, registration and verification
-artifacts/
-  submissions/                    # current export decisions and predictions
-  phase1/, phase2/, phase3/        # measured research evidence; original files retained
-  cleanup/, archive/              # refactor checks and original source snapshot
-  notebooks/                      # newly generated drafts; historical notebooks unchanged
+  data.py, metrics.py, export.py     # shared contracts, metric and ZIP format
+  models.py, linear.py               # classifiers and fold-local feature construction
+  embeddings.py, runtime.py          # frozen encoder, caches and device setup
+  submission.py                      # selected-model refit and export
+  phase1.py, phase2*.py, phase3*.py  # completed earlier studies
+  phase4/                            # retrieval, norms and pragmatics
+scripts/make_submission.py           # current best ZIP only
+notebooks/phase4_research_kaggle.ipynb
+artifacts/phase1/, phase2/, phase3/  # measured evidence; left in place
+artifacts/submissions/               # frozen submission decision
 ```
 
 Data: `data/public_data/train.csv`, `data/test.csv`. The supplied dataset README, examples and PDFs remain unchanged. Acquire data through authorized [CodaBench Files / Starting Kit](https://www.codabench.org/competitions/18753/); no working direct download URL is verified. Missing or changed inputs fail explicitly. No input text is sent to external APIs.
@@ -50,7 +45,7 @@ Data: `data/public_data/train.csv`, `data/test.csv`. The supplied dataset README
 python -m pytest -q
 ```
 
-Tested: CPython 3.14.6 on macOS, PyTorch 2.15.0 / Transformers 5.26.0, Apple M5 Pro MPS. CUDA is implemented but untested here. Use `requirements.lock.txt` for CPU baselines, `requirements-phase3.lock.txt` for the tested full environment; the phase-specific lock files preserve historical dependencies. Frozen weights/cache files stay outside version control.
+Tested after this simplification: 93 passed on CPython 3.14.6, PyTorch 2.15.0 and Transformers 5.26.0. The Phase 4 tests also passed on CPython 3.12.13 and PyTorch 2.8.0. CUDA itself has not been executed here. Use `requirements.lock.txt` for CPU baselines and `requirements-phase3.lock.txt` for the earlier full environment; those locks preserve historical dependencies. Frozen weights stay outside version control.
 
 Research runners are separate from submission generation. Do not start local research runs implicitly. For notebook tooling and research status, read [Phase 3 notes](docs/phase3.md). Existing executed Phase 1/2 notebooks retain embedded original source; regenerated drafts use current helpers. The authorized cleanup preserves original source bytes in `artifacts/archive/source_before_cleanup.zip`, with hash-checked migration metadata in `artifacts/cleanup/manifest.json`.
 

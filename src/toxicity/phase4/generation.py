@@ -12,13 +12,14 @@ from .prompts import PARSER_VERSION, PROMPT_REVISION, parse_output
 
 
 def generation_spec(config):
-    """The actual decoder/parser/template identity, used by registration and caches."""
+    """Decoder, parser and template identity stored in every generation cache key."""
     model = config["generator"]
     return dict(
         generator=model,
         max_input_tokens=config["max_input_tokens"],
         max_new_tokens=config["max_new_tokens"],
         max_attempts=config["max_attempts"],
+        generation_batch_size=config.get("generation_batch_size", 1),
         parser_version=PARSER_VERSION,
         prompt_version=PROMPT_REVISION,
         decoding=dict(
@@ -194,7 +195,9 @@ class HuggingFaceGenerator:
         from transformers import AutoTokenizer
 
         if not torch.cuda.is_available():
-            raise RuntimeError("Real Phase 4 generation requires a Kaggle CUDA GPU")
+            raise RuntimeError(
+                "Phase 4 generation requires a CUDA GPU. Smoke and corpus runs are intended for the Kaggle T4 session, not the local Mac."
+            )
         if os.environ.get("CUBLAS_WORKSPACE_CONFIG") != ":4096:8":
             raise RuntimeError(
                 "Set CUBLAS_WORKSPACE_CONFIG=:4096:8 before launching the GPU subprocess"

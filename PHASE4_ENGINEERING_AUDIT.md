@@ -1,5 +1,9 @@
 # Phase 4 engineering audit
 
+> Superseded as an execution design. The runner no longer bootstraps a second Python or requires a registered manifest. Current instructions are `docs/phase4.md`. This file remains the record of the compatibility investigation that produced the pinned model revisions, the EOS-token fix and the requirements list.
+
+
+
 ## Inspection before changes
 
 Starting revision: `b5ed17df5a8f87998cb06f4a1257b56b2fd6e980`. The working tree was clean. Read AGENTS.md, both assignment PDFs, dataset README, Phase 4 protocol/reports, configs, notebook builder, registration/verification tools, generator, embedding helper, retrieval, lifecycle and tests. No pyproject.toml exists; pytest.ini defines the local source path.

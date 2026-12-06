@@ -1,7 +1,7 @@
-# Kaggle target: managed CPython 3.12.13, Linux x86_64, CUDA. GPU installation is pending.
-# Separate from the historical macOS Phase 1–3 lock files.
-# The kernels library is required by Transformers; remote/FlashAttention/FLA execution is disabled.
-# Accelerate and Sentence Transformers are not used.
+# Kaggle GPU session. Install this file into the notebook kernel.
+# Transformers 5.26 requires kernels; the runner sets USE_HUB_KERNELS=0.
+# Historical Phase 1–3 locks are separate. requirements-phase4.lock.txt is the
+# earlier audited Linux resolution and is not installed automatically.
 numpy==2.2.6
 pandas==2.3.3
 scipy==1.15.3

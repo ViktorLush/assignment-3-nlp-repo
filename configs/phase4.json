@@ -1,55 +1,9 @@
 {
-  "schema_version": 1,
-  "models": {
-    "generator": "configs/models/qwen35.json",
-    "encoder": "configs/models/qwen_embedding.json"
-  },
-  "environment": "configs/environments/kaggle_t4.json",
-  "manifest_path": "configs/registered/phase4_qwen35_reliable_v2_manifest.json",
-  "runtime_path": "configs/phase4_reliable_v2_kaggle.json",
-  "source_review_path": "artifacts/phase4/qwen35_update/source_review.json",
-  "generation": {
-    "max_input_tokens": 4096,
-    "max_new_tokens": 512,
-    "max_attempts": 2
-  },
-  "runtime_defaults": {
-    "mode": "smoke",
-    "methods": [
-      "retrieval",
-      "cultural_norms",
-      "pragmatics"
-    ],
-    "train_path": "/kaggle/input/datasets/viktor7/data-assignment3/data/public_data/train.csv",
-    "test_path": "/kaggle/input/datasets/viktor7/data-assignment3/data/test.csv",
-    "output_dir": "/kaggle/working/phase4-qwen35-reliable-v2",
-    "checkpoint_cache": "/kaggle/working/hf-cache",
-    "resume": true,
-    "generation_batch_size": 1,
-    "embedding_batch_size": 8,
-    "representation_batch_size": 2,
-    "bootstrap_resamples": 1000,
-    "nested_knn": true
-  },
-  "embeddings": {
-    "pooling": "last nonpadding token",
-    "normalization": "L2 per row",
-    "dtype": "float32",
-    "original_max_length": 128,
-    "representation_max_length": 1024,
-    "instruction": null,
-    "truncation": "fail rather than silently truncate"
-  },
-  "retrieval": {
-    "k_grid": [
-      3,
-      5,
-      10
-    ],
-    "fewshot_k": 5,
-    "similarity": "exact cosine; descending score, row-ID tie break",
-    "weights": "max(cosine,0), normalize to sum1; zero total -> uniform",
-    "random": "seed42 and stable original query ID, uniform without replacement from sorted fitting IDs"
-  },
-  "evidence_dir": "artifacts/phase4/reliability_audit/eos_v2"
+  "train_path": "data/public_data/train.csv",
+  "test_path": "data/test.csv",
+  "output_dir": "artifacts/phase4/run",
+  "checkpoint_cache": "artifacts/phase4/hf-cache",
+  "generation_batch_size": 1,
+  "embedding_batch_size": 8,
+  "representation_batch_size": 2
 }

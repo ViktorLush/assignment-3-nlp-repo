@@ -1,5 +1,7 @@
 # Qwen3.5 Phase 4 update
 
+> Superseded as an execution guide. Use `docs/phase4.md`. The checkpoint, text-only loader and decoding choices below are still the ones in `protocol.py`.
+
 Primary model: [Qwen/Qwen3.5-4B at 851bf6e](https://huggingface.co/Qwen/Qwen3.5-4B/tree/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a), Apache 2.0. The official [text-only API](https://huggingface.co/docs/transformers/model_doc/qwen3_5) uses `Qwen3_5ForCausalLM`; the published repository contains a multimodal configuration, so the text loader extracts `text_config` and maps language weights. A synthetic full-checkpoint-to-text regression confirms that no language weights are reinitialized and no vision module is instantiated.
 
 The main deliverable remains `notebooks/phase4_research_kaggle.ipynb`. It defaults to batch size 1, FP16, left padding, `enable_thinking=False`, deterministic greedy decoding and SDPA math. The checkpoint's BF16 default is overridden. `CUBLAS_WORKSPACE_CONFIG=:4096:8` is set before launching GPU subprocesses; the command-line runner also sets it before Torch initialization. No optional FlashAttention/FLA/causal-conv kernels are installed or fetched. The slower DeltaNet reference implementation is used. A finite-logits processor fails on NaNs/+Inf or fully masked logits before argmax.
@@ -27,18 +29,7 @@ The notebook always runs the cheap `diagnostics` and bundle stages after smoke, 
 
 The generator is configured by a model dictionary, not a hardcoded model class. Allowed loaders are `qwen3_5_text` and `auto_causal_lm`, with pinned 40-character revision, verified license, dtype, attention/backend and explicit `enable_thinking=False`. Source review must cover the selected model/revision/license. Future SocialR1-4B, MET-D-Qwen3-4B or other checkpoints are **not evaluated or assigned guessed repository IDs/revisions** here.
 
-For a future verified checkpoint, create its model JSON and source review, then register an independent manifest/runtime/output:
-
-```bash
-python scripts/research/register_phase4.py \
-  --generator-config configs/alternative_model.json \
-  --source-review-path artifacts/phase4/alternative/source_review.json \
-  --manifest-path configs/phase4_alternative_manifest.json \
-  --runtime-path configs/phase4_alternative_kaggle.json \
-  --output-path artifacts/phase4/alternative_registration
-```
-
-The source-review JSON contains `models`, whose values include the exact `model_id`, `revision` and `license`. In the notebook select that dictionary and `MANIFEST_PATH`; use its distinct `OUTPUT_DIR` and cache. Registration derives a separate default output name for non-primary checkpoints. There is no automatic checkpoint substitution, pooling of incomparable cached generations, or hidden-test selection.
+A different checkpoint is a new study: change `src/toxicity/phase4/protocol.py`, keep the prompt and parser explicit, and write to a new output directory. Do not reuse a cache from another revision. The old manifest-registration command has been removed.
 
 ## Preservation and execution
 

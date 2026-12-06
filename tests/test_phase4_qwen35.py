@@ -277,14 +277,12 @@ def test_cache_versions_decoding_and_model_revision_are_explicit(tmp_path, monke
 
 
 def test_default_config_is_text_only_fp16_non_thinking_batch_one():
-    from pathlib import Path
+    from toxicity.phase4.generation import generation_spec
 
-    root = Path(__file__).resolve().parents[1]
-    from toxicity.phase4.configuration import runtime_config
-
-    config = runtime_config(root)
-    assert config["generator"] == GENERATOR
-    assert GENERATOR["loader"] == "qwen3_5_text" and GENERATOR["dtype"] == "float16"
-    assert (
-        GENERATOR["enable_thinking"] is False and config["generation_batch_size"] == 1
+    spec = generation_spec(
+        dict(generator=GENERATOR, max_input_tokens=4096, max_new_tokens=512, max_attempts=2)
     )
+    assert spec["generator"] == GENERATOR
+    assert GENERATOR["loader"] == "qwen3_5_text" and GENERATOR["dtype"] == "float16"
+    assert GENERATOR["enable_thinking"] is False and spec["generation_batch_size"] == 1
+    assert spec["decoding"]["eos_policy"] == "tokenizer_and_model"

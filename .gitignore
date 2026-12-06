@@ -43,4 +43,6 @@ artifacts/phase3/cache/
 # Phase 4 downloaded paper/source cache; provenance and hashes are tracked separately.
 artifacts/phase4/sources/
 artifacts/phase4/cache/
+artifacts/phase4/run/
+artifacts/phase4/hf-cache/
 artifacts/phase4/qwen35_update/sources/
