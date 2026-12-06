@@ -1,0 +1,27 @@
+{
+  "python_version": "3.12.13",
+  "uv_version": "0.11.24",
+  "platform": "linux",
+  "machine": "x86_64",
+  "device": "cuda:0",
+  "cublas_workspace_config": ":4096:8",
+  "minimum_compute_capability": [
+    7,
+    5
+  ],
+  "minimum_gpu_gib": 14,
+  "minimum_ram_gib": 24,
+  "minimum_free_disk_gib": 18,
+  "checkpoint_estimate_gib": 9,
+  "requirements": "requirements-phase4.txt",
+  "lockfile": "requirements-phase4.lock.txt",
+  "bootstrap_lockfile": "configs/environments/bootstrap.lock.txt",
+  "forbidden_optional_packages": [
+    "flash-attn",
+    "flash-linear-attention",
+    "causal-conv1d"
+  ],
+  "attention_policy": "SDPA math; no remote kernels. DeltaNet PyTorch reference path.",
+  "kernel_package_policy": "Transformers5.26.0 requires kernels>=0.19.1,<0.20. Pin0.19.1; use_kernels=False prevents optimized/remote kernels. Never uninstall a required library to bypass an import error.",
+  "use_hub_kernels": "0"
+}

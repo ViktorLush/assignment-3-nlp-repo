@@ -1,0 +1,190 @@
+{
+  "verified_at_utc": "2026-12-06T09:30:30.775184+00:00",
+  "manifest_path": "configs/registered/phase4_qwen35_reliable_v2_manifest.json",
+  "manifest_sha256": "33ce645d50db578f9fbb4aaed3f17448faf5dad87f0b0b80c52518e3e32f9cd6",
+  "source_package": {
+    "path": "artifacts/phase4/reliability_audit/phase4_source.zip",
+    "sha256": "88397c158284b5b0f11f71bd5b8784b860bbabbcc0991b2a137a6c127e39e30c",
+    "files": 85,
+    "data": "Official CSVs excluded; mount train/test at configured paths",
+    "source_manifest_sha256": "33ce645d50db578f9fbb4aaed3f17448faf5dad87f0b0b80c52518e3e32f9cd6"
+  },
+  "commands": [
+    {
+      "command": "/tmp/assignment3-phase1-clean/bin/python -m pytest -q",
+      "result": "138 passed in 14.07s",
+      "exit_code": 0
+    },
+    {
+      "command": "/tmp/assignment3-phase4-reliability-tests/bin/python scripts/research/verify_phase4.py",
+      "result": "138 passed in 13.03s",
+      "exit_code": 0
+    },
+    {
+      "command": "PHASE4_TRAIN_PATH=<official train> PHASE4_TEST_PATH=<official test> PYTHONPATH=<extracted source>/src /tmp/assignment3-phase4-reliability-tests/bin/python -m pytest -q",
+      "cwd": "/tmp/assignment3-phase4-reliability-source-check",
+      "result": "138 passed in 12.37s",
+      "exit_code": 0
+    },
+    {
+      "command": "/tmp/assignment3-phase4-reliability-tests/bin/python -m pip check",
+      "result": "No broken requirements found.",
+      "exit_code": 0
+    },
+    {
+      "command": "ruff check changed Python sources --select F401,F811,F821,I; git diff --check",
+      "result": "All checks passed; no whitespace errors",
+      "exit_code": 0
+    }
+  ],
+  "cpu_environment": {
+    "python": "3.12.13 (main, Jun 23 2026, 15:44:24) [Clang 22.1.3 ]",
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "packages": {
+      "shellingham": "1.5.4",
+      "markdown-it-py": "4.3.0",
+      "tornado": "6.6.2",
+      "pexpect": "4.9.0",
+      "transformers": "5.26.0",
+      "setuptools": "84.2.1",
+      "kiwisolver": "1.5.1",
+      "numpy": "2.2.6",
+      "nest-asyncio": "1.6.0",
+      "ptyprocess": "0.7.0",
+      "ipython": "9.19.1",
+      "joblib": "1.6.0",
+      "regex": "2026.12.2",
+      "tokenizers": "0.23.3",
+      "scikit-learn": "1.7.2",
+      "Pygments": "2.21.0",
+      "huggingface_hub": "2.6.0",
+      "prompt_toolkit": "3.0.53",
+      "jsonschema-specifications": "2025.9.1",
+      "tomlkit": "0.15.3",
+      "pyzmq": "27.3.0",
+      "pydantic_core": "2.50.5",
+      "annotated-doc": "0.0.7",
+      "pip": "26.3",
+      "pydantic": "2.14.4",
+      "rich": "15.0.0",
+      "networkx": "3.6.1",
+      "torch": "2.8.0",
+      "jsonschema": "4.26.0",
+      "fonttools": "4.69.1",
+      "contourpy": "1.3.3",
+      "httpx2": "2.18.0",
+      "cloudpickle": "3.1.3",
+      "matplotlib-inline": "0.2.2",
+      "typer": "0.29.3",
+      "platformdirs": "4.14.9",
+      "traitlets": "5.16.1",
+      "jedi": "0.20.1",
+      "ipython_pygments_lexers": "1.2.0",
+      "click": "8.5.1",
+      "iniconfig": "2.3.1",
+      "packaging": "26.4",
+      "ipykernel": "6.30.1",
+      "nbformat": "5.10.4",
+      "stack-data": "0.6.3",
+      "pillow": "13.0.0",
+      "sympy": "1.14.0",
+      "pluggy": "1.7.0",
+      "httpcore2": "2.18.0",
+      "safetensors": "0.8.0",
+      "typing-inspection": "0.4.5",
+      "tqdm": "4.70.1",
+      "nbclient": "0.10.2",
+      "h11": "0.16.0",
+      "appnope": "1.0.0",
+      "mdurl": "0.1.2",
+      "fastjsonschema": "2.22.3",
+      "mpmath": "1.3.0",
+      "fsspec": "2026.9.0",
+      "truststore": "0.10.5",
+      "jupyter_client": "8.10.0",
+      "jupyter_core": "5.9.1",
+      "pure_eval": "0.2.4",
+      "cycler": "0.12.1",
+      "Jinja2": "3.1.6",
+      "annotated-types": "0.8.0",
+      "referencing": "0.37.0",
+      "pandas": "2.3.3",
+      "idna": "3.21",
+      "tzdata": "2026.6",
+      "rpds-py": "2026.9.1",
+      "iterative-stratification": "0.1.9",
+      "anyio": "4.16.0",
+      "attrs": "26.1.0",
+      "executing": "2.3.0",
+      "filelock": "4.3.3",
+      "debugpy": "1.8.22",
+      "typing_extensions": "4.16.0",
+      "MarkupSafe": "3.0.4",
+      "asttokens": "3.0.2",
+      "hf-xet": "1.8.0",
+      "wcwidth": "0.9.6",
+      "python-dateutil": "4.0.0",
+      "kernels": "0.19.1",
+      "scipy": "1.15.3",
+      "threadpoolctl": "3.8.0",
+      "parso": "0.8.7",
+      "psutil": "7.1.3",
+      "pyparsing": "3.3.3",
+      "PyYAML": "6.0.4",
+      "matplotlib": "3.10.7",
+      "pytest": "9.0.2",
+      "comm": "0.2.3",
+      "pytz": "2026.6"
+    }
+  },
+  "scientific_preservation": {
+    "files_checked": 514,
+    "unchanged_in_place": 513,
+    "authorized_metadata_archived": [
+      "artifacts/cleanup/manifest.json"
+    ]
+  },
+  "historical_submissions": {
+    "submission.zip": {
+      "member": "submission.csv",
+      "rows": 1000,
+      "shape": [
+        1000,
+        5
+      ],
+      "exact_text_sequence": true,
+      "sha256": "bc4cc9dcb9b51fcd63fc134181f69ae57d616d3d0732b055b7fb89ecdf5ffa0f"
+    },
+    "submission_final.zip": {
+      "member": "submission.csv",
+      "rows": 1000,
+      "shape": [
+        1000,
+        5
+      ],
+      "exact_text_sequence": true,
+      "sha256": "309b950772ccf46f59d478aa4a7b45b5dc102a9a1da80e37c2c8324e3624cb68"
+    },
+    "submission_best.zip": {
+      "member": "submission.csv",
+      "rows": 1000,
+      "shape": [
+        1000,
+        5
+      ],
+      "exact_text_sequence": true,
+      "sha256": "4cd14317f3294977fe7a63ff70bf7b57bafb3c03643e6b3edb5018c3145a3fd0"
+    }
+  },
+  "source_zip_verified": {
+    "safe_extraction": true,
+    "manifest_and_source_fingerprints": true,
+    "official_csvs_excluded": true,
+    "full_tests_passed": true
+  },
+  "real_gpu_validation": "UNVERIFIED; no physical T4, pretrained model inference, CUDA clean installation or actual Kaggle Run All executed locally",
+  "pretrained_weights_downloaded": false,
+  "actual_tokenizer_smoke": "two fabricated texts; no model inference",
+  "new_corpus_experiments": 0,
+  "new_competition_submissions": 0
+}

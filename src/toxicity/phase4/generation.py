@@ -30,6 +30,7 @@ def generation_spec(config):
             attention=model.get("attention", "sdpa"),
             sdpa_backend=model.get("sdpa_backend", "math"),
             enable_thinking=model.get("enable_thinking", False),
+            eos_policy=model.get("eos_policy", "tokenizer_and_model"),
         ),
         cublas_workspace_config=":4096:8",
     )
@@ -45,6 +46,27 @@ def model_class(loader):
     if loader not in classes:
         raise ValueError(f"Unsupported text-only loader: {loader}")
     return classes[loader]
+
+
+def stop_token_ids(model, tokenizer):
+    """Honor chat EOS even when a text-only model config contains only base EOS."""
+    values = []
+    for source in (
+        getattr(model, "generation_config", None),
+        getattr(model, "config", None),
+        tokenizer,
+    ):
+        value = getattr(source, "eos_token_id", None)
+        values.extend(
+            value
+            if isinstance(value, (tuple, list))
+            else []
+            if value is None
+            else [value]
+        )
+    if not values or any(type(v) is not int or v < 0 for v in values):
+        raise ValueError("Verified integer EOS token IDs are required")
+    return sorted(set(values))
 
 
 class FiniteLogitsProcessor:
@@ -237,6 +259,8 @@ class HuggingFaceGenerator:
             parameter_dtype=str(next(self.model.parameters()).dtype),
             capability=list(capability),
             use_kernels=False,
+            eos_token_ids=stop_token_ids(self.model, self.tokenizer),
+            tokenizer_eos_token_id=self.tokenizer.eos_token_id,
         )
         torch.cuda.reset_peak_memory_stats()
 
@@ -266,6 +290,7 @@ class HuggingFaceGenerator:
         torch.cuda.synchronize()
         started = time.perf_counter()
         checker = FiniteLogitsProcessor()
+        eos_ids = stop_token_ids(self.model, self.tokenizer)
         backend = self.config["generator"].get("sdpa_backend", "math")
         attention_context = (
             torch.nn.attention.sdpa_kernel(torch.nn.attention.SDPBackend.MATH)
@@ -280,18 +305,12 @@ class HuggingFaceGenerator:
                 use_cache=True,
                 max_new_tokens=self.config["max_new_tokens"],
                 pad_token_id=self.tokenizer.pad_token_id,
+                eos_token_id=eos_ids,
                 logits_processor=[checker],
             )
         torch.cuda.synchronize()
         generated = output[:, encoded["input_ids"].shape[1] :]
-        eos = getattr(
-            getattr(self.model, "generation_config", None), "eos_token_id", None
-        )
-        if eos is None:
-            eos = getattr(self.tokenizer, "eos_token_id", None)
-        eos = set(
-            eos if isinstance(eos, (tuple, list)) else [] if eos is None else [eos]
-        )
+        eos = set(eos_ids)
         trimmed = []
         for i, row in enumerate(generated.tolist()):
             position = next((j for j, token in enumerate(row) if token in eos), None)
@@ -333,6 +352,7 @@ class HuggingFaceGenerator:
             "dtype": self.config["generator"].get("dtype", "float16"),
             "sdpa_backend": backend,
             "enable_thinking": self.config["generator"].get("enable_thinking", False),
+            "eos_token_ids": eos_ids,
         }
         return decoded
 

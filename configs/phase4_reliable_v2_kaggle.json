@@ -1,0 +1,40 @@
+{
+  "mode": "smoke",
+  "methods": [
+    "retrieval",
+    "cultural_norms",
+    "pragmatics"
+  ],
+  "train_path": "/kaggle/input/datasets/viktor7/data-assignment3/data/public_data/train.csv",
+  "test_path": "/kaggle/input/datasets/viktor7/data-assignment3/data/test.csv",
+  "output_dir": "/kaggle/working/phase4-qwen35-reliable-v2",
+  "checkpoint_cache": "/kaggle/working/hf-cache",
+  "resume": true,
+  "generation_batch_size": 1,
+  "embedding_batch_size": 8,
+  "representation_batch_size": 2,
+  "bootstrap_resamples": 1000,
+  "nested_knn": true,
+  "max_input_tokens": 4096,
+  "max_new_tokens": 512,
+  "max_attempts": 2,
+  "generator": {
+    "model_id": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "license": "apache-2.0",
+    "loader": "qwen3_5_text",
+    "dtype": "float16",
+    "attention": "sdpa",
+    "sdpa_backend": "math",
+    "enable_thinking": false,
+    "eos_policy": "tokenizer_and_model"
+  },
+  "encoder": {
+    "model_id": "Qwen/Qwen3-Embedding-0.6B",
+    "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "license": "apache-2.0"
+  },
+  "contract_path": "configs/phase4.json",
+  "manifest_path": "configs/registered/phase4_qwen35_reliable_v2_manifest.json",
+  "cache_dir": "/kaggle/working/phase4-qwen35-reliable-v2/cache"
+}

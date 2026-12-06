@@ -1,0 +1,58 @@
+{
+  "uv_version": "0.11.24",
+  "unsupported_request": "3.12.15 absent from this pinned uv catalog; the historical successful workaround used an unspecified uv build",
+  "selected_version": "3.12.13",
+  "supported_builds": [
+    {
+      "key": "cpython-3.12.13-linux-aarch64-gnu",
+      "version": "3.12.13",
+      "version_parts": {
+        "major": 3,
+        "minor": 12,
+        "patch": 13
+      },
+      "path": null,
+      "symlink": null,
+      "url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20260623/cpython-3.12.13%2B20260623-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+      "os": "linux",
+      "variant": "default",
+      "implementation": "cpython",
+      "arch": "aarch64",
+      "libc": "gnu"
+    },
+    {
+      "key": "cpython-3.12.13-linux-aarch64-musl",
+      "version": "3.12.13",
+      "version_parts": {
+        "major": 3,
+        "minor": 12,
+        "patch": 13
+      },
+      "path": null,
+      "symlink": null,
+      "url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20260623/cpython-3.12.13%2B20260623-aarch64-unknown-linux-musl-install_only_stripped.tar.gz",
+      "os": "linux",
+      "variant": "default",
+      "implementation": "cpython",
+      "arch": "aarch64",
+      "libc": "musl"
+    },
+    {
+      "key": "cpython-3.12.13-macos-aarch64-none",
+      "version": "3.12.13",
+      "version_parts": {
+        "major": 3,
+        "minor": 12,
+        "patch": 13
+      },
+      "path": null,
+      "symlink": null,
+      "url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20260623/cpython-3.12.13%2B20260623-aarch64-apple-darwin-install_only_stripped.tar.gz",
+      "os": "macos",
+      "variant": "default",
+      "implementation": "cpython",
+      "arch": "aarch64",
+      "libc": "none"
+    }
+  ]
+}

@@ -1,216 +1,226 @@
-"""Build the Kaggle orchestrator; never execute inference or evaluation."""
+"""Generate the Kaggle orchestrator from the registered configuration contract."""
 
+import ast
+import json
+import sys
 from pathlib import Path
 
 import nbformat
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "src"))
+
+from toxicity.phase4.configuration import contract, digest
 
 
-def build():
+def acquisition_helpers(root):
+    """Embed these exact standard-library helpers; do not hand-maintain copies."""
+    code = "import hashlib, json, os, re, shutil, stat, subprocess, sys, tempfile\nfrom pathlib import Path, PurePosixPath\nfrom zipfile import ZipFile\n"
+    for filename, names in (
+        ("configuration.py", {"read", "digest"}),
+        ("kaggle.py", {"safe_extract", "obtain_repository"}),
+    ):
+        source = (root / "src/toxicity/phase4" / filename).read_text()
+        for node in ast.parse(source).body:
+            if isinstance(node, ast.FunctionDef) and node.name in names:
+                code += "\n\n" + ast.get_source_segment(source, node)
+    return code
+
+
+def build(root=ROOT, output=None):
+    root = Path(root)
+    cfg, _, _ = contract(root)
+    manifest_path = cfg["manifest_path"]
+    expected = digest(root / manifest_path) if (root / manifest_path).exists() else ""
+    defaults = cfg["runtime_defaults"]
     n = nbformat.v4
     cells = [
-        n.new_markdown_cell("""# Phase 4 — literature-inspired toxicity classification
+        n.new_markdown_cell("""# Phase 4 — reproducible Kaggle research
 
-Run the expensive experiments on Kaggle GPU. The implementation lives in the repository; this notebook only orchestrates it. Default **smoke** mode uses two synthetic examples and never evaluates the official corpus or exports competition predictions. Switch to **full** after reviewing the registered protocol and the GPU smoke output.
+Enable Internet and a Tesla T4 GPU. One GPU is used; two cards do not combine memory. The notebook bootstraps the pinned Python 3.12 interpreter even when its kernel is Python 3.13 or newer. Models, dependencies, folds and scientific settings come from the verified repository registration.
 
-Enable Internet and a GPU (one T4/P100 or larger). Only one GPU is used. Alternatively mount pinned Hugging Face caches and a repository checkout for offline replay. Official data must be mounted through authorized acquisition; no public direct download URL is verified. Do not mount external downstream datasets. The course report template remains sign-in restricted; this is a research notebook, not a verified replacement.
+Before Run All, select an **exact pushed Git SHA**, or mount the supplied source ZIP and paste its SHA256 from the adjacent JSON receipt. No model definitions, manifests or package versions need editing. The source must match this notebook's embedded registration fingerprint. The code never pushes, uploads or alters historical submissions.
 
-First push the reviewed repository changes yourself. Set `GIT_REVISION` to that commit SHA for exact replay. The code never pushes or uploads submissions."""),
-        n.new_code_cell("""# Configuration: edit this cell before running.
+Default smoke uses two synthetic examples. Actual T4 inference, peak fit, corpus JSON reliability and full Kaggle Run All remain unverified until real output evidence is collected. Only official mounted data may be used for downstream fitting. The official course report template still requires sign-in."""),
+        n.new_code_cell(f"""# Edit only source selection and these operational settings.
 REPO_URL = "https://github.com/ViktorLush/assignment-3-nlp-repo.git"
-GIT_REVISION = "main"  # Prefer the exact commit SHA after your manual push.
+GIT_REVISION = ""  # REQUIRED exact pushed 40-character SHA when REPO_ARCHIVE is None.
+REPO_ARCHIVE = None  # Alternative: mounted phase4_source.zip.
+REPO_ARCHIVE_SHA256 = ""  # Copy from phase4_source.json for the ZIP alternative.
 PRIVATE_REPO = False
-GITHUB_SECRET_NAME = "GITHUB_TOKEN"  # Kaggle Secrets; read only if PRIVATE_REPO=True.
+GITHUB_SECRET_NAME = "GITHUB_TOKEN"
 REPO_DIR = "/kaggle/working/assignment-3-nlp-repo"
-OFFLINE_REPO = None  # e.g. a mounted checkout; copied into REPO_DIR.
-TRAIN_PATH = "/kaggle/input/assignment-3/public_data/train.csv"
-TEST_PATH = "/kaggle/input/assignment-3/test.csv"
-USE_REPOSITORY_DATA = False  # Enable only if use of the data stored in your repo is permitted.
-METHODS = ["retrieval", "cultural_norms", "pragmatics"]
-MODE = "smoke"  # "full" explicitly enables all selected experiments and final inference.
+MODE = "smoke"  # Set "full" after reviewing smoke evidence; same directory/environment resumes.
+METHODS = {json.dumps(defaults["methods"])}
+TRAIN_PATH = {json.dumps(defaults["train_path"])}
+TEST_PATH = {json.dumps(defaults["test_path"])}
 RESUME = True
-RESUME_FROM = None  # Mounted prior phase4_artifacts.zip or extracted phase4 directory.
-OUTPUT_DIR = "/kaggle/working/phase4-qwen35"
-MANIFEST_PATH = "configs/phase4_manifest.json"  # Separate preregistration for every generator.
-CACHE_DIR = OUTPUT_DIR + "/cache"
-CHECKPOINT_CACHE = "/kaggle/working/hf-cache"
-# Offline: point CHECKPOINT_CACHE at a writable copy of a pre-mounted HF cache containing
-# both exact revisions, then set HF_HUB_OFFLINE below. Never substitute unpinned weights.
+RESUME_FROM = None  # Mounted prior phase4_artifacts.zip or extracted result directory.
+OUTPUT_DIR = None  # None selects the registered default; new numerical settings require new output.
+CHECKPOINT_CACHE = None  # None selects the default. A verified writable mounted HF cache is allowed.
 HF_HUB_OFFLINE = False
-GENERATION_BATCH_SIZE = 1
-EMBEDDING_BATCH_SIZE = 8
-REPRESENTATION_BATCH_SIZE = 2
-NESTED_KNN = True
-INSTALL_DEPENDENCIES = True
-VENV_DIR = "/kaggle/working/phase4-venv"  # Isolate pinned packages from the Kaggle image.
-GENERATOR = {"model_id": "Qwen/Qwen3.5-4B", "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a", "license": "apache-2.0", "loader": "qwen3_5_text", "dtype": "float16", "attention": "sdpa", "sdpa_backend": "math", "enable_thinking": False}
-ENCODER = {"model_id": "Qwen/Qwen3-Embedding-0.6B", "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3", "license": "apache-2.0"}
 """),
         n.new_markdown_cell(
-            "## Inspect resources and obtain the exact repository revision"
+            "## Acquire and verify the source\n\nThe collapsed helper cell is generated from repository utilities and uses only the standard library. No ML package is imported into the notebook kernel."
         ),
-        n.new_code_cell("""import json, os, shutil, subprocess, sys, tempfile
-from pathlib import Path
-os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"  # Before any GPU subprocess/import.
-
-assert MODE in {"smoke", "full"}
+        n.new_code_cell(
+            acquisition_helpers(root), metadata={"jupyter": {"source_hidden": True}}
+        ),
+        n.new_code_cell(f"""EXPECTED_MANIFEST_PATH = {json.dumps(manifest_path)}
+EXPECTED_MANIFEST_SHA256 = {json.dumps(expected)}
 if not Path("/kaggle/working").is_dir():
-    raise RuntimeError("Run this notebook on Kaggle. Local verification uses mocks and tests.")
-print("Python:", sys.version.split()[0], "Free disk GiB:", round(shutil.disk_usage("/kaggle/working").free / 2**30, 1))
-print("RAM GiB:", round(os.sysconf("SC_PHYS_PAGES") * os.sysconf("SC_PAGE_SIZE") / 2**30, 1))
+    raise RuntimeError("Run this notebook on Kaggle. Local verification uses synthetic/mocked tests.")
+# Before every subprocess or CUDA import, including source/bootstrap subprocesses.
+os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
+if MODE not in {{"smoke", "full"}}:
+    raise ValueError("MODE must be smoke or full")
 subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total,driver_version", "--format=csv"], check=True)
 repo = Path(REPO_DIR)
 with tempfile.TemporaryDirectory() as temporary:
     git_env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
-    if PRIVATE_REPO:
+    if PRIVATE_REPO and REPO_ARCHIVE is None:
         from kaggle_secrets import UserSecretsClient
         token = UserSecretsClient().get_secret(GITHUB_SECRET_NAME)
         askpass = Path(temporary) / "askpass.py"
         askpass.write_text("#!/usr/bin/env python3\\nimport os,sys\\nprint('x-access-token' if 'username' in sys.argv[1].lower() else os.environ['PHASE4_GITHUB_TOKEN'])\\n")
         askpass.chmod(0o700)
         git_env.update(GIT_ASKPASS=str(askpass), PHASE4_GITHUB_TOKEN=token)
-    if not repo.exists():
-        if OFFLINE_REPO:
-            shutil.copytree(OFFLINE_REPO, repo)
-        else:
-            subprocess.run(["git", "clone", "--filter=blob:none", REPO_URL, str(repo)], check=True, env=git_env, capture_output=True)
-    if not OFFLINE_REPO:
-        subprocess.run(["git", "fetch", "origin", GIT_REVISION], cwd=repo, check=True, env=git_env, capture_output=True)
-        resolved = subprocess.check_output(["git", "rev-parse", "FETCH_HEAD"], cwd=repo, env=git_env, text=True).strip()
-    else:
-        resolved = subprocess.check_output(["git", "rev-parse", GIT_REVISION], cwd=repo, text=True).strip()
-    subprocess.run(["git", "checkout", "--detach", resolved], cwd=repo, check=True, env=git_env, capture_output=True)
+    resolved = obtain_repository(repo, revision=GIT_REVISION, url=REPO_URL, archive=REPO_ARCHIVE,
+                                 archive_sha256=REPO_ARCHIVE_SHA256, git_env=git_env)
     git_env.pop("PHASE4_GITHUB_TOKEN", None)
-    if PRIVATE_REPO:
+    if PRIVATE_REPO and REPO_ARCHIVE is None:
         del token
-print("Repository revision:", resolved)
-required = ["configs/phase4_manifest.json", "configs/phase4_kaggle.json", "src/toxicity/phase4/runner.py", "requirements-phase4.lock.txt"]
-for name in required:
-    if not (repo / name).is_file():
-        raise FileNotFoundError(f"{name} missing. Push the Phase 4 changes and select their revision.")
+if not EXPECTED_MANIFEST_SHA256 or digest(repo / EXPECTED_MANIFEST_PATH) != EXPECTED_MANIFEST_SHA256:
+    raise ValueError("Notebook/source registration differs. Use the reviewed source snapshot and its generated notebook.")
+manifest = read(repo / EXPECTED_MANIFEST_PATH)
+expected_files = dict(manifest["source_sha256"], **manifest["configuration_sha256"])
+expected_files.update({{
+    "requirements-phase4.txt": manifest["dependency_file_sha256"],
+    "requirements-phase4.lock.txt": manifest["dependency_lock_sha256"],
+    manifest["source_review_path"]: manifest["source_review_sha256"],
+}})
+changed = [p for p, sha in expected_files.items() if not (repo / p).is_file() or digest(repo / p) != sha]
+if changed:
+    raise ValueError("Source/configuration mismatch: " + ", ".join(changed))
+sys.path.insert(0, str(repo / "src"))
+from toxicity.phase4.configuration import contract, runtime_config, verify_source
+from toxicity.phase4.kaggle import bootstrap_python, environment_location, gpu_environment, resources
+verify_source(repo, EXPECTED_MANIFEST_PATH, expected_manifest_sha256=EXPECTED_MANIFEST_SHA256)
+contract_config, models, environment = contract(repo)
+os.environ["CUBLAS_WORKSPACE_CONFIG"] = environment["cublas_workspace_config"]
+print("Verified source:", resolved, "Notebook kernel:", sys.version.split()[0])
 """),
         n.new_markdown_cell(
-            "## Install pinned dependencies\n\nTarget: Linux CPython 3.11/3.12. Runs use fresh subprocesses, so an imported Kaggle package cannot conceal the newly installed version. CUDA installation and real GPU execution are pending until you run this notebook."
+            "## Bootstrap Python and the complete dependency environment\n\nThe kernel creates only a small pinned uv tool environment. uv installs the exact managed Python and a separate hash-locked scientific environment. Reuse does not reinstall packages. Partial environments are preserved under an incomplete suffix. The required kernels library is pinned; remote kernels and FlashAttention are disabled. Nothing is manually upgraded after installation."
         ),
-        n.new_code_cell("""if not (3, 11) <= sys.version_info[:2] <= (3, 12):
-    raise RuntimeError("This pinned Kaggle environment targets Python3.11/3.12; choose a compatible image before running.")
+        n.new_code_cell("""runtime = runtime_config(repo)
+registered_runtime = read(repo / contract_config["runtime_path"])
+if runtime != registered_runtime:
+    raise ValueError("Generated runtime template differs from authoritative configuration")
+CHECKPOINT_CACHE = CHECKPOINT_CACHE or runtime["checkpoint_cache"]
+work_dir = Path("/kaggle/working/phase4-runtime")
+work_dir.mkdir(exist_ok=True)
+install_log = Path("/kaggle/working/phase4_install.log")
+installed = (environment_location(repo, work_dir)[0] / "phase4_environment.json").is_file()
+print(resources("/kaggle/working", environment, CHECKPOINT_CACHE, models, before_install=not installed))
+runtime_python = bootstrap_python(repo, work_dir, log_path=install_log)
+print("Experiment interpreter:", runtime_python)
+print(resources("/kaggle/working", environment, CHECKPOINT_CACHE, models))
+"""),
+        n.new_markdown_cell(
+            "## Validate environment, inputs and registration\n\nAll lock pins and installed dependency requirements are checked together, followed by architecture imports and CUDA. These checks happen before Study initialization and model downloads. Input hashes, fixed799-row group-isolated folds and saved OOF references must match. The historical201 rows are not an independent holdout."
+        ),
+        n.new_code_cell("""OUTPUT_DIR = OUTPUT_DIR or runtime["output_dir"]
 if not RESUME:
-    # A fresh study still reuses its own completed rows/folds across notebook stages.
-    import datetime
-    OUTPUT_DIR += "-" + datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    CACHE_DIR = OUTPUT_DIR + "/cache"
+    from uuid import uuid4
+    OUTPUT_DIR += "-" + uuid4().hex[:12]
     RESUME_FROM = None
 out = Path(OUTPUT_DIR)
 if RESUME_FROM and not out.exists():
-    import zipfile
     prior = Path(RESUME_FROM)
     if prior.is_dir():
+        if any(p.is_symlink() for p in prior.rglob("*")):
+            raise ValueError("Resume directory contains symlinks; mount its result ZIP instead")
         shutil.copytree(prior, out)
     else:
-        out.mkdir(parents=True)
-        with zipfile.ZipFile(prior) as z:
-            for entry in z.infolist():
-                target = (out / entry.filename).resolve()
-                if not target.is_relative_to(out.resolve()) or entry.is_dir():
-                    raise ValueError("Unexpected archive member")
-            z.extractall(out)
-# A writable mounted cache can be used directly; for read-only HF caches copy them first.
-install_log = Path("/kaggle/working/phase4_install.log")
-if VENV_DIR:
-    runtime_python = str(Path(VENV_DIR) / "bin/python")
-    if not Path(runtime_python).is_file():
-        if not INSTALL_DEPENDENCIES:
-            raise FileNotFoundError("Pinned environment missing. Enable installation or set VENV_DIR=None for an already compatible interpreter.")
-        subprocess.run([sys.executable, "-m", "venv", VENV_DIR], check=True)
-else:
-    runtime_python = sys.executable
-if INSTALL_DEPENDENCIES:
-    with install_log.open("w") as log:
-        result = subprocess.run([runtime_python, "-m", "pip", "install", "--require-hashes", "-r", str(repo / "requirements-phase4.lock.txt")], stdout=log, stderr=subprocess.STDOUT)
-    if result.returncode:
-        raise RuntimeError(f"Dependency installation failed; inspect {install_log}")
-    print("Pinned dependency installation completed; details:", install_log)
-subprocess.run([runtime_python, "-m", "pip", "check"], check=True)
-"""),
-        n.new_markdown_cell(
-            "## Configure data, caches and execution\n\nFull runs reuse the original799-row grouped CV. The201 historical rows do not supply a new independent estimate. All1000 official training rows are used for final refit only after selection. Mounted paths are examples: set them to your actual authorized files. Test labels must remain blank."
-        ),
-        n.new_code_cell("""runtime = json.loads((repo / "configs/phase4_kaggle.json").read_text())
-if USE_REPOSITORY_DATA:
-    TRAIN_PATH, TEST_PATH = str(repo / "data/public_data/train.csv"), str(repo / "data/test.csv")
+        safe_extract(prior, out)
 for path in [TRAIN_PATH, TEST_PATH]:
     if not Path(path).is_file():
-        raise FileNotFoundError(f"Missing official input: {path}. Mount authorized competition files or enable permitted repository data.")
+        raise FileNotFoundError(f"Missing official input: {path}. Attach the authorized Kaggle dataset.")
 runtime.update(mode=MODE, methods=METHODS, resume=True, train_path=TRAIN_PATH, test_path=TEST_PATH,
-               output_dir=OUTPUT_DIR, cache_dir=CACHE_DIR, checkpoint_cache=CHECKPOINT_CACHE,
-               generator=GENERATOR, encoder=ENCODER, manifest_path=MANIFEST_PATH, generation_batch_size=GENERATION_BATCH_SIZE,
-               embedding_batch_size=EMBEDDING_BATCH_SIZE, representation_batch_size=REPRESENTATION_BATCH_SIZE,
-               nested_knn=NESTED_KNN, git_revision=resolved)
+               output_dir=str(out), cache_dir=str(out / "cache"), checkpoint_cache=CHECKPOINT_CACHE,
+               source_revision=resolved)
 config_path = Path("/kaggle/working/phase4_runtime.json")
 config_path.write_text(json.dumps(runtime, indent=2))
-env = dict(os.environ, PYTHONPATH=str(repo / "src"), TOKENIZERS_PARALLELISM="false",
-           CUBLAS_WORKSPACE_CONFIG=":4096:8",
-           HF_HUB_DISABLE_PROGRESS_BARS="1", MPLBACKEND="Agg", HF_HUB_OFFLINE="1" if HF_HUB_OFFLINE else "0",
-           PHASE4_TRAIN_PATH=TRAIN_PATH, PHASE4_TEST_PATH=TEST_PATH)
+env = gpu_environment(environment, repo, offline=HF_HUB_OFFLINE)
+env.update(PHASE4_TRAIN_PATH=TRAIN_PATH, PHASE4_TEST_PATH=TEST_PATH)
+LOG_DIR = Path("/kaggle/working/phase4_logs")
+LOG_DIR.mkdir(exist_ok=True)
+with (LOG_DIR / "preflight.log").open("a") as log:
+    subprocess.run([runtime_python, "-m", "toxicity.phase4.dependencies", "--root", str(repo),
+                    "--output", "/kaggle/working/phase4_preflight.json"], cwd=repo, env=env,
+                   stdout=log, stderr=subprocess.STDOUT, check=True)
+print("Dependency/architecture/CUDA preflight passed. Evidence: /kaggle/working/phase4_preflight.json")
 
 def run_stage(stage, *, full=False, check=True, extra=()):
     command = [runtime_python, "-m", "toxicity.phase4.runner", "--root", str(repo), "--config", str(config_path), "--stage", stage]
     if full:
         command.append("--full")
-    result = subprocess.run(command + list(extra), cwd=repo, env=env)
+    log_path = LOG_DIR / (stage + ".log")
+    with log_path.open("a") as log:
+        result = subprocess.run(command + list(extra), cwd=repo, env=env, stdout=log, stderr=subprocess.STDOUT)
     if check and result.returncode:
-        raise RuntimeError(f"Stage {stage} incomplete. Inspect {OUTPUT_DIR}/{stage}/execution.log; completed folds and generations remain reusable.")
+        raise RuntimeError(f"Stage {stage} failed. Inspect {log_path} and /kaggle/working/phase4_failures. Expensive stages remain blocked.")
+    print(stage + ":", "completed" if result.returncode == 0 else "incomplete; see " + str(log_path))
     return result.returncode
 
 run_stage("prepare")
-print(json.loads((out / "data_validation.json").read_text()))
-print("Mode:", MODE, "Enabled methods:", METHODS)
+shutil.copyfile("/kaggle/working/phase4_preflight.json", out / "dependency_preflight.json")
+print(read(out / "data_validation.json"))
 """),
         n.new_markdown_cell(
-            "## Tests and small GPU smoke\n\nNo full method is enabled until two synthetic examples pass labels/norms/frames parsing and encoder shape checks. A failed smoke stops execution. Structured-output reliability across the corpus remains unmeasured."
+            "## Unit tests and required GPU smoke\n\nTests use synthetic data, tiny random models and saved references. Smoke then generates labels, norms and frames for two fabricated texts and checks the actual encoder. Failure stops Run All and preserves diagnostics. Completed smoke can be reused when switching to full with the same execution identity/hardware."
         ),
-        n.new_code_cell("""with Path("/kaggle/working/phase4_tests.log").open("w") as log:
+        n.new_code_cell("""with (LOG_DIR / "tests.log").open("w") as log:
     tests = subprocess.run([runtime_python, "-m", "pytest", "-q"], cwd=repo, env=env, stdout=log, stderr=subprocess.STDOUT)
 if tests.returncode:
-    raise RuntimeError("Tests failed; inspect /kaggle/working/phase4_tests.log")
-print("CPU tests passed; see /kaggle/working/phase4_tests.log")
+    raise RuntimeError(f"Tests failed; inspect {LOG_DIR / 'tests.log'}")
+print("Unit/integration tests passed")
 try:
     run_stage("smoke")
 finally:
     run_stage("diagnostics", check=False)
     run_stage("bundle", check=False)
-print(json.loads((out / "gpu_smoke.json").read_text()))
+print(read(out / "gpu_smoke.json"))
 """),
     ]
     for method, description in (
         (
             "retrieval",
-            "R1-A/B: k=3/5/10; R1-C zero-shot; R1-D random5; R1-E retrieval5. Optional nested evaluation selects only among the six kNN choices.",
+            "Six kNN settings; zero-shot, random5 and retrieval5. All neighbors are fitting-partition rows only.",
         ),
         (
             "cultural_norms",
-            "R2-A norms-only LR, R2-B original+norms LR, R2-C retrieval5+norms. No external norms or country rules.",
+            "Norm representations only, original+norms, and retrieval5+norms. No external country rules.",
         ),
         (
             "pragmatics",
-            "R3-A frames-only LR, R3-B original+frames LR, R3-C retrieval5+frames. Norms are not added to this method.",
+            "Pragmatic frames only, original+frames, and retrieval5+frames. No added norms.",
         ),
     ):
         cells += [
             n.new_markdown_cell(
-                f"## {method}\n\n{description}\n\nThis cell can run independently after setup/smoke. Resume reuses valid completed folds and individual JSON generations. For a single fold/configuration, pass `extra=('--folds','0')` or `extra=('--configs','R1-E')`; selection waits for the full registered method."
+                f"## {method}\n\n{description} Completed folds and valid per-row generations are reused; a method needs all registered folds/configurations before selection."
             ),
             n.new_code_cell(f'''if MODE == "full" and "{method}" in METHODS:
-    code = run_stage("{method}", full=True, check=False)
-    print("{method}:", "completed" if code == 0 else "incomplete; inspect saved errors")
+    run_stage("{method}", full=True, check=False)
 else:
     print("{method}: full evaluation not executed")
 '''),
         ]
     cells += [
         n.new_markdown_cell(
-            "## Compare, freeze, refit and export\n\nOne global maximum-mean rule; exact ties favor the existing baseline then registration order. Each fully completed method produces its own experimental candidate, including underperforming candidates. No incomplete export and no automatic upload. The current best Phase3 ZIP is preserved."
+            "## Compare, freeze and export\n\nPreserves the official metric, candidate selection, group-aware uncertainty and submission contract. Incomplete methods cannot export. Existing Phase1–3 submissions remain historical. No competition upload occurs."
         ),
         n.new_code_cell("""if MODE == "full":
     run_stage("finalize", full=True, check=False)
@@ -218,13 +228,12 @@ run_stage("report")
 print((out / "comparison_report.md").read_text())
 """),
         n.new_markdown_cell(
-            "## Download research evidence\n\nDownload the entire bundle after every session, then mount it on the next session and set `RESUME_FROM`. It includes per-row generation caches, fold results, prompts, metrics, errors and valid submissions. Large model weights/embedding caches are omitted; preserve them separately as a private Kaggle dataset for faster offline resume. To reproduce exact existing runs, keep commit, runtime settings, package versions and GPU type fixed. Never publish course data or generated sensitive text without permission."
+            "## Download evidence\n\nSave the bundle after every session. It includes raw generation/parsing failures, tokens/truncation, stage markers, source/runtime configuration, folds, metrics and completed submissions. Checkpoint weights and embedding caches are omitted; preserve them separately as a private Kaggle dataset. Use RESUME_FROM on the next session. GPU smoke is necessary but does not establish corpus reliability or throughput."
         ),
-        n.new_code_cell("""for name in ["phase4_install.log", "phase4_tests.log"]:
-    source = Path("/kaggle/working") / name
+        n.new_code_cell("""for source in [Path("/kaggle/working/phase4_install.log"), config_path]:
     if source.exists():
-        shutil.copyfile(source, out / name)
-shutil.copyfile(config_path, out / "runtime_config.json")
+        shutil.copyfile(source, out / source.name)
+shutil.copytree(LOG_DIR, out / "stage_logs", dirs_exist_ok=True)
 run_stage("bundle")
 from IPython.display import FileLink, display
 display(FileLink(str(out / "phase4_artifacts.zip")))
@@ -232,21 +241,22 @@ for method in METHODS:
     archive = out / f"{method}_submission.zip"
     if archive.exists():
         display(FileLink(str(archive)))
-    else:
-        print(method + ": no completed valid submission")
 """),
     ]
+    for index, cell in enumerate(cells):
+        cell.id = f"phase4-{index:02d}"
     notebook = n.new_notebook(
         cells=cells,
         metadata=dict(
             kernelspec=dict(display_name="Python 3", language="python", name="python3"),
-            language_info=dict(name="python", version="3.11"),
+            language_info=dict(name="python", version="3.12"),
         ),
     )
-    path = ROOT / "notebooks/phase4_research_kaggle.ipynb"
+    path = Path(output) if output else root / "notebooks/phase4_research_kaggle.ipynb"
     path.parent.mkdir(exist_ok=True)
     nbformat.write(notebook, path)
     print(path)
+    return notebook
 
 
 if __name__ == "__main__":

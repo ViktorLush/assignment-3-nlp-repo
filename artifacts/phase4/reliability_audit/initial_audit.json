@@ -1,0 +1,22 @@
+{
+  "at_utc": "2026-12-06T08:49:48.846108+00:00",
+  "source_revision": "b5ed17df5a8f87998cb06f4a1257b56b2fd6e980",
+  "archive": "artifacts/archive/phase4_before_reliability.zip",
+  "preserved_files": 514,
+  "already_fixed": [
+    "Qwen3.5 text loader and exact checkpoint",
+    "Transformers5.26 compatibility on synthetic CPU",
+    "thinkingFalse, FP16/batch1, token/EOS diagnostics",
+    "bounded retry and recoverable failed cache",
+    "Phase2 L2 compatibility test"
+  ],
+  "root_causes": [
+    "Kernel Python used to create venv; no managed interpreter bootstrap",
+    "Model dictionaries repeated in notebook/protocol/runtime/manifest",
+    "Environment versions checked one at a time after study creation",
+    "Runtime fingerprint includes paths and revision without configuration layers",
+    "Output registration and context written separately; incomplete directories rejected",
+    "Notebook checkout accepts moving branch; archive extraction lacks complete safety contract",
+    "No tested prerequisite lifecycle or explicit stage markers"
+  ]
+}

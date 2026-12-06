@@ -15,7 +15,9 @@ from toxicity.data import CULTURES, sha256
 from toxicity.export import validate_submission
 from toxicity.metrics import evaluate
 from toxicity.phase4.analysis import bundle, diagnostics, paired_analysis, report
+from toxicity.phase4.configuration import contract, runtime_config
 from toxicity.phase4.generation import JsonEngine
+from toxicity.phase4.kaggle import gpu_environment
 from toxicity.phase4.prompts import (
     FRAMES,
     NORMS,
@@ -485,8 +487,8 @@ def test_notebook_syntax_and_real_entry_points():
     for stage in ("prepare", "smoke", *METHODS, "finalize", "report", "bundle"):
         assert f'run_stage("{stage}"' in combined
     for path in (
-        "configs/phase4_manifest.json",
-        "configs/phase4_kaggle.json",
+        contract(ROOT)[0]["manifest_path"],
+        contract(ROOT)[0]["runtime_path"],
         "requirements-phase4.txt",
         "src/toxicity/phase4/runner.py",
     ):
@@ -496,7 +498,7 @@ def test_notebook_syntax_and_real_entry_points():
     assert "token=" not in combined
 
 
-def test_notebook_stage_helper_uses_implemented_runner():
+def test_notebook_stage_helper_uses_implemented_runner(tmp_path):
     notebook = nbformat.read(
         ROOT / "notebooks/phase4_research_kaggle.ipynb", as_version=4
     )
@@ -518,6 +520,8 @@ def test_notebook_stage_helper_uses_implemented_runner():
     calls = []
 
     class Process:
+        STDOUT = None
+
         @staticmethod
         def run(command, **kwargs):
             calls.append((command, kwargs))
@@ -529,6 +533,9 @@ def test_notebook_stage_helper_uses_implemented_runner():
         repo=ROOT,
         config_path=Path("runtime.json"),
         subprocess=Process,
+        gpu_environment=gpu_environment,
+        environment=contract(ROOT)[2],
+        LOG_DIR=tmp_path,
         os=type("OS", (), {"environ": {"CUBLAS_WORKSPACE_CONFIG": "wrong"}})(),
         HF_HUB_OFFLINE=False,
         TRAIN_PATH="synthetic-train.csv",
@@ -586,8 +593,11 @@ def test_mock_hf_adapter_padding_shapes_decoding_and_context_budget(
             return [json.dumps({c: 0 for c in CULTURES})] * len(generated)
 
     class Model:
+        generation_config = type("GenerationConfig", (), {"eos_token_id": 8})()
+
         def generate(self, input_ids, **kwargs):
             assert kwargs["do_sample"] is False and kwargs["num_beams"] == 1
+            assert kwargs["eos_token_id"] == [8, 9]
             for processor in kwargs["logits_processor"]:
                 processor(input_ids, torch.zeros((2, 10)))
             return torch.cat([input_ids, torch.tensor([[1, 9], [1, 1]])], dim=1)
@@ -622,7 +632,7 @@ def test_real_registration_and_saved_reference_contracts_without_inference(tmp_p
     # Read-only verification of existing data/OOF, no new CV fitting or model inference.
     import os
 
-    config = json.loads((ROOT / "configs/phase4_kaggle.json").read_text())
+    config = runtime_config(ROOT)
     config.update(
         train_path=os.environ.get(
             "PHASE4_TRAIN_PATH", str(ROOT / "data/public_data/train.csv")

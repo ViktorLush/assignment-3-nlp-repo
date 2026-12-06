@@ -1,0 +1,56 @@
+{
+  "model": {
+    "model_id": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "license": "apache-2.0",
+    "loader": "qwen3_5_text",
+    "dtype": "float16",
+    "attention": "sdpa",
+    "sdpa_backend": "math",
+    "enable_thinking": false
+  },
+  "tokenizer_class": "Qwen3_5Tokenizer",
+  "eos_token_id": 248046,
+  "pad_token_id": 248044,
+  "checks": [
+    {
+      "kind": "labels",
+      "input_token_count": 165,
+      "synthetic_valid_response_tokens": 33,
+      "thinking_explicitly_closed": true
+    },
+    {
+      "kind": "norms",
+      "input_token_count": 218,
+      "synthetic_valid_response_tokens": 42,
+      "thinking_explicitly_closed": true
+    },
+    {
+      "kind": "frames",
+      "input_token_count": 262,
+      "synthetic_valid_response_tokens": 92,
+      "thinking_explicitly_closed": true
+    },
+    {
+      "kind": "labels",
+      "input_token_count": 165,
+      "synthetic_valid_response_tokens": 33,
+      "thinking_explicitly_closed": true
+    },
+    {
+      "kind": "norms",
+      "input_token_count": 218,
+      "synthetic_valid_response_tokens": 42,
+      "thinking_explicitly_closed": true
+    },
+    {
+      "kind": "frames",
+      "input_token_count": 262,
+      "synthetic_valid_response_tokens": 92,
+      "thinking_explicitly_closed": true
+    }
+  ],
+  "weights_downloaded": false,
+  "inference_executed": false,
+  "limitation": "Synthetic valid response counts do not prove that model-generated outputs will fit or parse; full GPU smoke and corpus output reliability remain pending."
+}

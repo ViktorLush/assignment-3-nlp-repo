@@ -3,23 +3,17 @@
 from pathlib import Path
 
 from ..data import CULTURES, sha256
-from ..utils import fingerprint, read_json
+from ..models import MODEL_CONFIG
+from ..utils import fingerprint
+from .configuration import contract, source_fingerprints, verify_source
 
-ENCODER = {
-    "model_id": "Qwen/Qwen3-Embedding-0.6B",
-    "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
-    "license": "apache-2.0",
-}
-GENERATOR = {
-    "model_id": "Qwen/Qwen3.5-4B",
-    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
-    "license": "apache-2.0",
-    "loader": "qwen3_5_text",
-    "dtype": "float16",
-    "attention": "sdpa",
-    "sdpa_backend": "math",
-    "enable_thinking": False,
-}
+_CONFIG, _MODELS, _ENVIRONMENT = contract()
+ENCODER, GENERATOR = _MODELS["encoder"], _MODELS["generator"]
+CLASSIFIER = dict(
+    MODEL_CONFIG["logistic_regression"],
+    threshold=MODEL_CONFIG["threshold"],
+    heads=len(CULTURES),
+)
 METHODS = ("retrieval", "cultural_norms", "pragmatics")
 TRAIN_SHA = "183ae70b5600a97dfe2a783bd1287c293e88680e06fefd0632bbf878e0739748"
 TEST_SHA = "5f659c69a4adf7cced8c3d3d34cffd36e8df4650d72ac70536241c61454b616f"
@@ -37,17 +31,28 @@ REFERENCES = {
 }
 
 
-def candidates():
+def candidates(config=None):
+    config = _CONFIG if config is None else config
     configs = []
     for kind, prefix in (("uniform", "R1-A"), ("weighted", "R1-B")):
         configs.extend(
             dict(id=f"{prefix}-k{k}", method="retrieval", kind=kind, k=k)
-            for k in (3, 5, 10)
+            for k in config["retrieval"]["k_grid"]
         )
     configs += [
         dict(id="R1-C", method="retrieval", kind="zero", k=0),
-        dict(id="R1-D", method="retrieval", kind="random", k=5),
-        dict(id="R1-E", method="retrieval", kind="retrieved", k=5),
+        dict(
+            id="R1-D",
+            method="retrieval",
+            kind="random",
+            k=config["retrieval"]["fewshot_k"],
+        ),
+        dict(
+            id="R1-E",
+            method="retrieval",
+            kind="retrieved",
+            k=config["retrieval"]["fewshot_k"],
+        ),
     ]
     for method, prefix, representation in (
         ("cultural_norms", "R2", "norms"),
@@ -64,36 +69,29 @@ def candidates():
                     method=method,
                     kind=kind,
                     representation=representation,
-                    C=1.0,
-                    k=5,
+                    C=CLASSIFIER["C"],
+                    k=config["retrieval"]["fewshot_k"],
                 )
             )
     return configs
 
 
 def implementation_hash(root):
-    root = Path(root)
-    paths = sorted((root / "src/toxicity/phase4").glob("*.py"))
-    paths += [
-        root / "src/toxicity" / f"{name}.py"
-        for name in (
-            "data",
-            "metrics",
-            "export",
-            "models",
-            "linear",
-            "embeddings",
-            "runtime",
-            "utils",
-            "phase2_core",
-        )
-    ]
-    return fingerprint({str(p.relative_to(root)): sha256(p) for p in paths})
+    return fingerprint(source_fingerprints(root))
 
 
-def registered_manifest(root, path="configs/phase4_manifest.json"):
-    manifest = read_json(Path(root) / path)
-    if manifest["cultures"] != list(CULTURES) or manifest["candidates"] != candidates():
+def registered_manifest(root, path=None):
+    if path is None:
+        path = contract(root)[0]["manifest_path"]
+    manifest = verify_source(root, path)
+    cfg, models, _ = contract(root, manifest["contract_path"])
+    if models != manifest["models"] or any(
+        cfg["generation"][k] != manifest["generation"][k] for k in cfg["generation"]
+    ):
+        raise ValueError("Scientific contract differs from registration")
+    if manifest["cultures"] != list(CULTURES) or manifest["candidates"] != candidates(
+        cfg
+    ):
         raise ValueError("Candidate registry differs from preregistration")
     if manifest["implementation_sha256"] != implementation_hash(root):
         raise ValueError(

@@ -12,6 +12,7 @@ from toxicity.phase4.generation import (
     generation_diagnostics,
     generation_spec,
     model_class,
+    stop_token_ids,
 )
 from toxicity.phase4.prompts import classification_prompt
 from toxicity.phase4.protocol import GENERATOR
@@ -110,6 +111,34 @@ def test_full_checkpoint_loads_text_weights_without_vision_or_reinitialization(
         atol=0,
     )
     assert not any("visual" in name for name, _ in loaded.named_parameters())
+
+
+def test_real_tiny_generation_stops_at_chat_eos_distinct_from_base_eos():
+    torch = pytest.importorskip("torch")
+    from transformers import Qwen3_5ForCausalLM
+
+    model = Qwen3_5ForCausalLM(tiny_config()).to(dtype=torch.float16).eval()
+    tokenizer = type("Tokenizer", (), {"eos_token_id": 30})()
+    eos = stop_token_ids(model, tokenizer)
+    assert eos == [30, 31]
+
+    def force_chat_eos(input_ids, scores):
+        scores.fill_(-float("inf"))
+        scores[:, 30] = 0
+        return scores
+
+    ids = torch.tensor([[1, 2]])
+    with torch.inference_mode():
+        output = model.generate(
+            ids,
+            attention_mask=torch.ones_like(ids),
+            max_new_tokens=4,
+            do_sample=False,
+            pad_token_id=0,
+            eos_token_id=eos,
+            logits_processor=[force_chat_eos, FiniteLogitsProcessor()],
+        )
+    assert output.shape == (1, 3) and output[0, -1].item() == 30
 
 
 def test_existing_qwen_embedding_pipeline_under_updated_transformers(
@@ -251,7 +280,9 @@ def test_default_config_is_text_only_fp16_non_thinking_batch_one():
     from pathlib import Path
 
     root = Path(__file__).resolve().parents[1]
-    config = json.loads((root / "configs/phase4_kaggle.json").read_text())
+    from toxicity.phase4.configuration import runtime_config
+
+    config = runtime_config(root)
     assert config["generator"] == GENERATOR
     assert GENERATOR["loader"] == "qwen3_5_text" and GENERATOR["dtype"] == "float16"
     assert (

@@ -1,0 +1,7 @@
+{
+  "path": "artifacts/phase4/reliability_audit/phase4_source.zip",
+  "sha256": "88397c158284b5b0f11f71bd5b8784b860bbabbcc0991b2a137a6c127e39e30c",
+  "files": 85,
+  "data": "Official CSVs excluded; mount train/test at configured paths",
+  "source_manifest_sha256": "33ce645d50db578f9fbb4aaed3f17448faf5dad87f0b0b80c52518e3e32f9cd6"
+}

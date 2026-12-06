@@ -1,0 +1,11 @@
+{
+  "model_id": "Qwen/Qwen3.5-4B",
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "license": "apache-2.0",
+  "loader": "qwen3_5_text",
+  "dtype": "float16",
+  "attention": "sdpa",
+  "sdpa_backend": "math",
+  "enable_thinking": false,
+  "eos_policy": "tokenizer_and_model"
+}

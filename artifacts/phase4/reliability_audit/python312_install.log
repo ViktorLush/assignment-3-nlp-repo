@@ -1,0 +1,12 @@
+error: No download found for request: cpython-3.12.15-macos-aarch64-none
+error: No download found for request: cpython-3.12.15-macos-aarch64-none
+Downloading cpython-3.12.13-macos-aarch64-none (download) (23.8MiB)
+ Downloaded cpython-3.12.13-macos-aarch64-none (download)
+Installed Python 3.12.13 in 1.72s
+ + cpython-3.12.13-macos-aarch64-none
+warning: Failed to install executable for cpython-3.12.13-macos-aarch64-none
+  Caused by: Executable already exists at `/Users/viktorlusnikov/.local/bin/python3.12` but is not managed by uv; use `--force` to replace it
+Using CPython 3.12.13
+Creating virtual environment with seed packages at: /tmp/assignment3-phase4-reliability-tests
+ + pip==26.3
+Activate with: source /tmp/assignment3-phase4-reliability-tests/bin/activate

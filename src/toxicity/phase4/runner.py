@@ -8,10 +8,16 @@ import shutil
 import sys
 import time
 import traceback
-from importlib.metadata import distributions, version
+from importlib.metadata import distributions
 from pathlib import Path
 
-os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+from .configuration import contract
+
+_ENVIRONMENT = contract()[2]
+os.environ.setdefault(
+    "CUBLAS_WORKSPACE_CONFIG", _ENVIRONMENT["cublas_workspace_config"]
+)
+os.environ.setdefault("USE_HUB_KERNELS", _ENVIRONMENT["use_hub_kernels"])
 
 import numpy as np
 
@@ -21,9 +27,10 @@ from ..phase2_core import grouped_folds
 from ..runtime import configure_logging
 from ..utils import read_json, utc_now, write_json
 from .analysis import bundle, report
+from .dependencies import preflight
 from .generation import JsonEngine, generation_diagnostics
 from .prompts import classification_prompt, prompt_spec, representation_prompt
-from .protocol import METHODS
+from .protocol import CLASSIFIER, METHODS
 from .retrieval import RetrievalIndex, vote
 from .study import Study, aligned_predictions, signed_record
 
@@ -69,13 +76,6 @@ def hardware():
 
 
 def prepare(study):
-    for line in (study.root / "requirements-phase4.lock.txt").read_text().splitlines():
-        if "==" in line and not line.startswith(("#", " ")):
-            name, expected = line.strip().split()[0].split("==")
-            if version(name).split("+")[0] != expected:
-                raise ValueError(
-                    f"Pinned dependency mismatch: {name}; install requirements-phase4.lock.txt in the target Kaggle environment"
-                )
     test_path = Path(study.config["test_path"])
     if sha256(test_path) != study.manifest["test_sha256"]:
         raise ValueError("Test fingerprint changed")
@@ -139,6 +139,14 @@ def prepare(study):
 
 def gpu_smoke(study):
     require_kaggle()
+    existing = study.output / "gpu_smoke.json"
+    if existing.exists():
+        from .study import read_signed
+
+        prior = read_signed(existing)
+        if prior["status"] != "completed" or prior["run_key"] != study.run_key:
+            raise ValueError("Existing GPU smoke identity differs")
+        return prior
     texts = [
         "Thank you for helping with my presentation.",
         "Please let me finish before you respond.",
@@ -224,7 +232,7 @@ def nested_knn(study):
                         ),
                         cfg["kind"] == "weighted",
                     )
-                    >= 0.5
+                    >= CLASSIFIER["threshold"]
                 ).astype(int)
                 for j in val
             ]
@@ -340,6 +348,15 @@ def main(argv=None):
     )
     args = parser.parse_args(argv)
     config = read_json(args.config)
+    if args.stage in ("diagnostics", "bundle"):
+        output = Path(config["output_dir"])
+        if not output.is_dir():
+            return 0
+        if args.stage == "diagnostics":
+            generation_diagnostics(output)
+        else:
+            bundle(output)
+        return 0
     expensive = args.stage in (*METHODS, "finalize")
     if expensive:
         if not args.full or config["mode"] != "full":
@@ -347,8 +364,82 @@ def main(argv=None):
                 "Full execution requires both mode='full' and --full; smoke mode never evaluates/exports official rows"
             )
         require_kaggle()
+    # Validate the complete environment before publishing any study files.
+    from uuid import uuid4
+
+    failure_dir = Path(config["output_dir"]).parent / "phase4_failures"
+    try:
+        preflight(args.root)
+        study = Study(args.root, config)
+    except Exception:
+        write_json(
+            failure_dir / (args.stage + "-" + uuid4().hex[:12] + ".json"),
+            dict(
+                stage=args.stage,
+                status="failed_before_registration",
+                at_utc=utc_now(),
+                traceback=traceback.format_exc(),
+            ),
+        )
+        raise
     configure_logging(False)
-    study = Study(args.root, config)
+    marker = study.output / "stages" / (args.stage + ".json")
+    start = utc_now()
+    signed_record(
+        marker,
+        dict(
+            stage=args.stage,
+            status="running",
+            started_at_utc=start,
+            run_key=study.run_key,
+            folds=args.folds,
+            configurations=args.configs,
+        ),
+    )
+    try:
+        result = execute_stage(study, args, config, expensive)
+    except Exception:
+        signed_record(
+            marker,
+            dict(
+                stage=args.stage,
+                status="failed",
+                started_at_utc=start,
+                completed_at_utc=utc_now(),
+                run_key=study.run_key,
+                traceback=traceback.format_exc(),
+            ),
+        )
+        study.generator.close()
+        try:
+            generation_diagnostics(study.output)
+            bundle(study.output)
+        except Exception as bundle_error:
+            LOGGER.error(
+                "Failure evidence remains in %s; bundling failed: %s",
+                study.output,
+                bundle_error,
+            )
+        raise
+    signed_record(
+        marker,
+        dict(
+            stage=args.stage,
+            status="completed" if result == 0 else "incomplete",
+            started_at_utc=start,
+            completed_at_utc=utc_now(),
+            run_key=study.run_key,
+            folds=args.folds,
+            configurations=args.configs,
+        ),
+    )
+    study.generator.close()
+    if args.stage == "smoke" or expensive:
+        bundle(study.output)
+    return result
+
+
+def execute_stage(study, args, config, expensive):
     prepare(study)
     if args.stage == "prepare":
         LOGGER.info(

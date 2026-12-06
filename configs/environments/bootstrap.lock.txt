@@ -1,0 +1,2 @@
+# Infrastructure tool only; isolated from the scientific environment. Linux x86_64 wheel.
+uv==0.11.24 --hash=sha256:6ecdad43e870f88d3772d9d37e877259ae35ec374d51589805cdcf6196205829

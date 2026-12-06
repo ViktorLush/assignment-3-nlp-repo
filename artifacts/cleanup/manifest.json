@@ -673,7 +673,7 @@
     },
     "AGENTS.md": {
       "new_path": "AGENTS.md",
-      "new_sha256": "1edf91d98e7066de6af3e7e8eb26d8500486743d11dbbfdfe2ec0340530b32dc"
+      "new_sha256": "1b1ea7aed5456fd3795872a366d40b3cde66b08bd4e37fab2963efac638b1281"
     }
   },
   "historical_sources": {
@@ -717,6 +717,18 @@
       },
       "previous_manifest": "artifacts/phase4/qwen35_update/cleanup_manifest_before_qwen35.json",
       "source_archive": "artifacts/archive/phase4_before_qwen35.zip"
+    },
+    {
+      "at_utc": "2026-12-06T09:18:39.811533+00:00",
+      "changes": {
+        "AGENTS.md": {
+          "before_sha256": "1edf91d98e7066de6af3e7e8eb26d8500486743d11dbbfdfe2ec0340530b32dc",
+          "after_sha256": "1b1ea7aed5456fd3795872a366d40b3cde66b08bd4e37fab2963efac638b1281",
+          "reason": "Owner explicitly requested durable compatibility, configuration, bootstrap and provenance rules in the reliability audit."
+        }
+      },
+      "previous_manifest": "artifacts/phase4/reliability_audit/cleanup_manifest_before_reliability.json",
+      "source_archive": "artifacts/archive/phase4_before_reliability.zip"
     }
   ]
 }

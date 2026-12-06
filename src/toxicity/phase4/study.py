@@ -17,9 +17,11 @@ from ..linear import fit_linear
 from ..metrics import evaluate
 from ..phase2_core import validate_folds
 from ..utils import fingerprint, read_json, utc_now, write_json
+from .configuration import contract, runtime_identities, validate_runtime
 from .generation import HuggingFaceGenerator, JsonEngine, atomic_json, generation_spec
+from .lifecycle import initialize_output
 from .prompts import classification_prompt, representation_prompt
-from .protocol import METHODS, REFERENCES, candidates, registered_manifest
+from .protocol import CLASSIFIER, REFERENCES, registered_manifest
 from .retrieval import RetrievalIndex, unit_vectors, vote
 
 LOGGER = logging.getLogger(__name__)
@@ -89,28 +91,47 @@ class Study:
     def __init__(self, root, config):
         self.root, self.config = Path(root).resolve(), config
         self.output = Path(config["output_dir"]).resolve()
-        if self.output == self.root or self.output in [
-            self.root / "artifacts" / p for p in ("phase1", "phase2", "phase3")
-        ]:
+        forbidden = [
+            self.root / p
+            for p in (
+                "data",
+                "info",
+                "src",
+                "notebooks",
+                "configs",
+                "artifacts/phase1",
+                "artifacts/phase2",
+                "artifacts/phase3",
+                "artifacts/archive",
+            )
+        ]
+        if (
+            self.output
+            in (self.root, self.root / "artifacts", self.root / "artifacts/phase4")
+            or self.root.is_relative_to(self.output)
+            or any(self.output.is_relative_to(p) for p in forbidden)
+        ):
             raise ValueError("Choose a separate Phase 4 output directory")
         self.manifest = registered_manifest(
-            self.root, config.get("manifest_path", "configs/phase4_manifest.json")
+            self.root,
+            config.get("manifest_path", contract(self.root)[0]["manifest_path"]),
         )
-        self.registry = candidates()
-        for role in ("generator", "encoder"):
-            if config[role] != self.manifest["models"][role]:
-                raise ValueError(
-                    "Checkpoint differs from registration; register a separate study"
-                )
-        for field in ("max_input_tokens", "max_new_tokens", "max_attempts"):
-            if config[field] != self.manifest["generation"][field]:
-                raise ValueError(f"Registered generation setting changed: {field}")
-        if not set(config["methods"]).issubset(METHODS):
-            raise ValueError("Unknown method")
+        self.registry = self.manifest["candidates"]
+        validate_runtime(config, self.manifest)
         self.train_path = Path(config["train_path"])
+        if self.train_path.resolve().is_relative_to(self.output) or Path(
+            config["test_path"]
+        ).resolve().is_relative_to(self.output):
+            raise ValueError("Output must not contain input datasets")
         if sha256(self.train_path) != self.manifest["train_sha256"]:
             raise ValueError("Training data fingerprint changed")
         frame, self.all_y = load_train(self.train_path)
+        test_path = Path(config["test_path"])
+        if sha256(test_path) != self.manifest["test_sha256"]:
+            raise ValueError("Test fingerprint changed")
+        test = load_test(test_path)
+        if len(test) != 1000 or set(test["Input Data"]) & set(frame["Input Data"]):
+            raise ValueError("Test integrity mismatch")
         self.all_texts = frame["Input Data"].to_numpy()
         split_path = self.root / "artifacts/phase3/cv_splits.npz"
         if sha256(split_path) != self.manifest["split_sha256"]:
@@ -134,42 +155,17 @@ class Study:
             raise ValueError("CV input alignment changed")
         self.texts, self.y = self.all_texts[self.ids], self.all_y[self.ids]
         validate_folds(self.y, self.groups, self.folds)
-        runtime = {
-            k: v
-            for k, v in config.items()
-            if k
-            not in (
-                "output_dir",
-                "cache_dir",
-                "checkpoint_cache",
-                "train_path",
-                "test_path",
-                "resume",
-                "methods",
-                "mode",
-            )
-        }
-        self.run_key = fingerprint(dict(manifest=self.manifest, runtime=runtime))
-        self.output.mkdir(parents=True, exist_ok=True)
-        registration = self.output / "experiment_manifest.json"
-        if registration.exists():
-            if read_json(registration) != self.manifest or not config["resume"]:
-                raise ValueError(
-                    "Existing study differs or resume is disabled; choose a fresh directory"
-                )
-        else:
-            if any(self.output.iterdir()):
-                raise ValueError(
-                    "Output directory is not empty and has no study registration"
-                )
-            write_json(registration, self.manifest)
-            shutil.copyfile(split_path, self.output / "cv_splits.npz")
-        context_path = self.output / "run_context.json"
-        if context_path.exists() and read_json(context_path)["run_key"] != self.run_key:
-            raise ValueError(
-                "Runtime settings changed; use a separate output directory"
-            )
-        write_json(context_path, dict(run_key=self.run_key, runtime=runtime))
+        execution, operational = runtime_identities(config)
+        self.run_key = fingerprint(dict(manifest=self.manifest, execution=execution))
+        # Validate every reference before publishing a registration or copying files.
+        self.references = self.load_references(copy=False)
+        initialize_output(
+            self.output,
+            self.manifest,
+            dict(run_key=self.run_key, execution=execution, operational=operational),
+            split_path,
+            resume=config["resume"],
+        )
         self._embeddings = {}
         self.generator = HuggingFaceGenerator(config, config["checkpoint_cache"])
         self.label_free = JsonEngine(
@@ -186,7 +182,7 @@ class Study:
             batch_size=config["generation_batch_size"],
             resume=config["resume"],
         )
-        self.references = self.load_references()
+        self.load_references(copy=True)
 
     def model_revisions(self, cfg):
         models = {"encoder": self.config["encoder"]["revision"]}
@@ -210,7 +206,7 @@ class Study:
                 + "\n"
             )
 
-    def load_references(self):
+    def load_references(self, *, copy=True):
         refs = {}
         for name, (phase, identifier) in REFERENCES.items():
             paths = [
@@ -225,12 +221,13 @@ class Study:
                     ]
                 ):
                     raise ValueError(f"Reference changed: {path}")
-                target = self.output / "references" / name / path.name
-                target.parent.mkdir(parents=True, exist_ok=True)
-                if not target.exists():
-                    shutil.copyfile(path, target)
-                elif sha256(target) != sha256(path):
-                    raise ValueError("Copied reference changed")
+                if copy:
+                    target = self.output / "references" / name / path.name
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    if not target.exists():
+                        shutil.copyfile(path, target)
+                    elif sha256(target) != sha256(path):
+                        raise ValueError("Copied reference changed")
             pred = aligned_predictions(
                 paths[1], self.ids, self.folds, self.groups, self.y
             )
@@ -263,13 +260,18 @@ class Study:
                 torch.cuda.reset_peak_memory_stats()
             started = time.perf_counter()
             spec = dict(
-                max_length=1024 if representation else 128,
+                max_length=self.manifest["embeddings"][
+                    "representation_max_length"
+                    if representation
+                    else "original_max_length"
+                ],
                 batch_size=self.config["representation_batch_size"]
                 if representation
                 else self.config["embedding_batch_size"],
-                dtype="float32",
-                pooling="last_nonpadding",
-                instruction=None,
+                dtype=self.manifest["embeddings"]["dtype"],
+                pooling=self.manifest["embeddings"]["pooling"],
+                instruction=self.manifest["embeddings"]["instruction"],
+                study_context=self.run_key,
             )
             self._embeddings[key] = encode_qwen(
                 texts,
@@ -391,7 +393,7 @@ class Study:
             _, scores, _ = fit_linear(
                 "semantic", cfg["C"], 1, fit_texts, fit_y, query_texts, x_fit, x_query
             )
-            return (scores >= 0.5).astype(int), scores, [], []
+            return (scores >= CLASSIFIER["threshold"]).astype(int), scores, [], []
 
         neighbors = [[] for _ in query_ids]
         if kind != "zero":
@@ -418,7 +420,12 @@ class Study:
             ]
         if kind in ("uniform", "weighted"):
             scores = np.array([vote(n, kind == "weighted") for n in neighbors])
-            return (scores >= 0.5).astype(int), scores, neighbors, []
+            return (
+                (scores >= CLASSIFIER["threshold"]).astype(int),
+                scores,
+                neighbors,
+                [],
+            )
         if kind == "reasoned":
             query_reps = self.representations(
                 query_texts, query_ids, cfg["representation"], method

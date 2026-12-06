@@ -1,0 +1,15 @@
+{
+  "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "source_config_url": "https://huggingface.co/Qwen/Qwen3.5-4B/blob/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a/config.json",
+  "text_config_eos_token_id": 248044,
+  "tokenizer_eos_token": "<|im_end|>",
+  "tokenizer_eos_token_id": 248046,
+  "tokenizer_pad_token": "<|endoftext|>",
+  "tokenizer_pad_token_id": 248044,
+  "generation_config_url": "https://huggingface.co/Qwen/Qwen3.5-4B/resolve/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a/generation_config.json",
+  "generation_config_http_status": 404,
+  "generation_config": null,
+  "config_sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+  "tokenizer_config_sha256": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+  "resolution": "V2 explicitly stops and counts on the union of tokenizer, generation-config and model-config EOS IDs:248044,248046. The earlier V1 registration and137-test checks are preserved; no real inference failure cause is claimed."
+}
