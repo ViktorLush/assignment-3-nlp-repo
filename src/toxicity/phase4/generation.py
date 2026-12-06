@@ -1,12 +1,72 @@
 """Batched local Hugging Face generation and validated, resumable JSON records."""
 
 import json
+import os
 import time
+from contextlib import nullcontext
 from pathlib import Path
 
 from ..runtime import release
 from ..utils import fingerprint, read_json, utc_now, write_json
-from .prompts import parse_output
+from .prompts import PARSER_VERSION, PROMPT_REVISION, parse_output
+
+
+def generation_spec(config):
+    """The actual decoder/parser/template identity, used by registration and caches."""
+    model = config["generator"]
+    return dict(
+        generator=model,
+        max_input_tokens=config["max_input_tokens"],
+        max_new_tokens=config["max_new_tokens"],
+        max_attempts=config["max_attempts"],
+        parser_version=PARSER_VERSION,
+        prompt_version=PROMPT_REVISION,
+        decoding=dict(
+            do_sample=False,
+            num_beams=1,
+            use_cache=True,
+            seed=42,
+            dtype=model.get("dtype", "float16"),
+            attention=model.get("attention", "sdpa"),
+            sdpa_backend=model.get("sdpa_backend", "math"),
+            enable_thinking=model.get("enable_thinking", False),
+        ),
+        cublas_workspace_config=":4096:8",
+    )
+
+
+def model_class(loader):
+    from transformers import AutoModelForCausalLM, Qwen3_5ForCausalLM
+
+    classes = {
+        "qwen3_5_text": Qwen3_5ForCausalLM,
+        "auto_causal_lm": AutoModelForCausalLM,
+    }
+    if loader not in classes:
+        raise ValueError(f"Unsupported text-only loader: {loader}")
+    return classes[loader]
+
+
+class FiniteLogitsProcessor:
+    """Fail on numerical errors instead of allowing argmax to fabricate decisions."""
+
+    def __init__(self):
+        self.checks = 0
+
+    def __call__(self, input_ids, scores):
+        import torch
+
+        self.checks += 1
+        # -inf can legitimately mask forbidden tokens in another logits processor.
+        if (
+            torch.isnan(scores).any()
+            or torch.isposinf(scores).any()
+            or not torch.isfinite(scores).any(dim=-1).all()
+        ):
+            raise FloatingPointError(
+                "Nonfinite generation logits; FP16 smoke/inference failed"
+            )
+        return scores
 
 
 def atomic_json(path, value):
@@ -16,6 +76,84 @@ def atomic_json(path, value):
     temporary.replace(path)
 
 
+def generation_diagnostics(output):
+    """Inspect cached attempts without model inference; never expose raw text to console."""
+    import csv
+
+    output = Path(output)
+    rows, corrupt = [], []
+    for folder in (
+        output / "cache/label_free",
+        output / "cache/predictions",
+        output / "smoke/cache",
+    ):
+        for path in sorted(folder.glob("*.json")):
+            try:
+                record = read_json(path)
+                digest = record.pop("record_sha256")
+                if fingerprint(record) != digest:
+                    raise ValueError("Cache signature mismatch")
+                for attempt in record["attempts"]:
+                    rows.append(
+                        dict(
+                            cache_file=str(path.relative_to(output)),
+                            row_id=record["row_id"],
+                            output_kind=record["output_kind"],
+                            status=record["status"],
+                            attempt=attempt["attempt"],
+                            attempt_in_invocation=attempt.get("attempt_in_invocation"),
+                            parsing_status=attempt.get("parsing_status"),
+                            error=attempt.get("error"),
+                            generated_token_count=attempt.get("generated_token_count"),
+                            truncated=attempt.get("truncated"),
+                            stop_reason=attempt.get("stop_reason"),
+                            thinking_markers_in_output=attempt.get(
+                                "thinking_markers_in_output"
+                            ),
+                            raw=attempt["raw"],
+                            raw_with_special_tokens=attempt.get(
+                                "raw_with_special_tokens"
+                            ),
+                        )
+                    )
+            except (ValueError, KeyError) as exc:
+                corrupt.append(dict(path=str(path), error=repr(exc)))
+    fields = [
+        "cache_file",
+        "row_id",
+        "output_kind",
+        "status",
+        "attempt",
+        "attempt_in_invocation",
+        "parsing_status",
+        "error",
+        "generated_token_count",
+        "truncated",
+        "stop_reason",
+        "thinking_markers_in_output",
+        "raw",
+        "raw_with_special_tokens",
+    ]
+    output.mkdir(parents=True, exist_ok=True)
+    with (output / "generation_attempts.csv").open(
+        "w", encoding="utf-8", newline=""
+    ) as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+    summary = dict(
+        attempts=len(rows),
+        invalid_json=sum(r["parsing_status"] == "invalid" for r in rows),
+        inference_errors=sum(r["parsing_status"] == "inference_error" for r in rows),
+        truncated_attempts=sum(r["truncated"] is True for r in rows),
+        thinking_outputs=sum(r["thinking_markers_in_output"] is True for r in rows),
+        unknown_token_counts=sum(r["generated_token_count"] is None for r in rows),
+        corrupt_cache_files=corrupt,
+    )
+    atomic_json(output / "generation_diagnostics.json", summary)
+    return summary
+
+
 class HuggingFaceGenerator:
     """One model on one CUDA GPU; no APIs, training, or automatic checkpoint search."""
 
@@ -23,55 +161,97 @@ class HuggingFaceGenerator:
         self.config, self.cache_dir = config, str(cache_dir)
         self.model = self.tokenizer = None
         self.last_stats = {}
+        self.last_rows = []
+        self.loading_info = {}
 
     def _load(self):
         if self.model is not None:
             return
         import torch
         from huggingface_hub import snapshot_download
-        from transformers import AutoModelForCausalLM, AutoTokenizer
+        from transformers import AutoTokenizer
 
         if not torch.cuda.is_available():
             raise RuntimeError("Real Phase 4 generation requires a Kaggle CUDA GPU")
+        if os.environ.get("CUBLAS_WORKSPACE_CONFIG") != ":4096:8":
+            raise RuntimeError(
+                "Set CUBLAS_WORKSPACE_CONFIG=:4096:8 before launching the GPU subprocess"
+            )
+        checkpoint = self.config["generator"]
+        dtype = getattr(torch, checkpoint.get("dtype", "float16"))
+        capability = torch.cuda.get_device_capability(0)
+        if dtype == torch.bfloat16 and capability[0] < 8:
+            raise ValueError(
+                "T4/Turing does not support native BF16; use the registered FP16 configuration"
+            )
+        if capability == (7, 5) and "sm_75" not in torch.cuda.get_arch_list():
+            raise RuntimeError(
+                "Installed PyTorch CUDA wheel does not include T4 sm_75 support"
+            )
         torch.manual_seed(42)
         torch.cuda.manual_seed_all(42)
         torch.backends.cuda.matmul.allow_tf32 = False
         torch.backends.cudnn.benchmark = False
         torch.use_deterministic_algorithms(True, warn_only=True)
-        checkpoint = self.config["generator"]
         local = snapshot_download(
             checkpoint["model_id"],
             revision=checkpoint["revision"],
             token=False,
             cache_dir=self.cache_dir,
-            allow_patterns=["*.json", "*.safetensors", "*.txt", "*.model", "LICENSE*"],
+            allow_patterns=[
+                "*.json",
+                "*.jinja",
+                "*.safetensors",
+                "*.txt",
+                "*.model",
+                "LICENSE*",
+            ],
         )
         self.tokenizer = AutoTokenizer.from_pretrained(
             local, padding_side="left", trust_remote_code=False, local_files_only=True
         )
         if self.tokenizer.pad_token_id is None:
             self.tokenizer.pad_token = self.tokenizer.eos_token
-        self.model = (
-            AutoModelForCausalLM.from_pretrained(
-                local,
-                torch_dtype=torch.float16,
-                attn_implementation="sdpa",
-                trust_remote_code=False,
-                local_files_only=True,
-            )
-            .to("cuda")
-            .eval()
+        model, loading = model_class(
+            checkpoint.get("loader", "auto_causal_lm")
+        ).from_pretrained(
+            local,
+            dtype=dtype,
+            attn_implementation=checkpoint.get("attention", "sdpa"),
+            trust_remote_code=False,
+            local_files_only=True,
+            use_kernels=False,
+            output_loading_info=True,
         )
+        if (
+            loading.get("missing_keys")
+            or loading.get("mismatched_keys")
+            or loading.get("error_msgs")
+        ):
+            raise ValueError(f"Incomplete pretrained text weights: {loading}")
+        self.loading_info = loading
+        self.model = model.to("cuda").eval()
         self.model.requires_grad_(False)
+        self.loading_info.update(
+            model_class=type(self.model).__name__,
+            parameter_dtype=str(next(self.model.parameters()).dtype),
+            capability=list(capability),
+            use_kernels=False,
+        )
         torch.cuda.reset_peak_memory_stats()
 
     def __call__(self, messages):
         import torch
 
         self._load()
+        self.last_rows = []
+        self.last_stats = {}
         prompts = [
             self.tokenizer.apply_chat_template(
-                item, tokenize=False, add_generation_prompt=True
+                item,
+                tokenize=False,
+                add_generation_prompt=True,
+                enable_thinking=self.config["generator"].get("enable_thinking", False),
             )
             for item in messages
         ]
@@ -85,7 +265,14 @@ class HuggingFaceGenerator:
         encoded = encoded.to("cuda")
         torch.cuda.synchronize()
         started = time.perf_counter()
-        with torch.inference_mode():
+        checker = FiniteLogitsProcessor()
+        backend = self.config["generator"].get("sdpa_backend", "math")
+        attention_context = (
+            torch.nn.attention.sdpa_kernel(torch.nn.attention.SDPBackend.MATH)
+            if backend == "math"
+            else nullcontext()
+        )
+        with torch.inference_mode(), attention_context:
             output = self.model.generate(
                 **encoded,
                 do_sample=False,
@@ -93,9 +280,48 @@ class HuggingFaceGenerator:
                 use_cache=True,
                 max_new_tokens=self.config["max_new_tokens"],
                 pad_token_id=self.tokenizer.pad_token_id,
+                logits_processor=[checker],
             )
         torch.cuda.synchronize()
         generated = output[:, encoded["input_ids"].shape[1] :]
+        eos = getattr(
+            getattr(self.model, "generation_config", None), "eos_token_id", None
+        )
+        if eos is None:
+            eos = getattr(self.tokenizer, "eos_token_id", None)
+        eos = set(
+            eos if isinstance(eos, (tuple, list)) else [] if eos is None else [eos]
+        )
+        trimmed = []
+        for i, row in enumerate(generated.tolist()):
+            position = next((j for j, token in enumerate(row) if token in eos), None)
+            count = len(row) if position is None else position + 1
+            ended = position is not None
+            trimmed.append(row[:count])
+            self.last_rows.append(
+                dict(
+                    input_token_count=int(encoded["attention_mask"][i].sum().item()),
+                    generated_token_count=count,
+                    ended_with_eos=ended,
+                    truncated=not ended and count >= self.config["max_new_tokens"],
+                    stop_reason="eos"
+                    if ended
+                    else "max_new_tokens"
+                    if count >= self.config["max_new_tokens"]
+                    else "other",
+                )
+            )
+        decoded = self.tokenizer.batch_decode(
+            trimmed, skip_special_tokens=True, clean_up_tokenization_spaces=False
+        )
+        raw_special = self.tokenizer.batch_decode(
+            trimmed, skip_special_tokens=False, clean_up_tokenization_spaces=False
+        )
+        for detail, raw in zip(self.last_rows, raw_special):
+            detail.update(
+                raw_with_special_tokens=raw,
+                thinking_markers_in_output="<think>" in raw or "</think>" in raw,
+            )
         self.last_stats = {
             "batch_rows": len(messages),
             "padded_input_tokens": encoded["input_ids"].numel(),
@@ -103,8 +329,12 @@ class HuggingFaceGenerator:
             "seconds": time.perf_counter() - started,
             "cuda_peak_allocated_bytes": torch.cuda.max_memory_allocated(),
             "cuda_peak_reserved_bytes": torch.cuda.max_memory_reserved(),
+            "finite_logits_checks": checker.checks,
+            "dtype": self.config["generator"].get("dtype", "float16"),
+            "sdpa_backend": backend,
+            "enable_thinking": self.config["generator"].get("enable_thinking", False),
         }
-        return self.tokenizer.batch_decode(generated, skip_special_tokens=True)
+        return decoded
 
     def close(self):
         self.model = self.tokenizer = None
@@ -115,13 +345,16 @@ class JsonEngine:
     """Cache keys include the full request, decoding, checkpoint and fitting context.
 
     Invalid results are retried once with a format-only repair, then fail closed.
-    Failed cache entries remain failed on resume; a new study is required to change policy.
+    A resumed failure gets a new bounded invocation; previous attempts remain in the record.
     """
 
     def __init__(self, generate, config, cache_dir, *, batch_size=2, resume=True):
         if batch_size < 1:
             raise ValueError("Batch size must be positive")
-        self.generate, self.config = generate, config
+        self.generate = generate
+        self.config = dict(
+            config, parser_version=PARSER_VERSION, prompt_version=PROMPT_REVISION
+        )
         self.cache_dir, self.batch_size, self.resume = (
             Path(cache_dir),
             batch_size,
@@ -147,9 +380,8 @@ class JsonEngine:
                     raise ValueError("Generation cache integrity mismatch")
                 stored["record_sha256"] = digest
                 if stored["status"] != "completed":
-                    raise ValueError(
-                        f"Previously failed generation for row {request['row_id']}; see {path}"
-                    )
+                    pending.append((request, key, path, stored))
+                    continue
                 if (
                     parse_output(stored["attempts"][-1]["raw"], kind)
                     != stored["parsed"]
@@ -158,20 +390,23 @@ class JsonEngine:
                 records[request["row_id"]] = stored
                 self.cache_hits += 1
             else:
-                pending.append((request, key, path))
+                pending.append((request, key, path, None))
         if len({r["row_id"] for r in requests}) != len(requests):
             raise ValueError("Duplicate generation row IDs")
         for offset in range(0, len(pending), self.batch_size):
             batch = pending[offset : offset + self.batch_size]
             active = list(range(len(batch)))
-            attempts = [[] for _ in batch]
+            attempts = [
+                list(previous["attempts"]) if previous else []
+                for _, _, _, previous in batch
+            ]
             parsed = {}
             started = utc_now()
             for attempt in range(self.config["max_attempts"]):
                 messages = []
                 for j in active:
                     prompt = list(batch[j][0]["messages"])
-                    if attempt:
+                    if attempts[j] and attempts[j][-1].get("raw"):
                         prompt += [
                             {
                                 "role": "user",
@@ -195,20 +430,29 @@ class JsonEngine:
                             dict(
                                 raw="",
                                 error=repr(exc),
-                                attempt=attempt + 1,
+                                attempt=len(attempts[j]) + 1,
+                                attempt_in_invocation=attempt + 1,
+                                parsing_status="inference_error",
+                                generated_token_count=None,
+                                truncated=None,
                                 seconds=time.perf_counter() - tick,
                             )
                         )
-                    # Preserve failure evidence, then let the enclosing fold record the traceback.
-                    break
+                    continue
                 remaining = []
-                for j, value in zip(active, raw):
+                row_details = getattr(self.generate, "last_rows", [])
+                for batch_row, (j, value) in enumerate(zip(active, raw)):
                     item = dict(
                         raw=value,
-                        attempt=attempt + 1,
+                        attempt=len(attempts[j]) + 1,
+                        attempt_in_invocation=attempt + 1,
                         seconds=time.perf_counter() - tick,
                         batch_stats=getattr(self.generate, "last_stats", {}),
+                        generated_token_count=None,
+                        truncated=None,
                     )
+                    if len(row_details) == len(active):
+                        item.update(row_details[batch_row])
                     try:
                         parsed[j] = parse_output(value, kind)
                         item["parsing_status"] = "valid"
@@ -220,7 +464,7 @@ class JsonEngine:
                 if not active:
                     break
             failures = []
-            for j, (request, key, path) in enumerate(batch):
+            for j, (request, key, path, previous) in enumerate(batch):
                 record = dict(
                     key=key,
                     row_id=request["row_id"],
@@ -228,12 +472,16 @@ class JsonEngine:
                     context=context,
                     generation_config=self.config,
                     output_kind=kind,
-                    started_at_utc=started,
+                    started_at_utc=previous["started_at_utc"] if previous else started,
                     completed_at_utc=utc_now(),
+                    invocations=previous.get("invocations", 1) + 1 if previous else 1,
                     attempts=attempts[j],
                     status="completed" if j in parsed else "failed",
                     parsed=parsed.get(j),
-                    retries=max(0, len(attempts[j]) - 1),
+                    retries=sum(
+                        a.get("attempt_in_invocation", a["attempt"]) > 1
+                        for a in attempts[j]
+                    ),
                 )
                 record["record_sha256"] = fingerprint(record)
                 atomic_json(path, record)

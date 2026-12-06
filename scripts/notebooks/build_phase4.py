@@ -31,19 +31,20 @@ METHODS = ["retrieval", "cultural_norms", "pragmatics"]
 MODE = "smoke"  # "full" explicitly enables all selected experiments and final inference.
 RESUME = True
 RESUME_FROM = None  # Mounted prior phase4_artifacts.zip or extracted phase4 directory.
-OUTPUT_DIR = "/kaggle/working/phase4"
+OUTPUT_DIR = "/kaggle/working/phase4-qwen35"
+MANIFEST_PATH = "configs/phase4_manifest.json"  # Separate preregistration for every generator.
 CACHE_DIR = OUTPUT_DIR + "/cache"
 CHECKPOINT_CACHE = "/kaggle/working/hf-cache"
 # Offline: point CHECKPOINT_CACHE at a writable copy of a pre-mounted HF cache containing
 # both exact revisions, then set HF_HUB_OFFLINE below. Never substitute unpinned weights.
 HF_HUB_OFFLINE = False
-GENERATION_BATCH_SIZE = 2
+GENERATION_BATCH_SIZE = 1
 EMBEDDING_BATCH_SIZE = 8
 REPRESENTATION_BATCH_SIZE = 2
 NESTED_KNN = True
 INSTALL_DEPENDENCIES = True
 VENV_DIR = "/kaggle/working/phase4-venv"  # Isolate pinned packages from the Kaggle image.
-GENERATOR = {"model_id": "Qwen/Qwen2.5-1.5B-Instruct", "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306", "license": "apache-2.0"}
+GENERATOR = {"model_id": "Qwen/Qwen3.5-4B", "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a", "license": "apache-2.0", "loader": "qwen3_5_text", "dtype": "float16", "attention": "sdpa", "sdpa_backend": "math", "enable_thinking": False}
 ENCODER = {"model_id": "Qwen/Qwen3-Embedding-0.6B", "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3", "license": "apache-2.0"}
 """),
         n.new_markdown_cell(
@@ -51,6 +52,7 @@ ENCODER = {"model_id": "Qwen/Qwen3-Embedding-0.6B", "revision": "97b0c614be4d77e
         ),
         n.new_code_cell("""import json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
+os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"  # Before any GPU subprocess/import.
 
 assert MODE in {"smoke", "full"}
 if not Path("/kaggle/working").is_dir():
@@ -142,12 +144,13 @@ for path in [TRAIN_PATH, TEST_PATH]:
         raise FileNotFoundError(f"Missing official input: {path}. Mount authorized competition files or enable permitted repository data.")
 runtime.update(mode=MODE, methods=METHODS, resume=True, train_path=TRAIN_PATH, test_path=TEST_PATH,
                output_dir=OUTPUT_DIR, cache_dir=CACHE_DIR, checkpoint_cache=CHECKPOINT_CACHE,
-               generator=GENERATOR, encoder=ENCODER, generation_batch_size=GENERATION_BATCH_SIZE,
+               generator=GENERATOR, encoder=ENCODER, manifest_path=MANIFEST_PATH, generation_batch_size=GENERATION_BATCH_SIZE,
                embedding_batch_size=EMBEDDING_BATCH_SIZE, representation_batch_size=REPRESENTATION_BATCH_SIZE,
                nested_knn=NESTED_KNN, git_revision=resolved)
 config_path = Path("/kaggle/working/phase4_runtime.json")
 config_path.write_text(json.dumps(runtime, indent=2))
 env = dict(os.environ, PYTHONPATH=str(repo / "src"), TOKENIZERS_PARALLELISM="false",
+           CUBLAS_WORKSPACE_CONFIG=":4096:8",
            HF_HUB_DISABLE_PROGRESS_BARS="1", MPLBACKEND="Agg", HF_HUB_OFFLINE="1" if HF_HUB_OFFLINE else "0",
            PHASE4_TRAIN_PATH=TRAIN_PATH, PHASE4_TEST_PATH=TEST_PATH)
 
@@ -172,7 +175,11 @@ print("Mode:", MODE, "Enabled methods:", METHODS)
 if tests.returncode:
     raise RuntimeError("Tests failed; inspect /kaggle/working/phase4_tests.log")
 print("CPU tests passed; see /kaggle/working/phase4_tests.log")
-run_stage("smoke")
+try:
+    run_stage("smoke")
+finally:
+    run_stage("diagnostics", check=False)
+    run_stage("bundle", check=False)
 print(json.loads((out / "gpu_smoke.json").read_text()))
 """),
     ]

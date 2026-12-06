@@ -2,6 +2,7 @@
 
 import argparse
 import logging
+import os
 import platform
 import shutil
 import sys
@@ -9,6 +10,8 @@ import time
 import traceback
 from importlib.metadata import distributions, version
 from pathlib import Path
+
+os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
 
 import numpy as np
 
@@ -18,7 +21,7 @@ from ..phase2_core import grouped_folds
 from ..runtime import configure_logging
 from ..utils import read_json, utc_now, write_json
 from .analysis import bundle, report
-from .generation import JsonEngine
+from .generation import JsonEngine, generation_diagnostics
 from .prompts import classification_prompt, prompt_spec, representation_prompt
 from .protocol import METHODS
 from .retrieval import RetrievalIndex, vote
@@ -49,6 +52,10 @@ def hardware():
         torch=torch.__version__,
         cuda_runtime=torch.version.cuda,
         cuda_available=torch.cuda.is_available(),
+        cublas_workspace_config=os.environ.get("CUBLAS_WORKSPACE_CONFIG"),
+        cuda_compiled_architectures=torch.cuda.get_arch_list()
+        if torch.cuda.is_available()
+        else [],
         gpus=[
             dict(
                 name=torch.cuda.get_device_name(i),
@@ -109,7 +116,9 @@ def prepare(study):
             study.output / method / "configurations/registry.json",
             [c for c in study.registry if c["method"] == method],
         )
-    source_review = study.root / "artifacts/phase4/source_review.json"
+    source_review = study.root / study.manifest.get(
+        "source_review_path", "artifacts/phase4/source_review.json"
+    )
     if source_review.resolve() != (study.output / "source_review.json").resolve():
         shutil.copyfile(source_review, study.output / "source_review.json")
     write_json(
@@ -170,6 +179,8 @@ def gpu_smoke(study):
             seconds=time.perf_counter() - tick,
             gpu=hardware()["gpus"],
             cuda_generation=study.generator.last_stats,
+            text_model_loading=study.generator.loading_info,
+            fp16_t4_status="Verified on this hardware only; inspect GPU name/capability. Other hardware remains unverified.",
             limitation="Two synthetic examples verify orchestration, not corpus JSON reliability or model quality.",
         ),
     )
@@ -305,7 +316,15 @@ def main(argv=None):
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument(
         "--stage",
-        choices=("prepare", "smoke", *METHODS, "finalize", "report", "bundle"),
+        choices=(
+            "prepare",
+            "smoke",
+            *METHODS,
+            "finalize",
+            "report",
+            "bundle",
+            "diagnostics",
+        ),
         required=True,
     )
     parser.add_argument(
@@ -336,7 +355,22 @@ def main(argv=None):
             "Registration, data, folds and prior OOF references verified. No model inference."
         )
     elif args.stage == "smoke":
-        gpu_smoke(study)
+        try:
+            gpu_smoke(study)
+        except Exception:
+            signed_record(
+                study.output / "gpu_smoke_failure.json",
+                dict(
+                    status="failed",
+                    run_key=study.run_key,
+                    at_utc=utc_now(),
+                    traceback=traceback.format_exc(),
+                ),
+            )
+            raise
+        finally:
+            generation_diagnostics(study.output)
+            bundle(study.output)
         LOGGER.info("GPU smoke completed on two synthetic examples.")
     elif expensive:
         from .study import read_signed
@@ -395,6 +429,7 @@ def main(argv=None):
                 finally:
                     study.generator.close()
         report(study)
+        generation_diagnostics(study.output)
         bundle(study.output)
         if failures:
             return 1
@@ -402,6 +437,8 @@ def main(argv=None):
         report(study)
     elif args.stage == "bundle":
         LOGGER.info("Artifact bundle: %s", bundle(study.output))
+    elif args.stage == "diagnostics":
+        LOGGER.info("Generation diagnostics: %s", generation_diagnostics(study.output))
     return 0
 
 

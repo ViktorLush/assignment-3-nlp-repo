@@ -43,15 +43,13 @@ def test_exact_original_feature_and_head_equivalence():
         np.column_stack([p[:, 1] for p in original.predict_proba(texts)]),
     )
     assert xf.shape[1] == dimensions["word"] + dimensions["char"]
-    assert heads.estimator.get_params()["l1_ratio"] == 0
     params = heads.estimator.get_params()
-    assert (
-        params["penalty"] == "l2"
-        or (
-            params["penalty"] == "deprecated"
-            and params["l1_ratio"] == 0
-        )
+    # sklearn <=1.7 uses penalty='l2', l1_ratio=None; newer APIs encode L2 as
+    # penalty='deprecated', l1_ratio=0. Neither representation is elastic net.
+    assert (params["penalty"] == "l2" and params["l1_ratio"] in (None, 0)) or (
+        params["penalty"] == "deprecated" and params["l1_ratio"] == 0
     )
+
 
 def test_folds_reproducible_grouped_and_balanced():
     y = np.random.RandomState(9).randint(0, 2, (200, 5))

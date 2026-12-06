@@ -11,9 +11,14 @@ ENCODER = {
     "license": "apache-2.0",
 }
 GENERATOR = {
-    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
-    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "model_id": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
     "license": "apache-2.0",
+    "loader": "qwen3_5_text",
+    "dtype": "float16",
+    "attention": "sdpa",
+    "sdpa_backend": "math",
+    "enable_thinking": False,
 }
 METHODS = ("retrieval", "cultural_norms", "pragmatics")
 TRAIN_SHA = "183ae70b5600a97dfe2a783bd1287c293e88680e06fefd0632bbf878e0739748"
@@ -86,8 +91,8 @@ def implementation_hash(root):
     return fingerprint({str(p.relative_to(root)): sha256(p) for p in paths})
 
 
-def registered_manifest(root):
-    manifest = read_json(Path(root) / "configs/phase4_manifest.json")
+def registered_manifest(root, path="configs/phase4_manifest.json"):
+    manifest = read_json(Path(root) / path)
     if manifest["cultures"] != list(CULTURES) or manifest["candidates"] != candidates():
         raise ValueError("Candidate registry differs from preregistration")
     if manifest["implementation_sha256"] != implementation_hash(root):
@@ -105,7 +110,10 @@ def registered_manifest(root):
     ):
         raise ValueError("Registered dependency lock changed")
     if (
-        sha256(Path(root) / "artifacts/phase4/source_review.json")
+        sha256(
+            Path(root)
+            / manifest.get("source_review_path", "artifacts/phase4/source_review.json")
+        )
         != manifest["source_review_sha256"]
     ):
         raise ValueError("Registered scientific source review changed")

@@ -1,0 +1,147 @@
+{
+  "verified_at_utc": "2026-12-05T21:40:33.294933+00:00",
+  "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+  "command": "/private/tmp/assignment3-phase1-clean/bin/python -m pytest -q",
+  "tests_exit_code": 0,
+  "tests_summary": "108 passed in 12.57s",
+  "implemented_configurations": 15,
+  "notebook_code_cells": 10,
+  "notebook_status": "nbformat/schema, AST and mock stage orchestration tested; real Kaggle Run all pending",
+  "measured_reference_replay": {
+    "tfidf": {
+      "config_id": "lexical-wc-original-C1-a1",
+      "mean_cv_f1": 0.6470948436983537,
+      "source": "artifacts/phase2/configurations/lexical-wc-original-C1-a1.json"
+    },
+    "tfidf_regularized": {
+      "config_id": "lexical-wc-original-C0.3-a1",
+      "mean_cv_f1": 0.6491278057907375,
+      "source": "artifacts/phase2/configurations/lexical-wc-original-C0.3-a1.json"
+    },
+    "minilm": {
+      "config_id": "semantic-wc-original-C1-a1",
+      "mean_cv_f1": 0.6379841553708889,
+      "source": "artifacts/phase2/configurations/semantic-wc-original-C1-a1.json"
+    },
+    "minilm_hybrid": {
+      "config_id": "hybrid-w-original-C1-a1",
+      "mean_cv_f1": 0.6561041997939665,
+      "source": "artifacts/phase2/configurations/hybrid-w-original-C1-a1.json"
+    },
+    "qwen": {
+      "config_id": "qwen-semantic-C1-a1",
+      "mean_cv_f1": 0.6822082552905826,
+      "source": "artifacts/phase3/configurations/qwen-semantic-C1-a1.json"
+    },
+    "qwen_hybrid": {
+      "config_id": "qwen-hybrid-C0.3-a1",
+      "mean_cv_f1": 0.6868862286661702,
+      "source": "artifacts/phase3/configurations/qwen-hybrid-C0.3-a1.json"
+    },
+    "deberta_frozen": {
+      "config_id": "deberta-frozen-five-seed42",
+      "mean_cv_f1": 0.36838507878316606,
+      "source": "artifacts/phase3/configurations/deberta-frozen-five-seed42.json"
+    },
+    "deberta_last2": {
+      "config_id": "deberta-last2-five-seed42",
+      "mean_cv_f1": 0.5676115138829332,
+      "source": "artifacts/phase3/configurations/deberta-last2-five-seed42.json"
+    },
+    "deberta_full": {
+      "config_id": "deberta-full-five-seed42",
+      "mean_cv_f1": 0.6327277121422661,
+      "source": "artifacts/phase3/configurations/deberta-full-five-seed42.json"
+    }
+  },
+  "preservation": {
+    "files_checked": 440,
+    "verified": true,
+    "unchanged_in_place": 440,
+    "archived_before_refactor": 0
+  },
+  "filesystem_metadata": {
+    "cleanup:data/.DS_Store": {
+      "expected_sha256": "2f495c0664a4946dd4c16f45a25e6d8ae49e45b838000139eb0ae39313066294",
+      "actual_sha256": "ee16cf3035b181cd6daf44d13aab7ef509d8dde85b933329e8c7d3c92286b43c",
+      "unchanged": false,
+      "scope": "Finder metadata; excluded from scientific preservation checks"
+    },
+    "phase3:.DS_Store": {
+      "expected_sha256": "a5990f5058efc354d6543122f5a3981bfea6c1e1f6a7f7881e389a295be2908c",
+      "actual_sha256": "fa310279e1f8fc30c9ed38995cc657cd578102cf4fc673f8fb1084d9ac2f17ce",
+      "unchanged": false,
+      "scope": "Finder metadata; excluded from scientific preservation checks"
+    },
+    "phase3:data/.DS_Store": {
+      "expected_sha256": "2f495c0664a4946dd4c16f45a25e6d8ae49e45b838000139eb0ae39313066294",
+      "actual_sha256": "ee16cf3035b181cd6daf44d13aab7ef509d8dde85b933329e8c7d3c92286b43c",
+      "unchanged": false,
+      "scope": "Finder metadata; excluded from scientific preservation checks"
+    }
+  },
+  "historical_preservation": {
+    "phase3": {
+      "files_checked": 259,
+      "verified": true,
+      "unchanged_in_place": 211,
+      "archived_before_refactor": 48
+    },
+    "phase2": {
+      "files_checked": 32,
+      "verified": true,
+      "unchanged_in_place": 23,
+      "archived_before_refactor": 9
+    }
+  },
+  "existing_submissions": {
+    "submission.zip": {
+      "member": "submission.csv",
+      "rows": 1000,
+      "shape": [
+        1000,
+        5
+      ],
+      "exact_text_sequence": true,
+      "sha256": "bc4cc9dcb9b51fcd63fc134181f69ae57d616d3d0732b055b7fb89ecdf5ffa0f"
+    },
+    "submission_final.zip": {
+      "member": "submission.csv",
+      "rows": 1000,
+      "shape": [
+        1000,
+        5
+      ],
+      "exact_text_sequence": true,
+      "sha256": "309b950772ccf46f59d478aa4a7b45b5dc102a9a1da80e37c2c8324e3624cb68"
+    },
+    "submission_best.zip": {
+      "member": "submission.csv",
+      "rows": 1000,
+      "shape": [
+        1000,
+        5
+      ],
+      "exact_text_sequence": true,
+      "sha256": "4cd14317f3294977fe7a63ff70bf7b57bafb3c03643e6b3edb5018c3145a3fd0"
+    }
+  },
+  "actual_local_work": "Tests with synthetic/mock inference and saved-reference contract checks. No full embeddings, new corpus inference, new CV fitting, neural training or official test inference.",
+  "pending": [
+    "Pinned Python3.11/3.12 Kaggle clean install",
+    "Real CUDA smoke",
+    "Full Phase4 evaluation",
+    "New candidate exports and competition scores"
+  ],
+  "phase4_experiment_results": null,
+  "local_package_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0",
+    "transformers": "5.26.0",
+    "pytest": "9.2.0",
+    "nbformat": "5.11.1"
+  }
+}

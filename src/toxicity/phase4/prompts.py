@@ -5,6 +5,7 @@ import json
 from ..data import CULTURES
 
 PROMPT_REVISION = "phase4-v1"
+PARSER_VERSION = "strict-json-v2"
 NORMS = {
     "social_situation": str,
     "relevant_social_dimensions": list,

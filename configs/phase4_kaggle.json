@@ -6,10 +6,16 @@
     "pragmatics"
   ],
   "generator": {
-    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
-    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
-    "license": "apache-2.0"
+    "model_id": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "license": "apache-2.0",
+    "loader": "qwen3_5_text",
+    "dtype": "float16",
+    "attention": "sdpa",
+    "sdpa_backend": "math",
+    "enable_thinking": false
   },
+  "manifest_path": "configs/phase4_manifest.json",
   "encoder": {
     "model_id": "Qwen/Qwen3-Embedding-0.6B",
     "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
@@ -17,11 +23,11 @@
   },
   "train_path": "/kaggle/input/assignment-3/public_data/train.csv",
   "test_path": "/kaggle/input/assignment-3/test.csv",
-  "output_dir": "/kaggle/working/phase4",
-  "cache_dir": "/kaggle/working/phase4/cache",
+  "output_dir": "/kaggle/working/phase4-qwen35",
+  "cache_dir": "/kaggle/working/phase4-qwen35/cache",
   "checkpoint_cache": "/kaggle/working/hf-cache",
   "resume": true,
-  "generation_batch_size": 2,
+  "generation_batch_size": 1,
   "embedding_batch_size": 8,
   "representation_batch_size": 2,
   "max_input_tokens": 4096,

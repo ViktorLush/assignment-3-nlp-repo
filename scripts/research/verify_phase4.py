@@ -25,7 +25,7 @@ from toxicity.utils import read_json, utc_now, write_json
 
 
 def main():
-    output = ROOT / "artifacts/phase4"
+    output = ROOT / "artifacts/phase4/qwen35_update"
     manifest = registered_manifest(ROOT)
     train, labels = load_train(ROOT / "data/public_data/train.csv")
     test = load_test(ROOT / "data/test.csv")
@@ -110,20 +110,39 @@ def main():
         if cell.cell_type == "code":
             ast.parse(cell.source)
             assert cell.execution_count is None and not cell.outputs
-    preservation = verify_files(
-        ROOT, read_json(ROOT / "artifacts/cleanup/manifest.json")["protected_results"]
+    # Finder rewrites .DS_Store independently of experiments. Record discrepancies
+    # explicitly, while keeping scientific inputs/results under strict validation.
+    filesystem_metadata = {}
+
+    def verify_scientific_files(expected_files, scope):
+        protected = dict(expected_files)
+        for path in list(protected):
+            if Path(path).name == ".DS_Store":
+                expected = protected.pop(path)
+                actual = sha256(ROOT / path) if (ROOT / path).is_file() else None
+                filesystem_metadata[f"{scope}:{path}"] = dict(
+                    expected_sha256=expected,
+                    actual_sha256=actual,
+                    unchanged=actual == expected,
+                    scope="Finder metadata; excluded from scientific preservation checks",
+                )
+        return verify_files(ROOT, protected)
+
+    preservation = verify_scientific_files(
+        read_json(ROOT / "artifacts/cleanup/manifest.json")["protected_results"],
+        "cleanup",
     )
     historical = {
-        p: verify_files(
-            ROOT, read_json(ROOT / f"artifacts/{p}/preservation_hashes.json")
+        p: verify_scientific_files(
+            read_json(ROOT / f"artifacts/{p}/preservation_hashes.json"), p
         )
         for p in ("phase3",)
     }
-    historical["phase2"] = verify_files(
-        ROOT,
+    historical["phase2"] = verify_scientific_files(
         read_json(ROOT / "artifacts/phase2/experiment_manifest.json")[
             "preserved_files"
         ],
+        "phase2",
     )
     archives = {
         name: validate_submission(
@@ -151,6 +170,7 @@ def main():
         notebook_status="nbformat/schema, AST and mock stage orchestration tested; real Kaggle Run all pending",
         measured_reference_replay=references,
         preservation=preservation,
+        filesystem_metadata=filesystem_metadata,
         historical_preservation=historical,
         existing_submissions=archives,
         actual_local_work="Tests with synthetic/mock inference and saved-reference contract checks. No full embeddings, new corpus inference, new CV fitting, neural training or official test inference.",

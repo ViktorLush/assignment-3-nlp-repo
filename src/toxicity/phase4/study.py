@@ -17,7 +17,7 @@ from ..linear import fit_linear
 from ..metrics import evaluate
 from ..phase2_core import validate_folds
 from ..utils import fingerprint, read_json, utc_now, write_json
-from .generation import HuggingFaceGenerator, JsonEngine, atomic_json
+from .generation import HuggingFaceGenerator, JsonEngine, atomic_json, generation_spec
 from .prompts import classification_prompt, representation_prompt
 from .protocol import METHODS, REFERENCES, candidates, registered_manifest
 from .retrieval import RetrievalIndex, unit_vectors, vote
@@ -93,7 +93,9 @@ class Study:
             self.root / "artifacts" / p for p in ("phase1", "phase2", "phase3")
         ]:
             raise ValueError("Choose a separate Phase 4 output directory")
-        self.manifest = registered_manifest(self.root)
+        self.manifest = registered_manifest(
+            self.root, config.get("manifest_path", "configs/phase4_manifest.json")
+        )
         self.registry = candidates()
         for role in ("generator", "encoder"):
             if config[role] != self.manifest["models"][role]:
@@ -195,13 +197,7 @@ class Study:
         return json.dumps(models, sort_keys=True)
 
     def engine_spec(self):
-        return {
-            k: self.config[k]
-            for k in ("generator", "max_input_tokens", "max_new_tokens", "max_attempts")
-        } | {
-            "run_key": self.run_key,
-            "decoding": "greedy, beams=1, float16, sdpa, seed42",
-        }
+        return generation_spec(self.config) | {"run_key": self.run_key}
 
     def log(self, method, event, **fields):
         path = self.output / method / "execution.log"

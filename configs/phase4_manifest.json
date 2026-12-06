@@ -1,5 +1,5 @@
 {
-  "registered_before_full_execution_at_utc": "2026-12-05T17:58:51.069289+00:00",
+  "registered_before_full_execution_at_utc": "2026-12-05T21:36:47.776761+00:00",
   "seed": 42,
   "cultures": [
     "Ethiopia",
@@ -19,9 +19,14 @@
       "license": "apache-2.0"
     },
     "generator": {
-      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
-      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
-      "license": "apache-2.0"
+      "model_id": "Qwen/Qwen3.5-4B",
+      "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "license": "apache-2.0",
+      "loader": "qwen3_5_text",
+      "dtype": "float16",
+      "attention": "sdpa",
+      "sdpa_backend": "math",
+      "enable_thinking": false
     }
   },
   "candidates": [
@@ -163,7 +168,7 @@
       "other"
     ]
   },
-  "implementation_sha256": "f5fdb56a69fc01a16af78851ad01207b735118383bbfc888f3064be7f5b6627b",
+  "implementation_sha256": "9ac15e628a7ffa7fdfe35c0db61d1c911a1188342a1198087d4918711fc39787",
   "reference_sha256": {
     "artifacts/phase2/configurations/lexical-wc-original-C1-a1.json": "d0bb7c1bdfdc4ed4e3c87e85c5c46ba2ef7e0bd5064dd05a1c80adba9a79f92c",
     "artifacts/phase2/predictions/lexical-wc-original-C1-a1.npz": "a6f488b84be974a4dd298123526763adecb119a40b23ae294766be806f21b719",
@@ -184,14 +189,42 @@
     "artifacts/phase3/configurations/deberta-full-five-seed42.json": "2bd97aecd6b6f8b1e912bfbeaf7145247949e964a2b1f082c7139714564e0144",
     "artifacts/phase3/predictions/deberta-full-five-seed42.npz": "610220d70d52c1f3737e4b5f6564af7b689c0bfd8ce7a99fa1860837fe24070a"
   },
-  "dependency_file_sha256": "22bb670369e23094f5531f091e356120ec96cb6001110b77580fad23c1ea9044",
-  "dependency_lock_sha256": "90bd68c64180717fea377d692b927f2be635bd7cd7409c202cc99e133c80a1f6",
-  "source_review_sha256": "e4df2ae6c55006b37e8ef390b424f7cc1f9773d5bc55cf3c512080fb0a4b894a",
+  "dependency_file_sha256": "6e3808aaa6cdd052ce4f746656cd4c8a1ecd64390ff93312f55fa98b9e9c7ad4",
+  "dependency_lock_sha256": "4f67c767c0216ab5e8c571faaea101f901f15553da5164c893356a7edf07d03f",
+  "source_review_path": "artifacts/phase4/qwen35_update/source_review.json",
+  "source_review_sha256": "3ae1640371631723479d8354d099062fedfcb884eea421e5a4735893109d2102",
   "generation": {
     "max_input_tokens": 4096,
     "max_new_tokens": 512,
     "max_attempts": 2,
-    "decoding": "greedy, beams=1, float16, sdpa, seed42; no quantization"
+    "decoding": {
+      "generator": {
+        "model_id": "Qwen/Qwen3.5-4B",
+        "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+        "license": "apache-2.0",
+        "loader": "qwen3_5_text",
+        "dtype": "float16",
+        "attention": "sdpa",
+        "sdpa_backend": "math",
+        "enable_thinking": false
+      },
+      "max_input_tokens": 4096,
+      "max_new_tokens": 512,
+      "max_attempts": 2,
+      "parser_version": "strict-json-v2",
+      "prompt_version": "phase4-v1",
+      "decoding": {
+        "do_sample": false,
+        "num_beams": 1,
+        "use_cache": true,
+        "seed": 42,
+        "dtype": "float16",
+        "attention": "sdpa",
+        "sdpa_backend": "math",
+        "enable_thinking": false
+      },
+      "cublas_workspace_config": ":4096:8"
+    }
   },
   "embeddings": {
     "pooling": "last nonpadding token",
@@ -226,7 +259,7 @@
   "selection": "One maximum-mean-fold-F1 ranking; per-method maxima and global maximum including existing hybrid baseline. Exact ties: baseline first, then registered method/config order. All candidates of a method must finish before its selection/export. No one-SE filtering.",
   "uncertainty": "1000 group bootstrap resamples within fold; descriptive conditional OOF intervals after selection, no independent significance claim.",
   "nested": "Optional preregistered restricted kNN procedure: 5 outer existing folds, 4 grouped inner folds, same six kNN choices, earliest registered exact tie. Full nested LLM/architecture selection deferred due generation cost; no unbiased overall selection-procedure estimate.",
-  "failure_policy": "One format-only retry (2 attempts total). Persist all raw responses/errors. Remaining failures mark the configuration/method incomplete, retain all rows, do not impute labels or export incomplete submissions. Resume never resets failed generation retry budgets.",
+  "failure_policy": "At most2 attempts per explicit invocation, with format-only repair. Resume reattempts failed requests in a new bounded invocation and appends their complete history. Valid completed requests are reused. Persist raw/special-token outputs, token counts, truncation status and errors. Remaining failures keep configurations incomplete; never impute labels, omit rows or export incomplete submissions.",
   "export": "Freeze each complete method, refit LR on all1000 official labeled rows or retrieve from all1000; unchanged .5 threshold/k/prompts/checkpoints. Test used only after frozen choice. Export a separate valid candidate even below baseline. Preserve previous ZIPs. No uploads.",
   "local_policy": "Unit/static/synthetic/mock tests only; no full corpus embeddings, generation, CV, test inference or training. GPU work restricted to Kaggle with explicit --full and successful smoke.",
   "source_limitations": "Literature-inspired adaptations, not reproductions. No annotator histories, given national rules or verified contextual frames. No external downstream datasets. Checkpoint pretraining overlap unknown and not searched. Official scoring-code parity, course template, assistance policy and independent external-model rules remain unresolved."

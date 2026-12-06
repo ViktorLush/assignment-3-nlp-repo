@@ -1,0 +1,49 @@
+{
+  "verified_at_utc": "2026-12-05T21:41:03.857444+00:00",
+  "model_id": "Qwen/Qwen3.5-4B",
+  "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "commands": [
+    {
+      "command": "/tmp/assignment3-phase4-qwen35-tests/bin/python -m pytest -q",
+      "exit_code": 0,
+      "result": "108 passed in 70.61s (0:01:10)",
+      "evidence": "cpu_tests_py311.log"
+    },
+    {
+      "command": "/tmp/assignment3-phase1-clean/bin/python scripts/research/verify_phase4.py",
+      "exit_code": 0,
+      "result": "108 passed in 12.57s",
+      "evidence": "local_verification.json"
+    },
+    {
+      "command": "/tmp/assignment3-phase4-qwen35-tests/bin/python -m pytest -q tests/test_phase4.py::test_notebook_stage_helper_uses_implemented_runner",
+      "exit_code": 0,
+      "result": "1 passed in 0.78s; tests actual subprocess environment assignment overriding an incorrect inherited workspace value"
+    },
+    {
+      "command": "uv pip check --python /tmp/assignment3-phase4-qwen35-tests/bin/python",
+      "exit_code": 0,
+      "evidence": "cpu_pip_check.log"
+    },
+    {
+      "command": "ruff check changed Python files --select F401,F811,F821,I; git diff --check",
+      "exit_code": 0,
+      "result": "All checks passed; no whitespace errors"
+    }
+  ],
+  "linux_dependency_resolution": {
+    "python311": "requirements-phase4.lock.txt",
+    "python312_constraint_check": "dependency_resolution_py312.log",
+    "status": "resolved only; Linux/CUDA clean installation pending"
+  },
+  "notebook": "nbformat and AST validated, stage helper mocked; actual Kaggle Run all pending",
+  "inference_checks": "Tiny random-weight FP16 CPU Qwen3.5 forward/generation; tiny full-to-text checkpoint load; synthetic existing Qwen3 embedding pipeline. No pretrained checkpoint weights downloaded.",
+  "scientific_preservation": "All 426 pre-update Phase1\u20133 artifacts/submissions unchanged; historical source verified against archived originals; Finder metadata discrepancies explicitly recorded in local_verification.json.",
+  "unexecuted": [
+    "Full Qwen3.5-4B inference",
+    "Physical Kaggle T4 FP16/memory smoke",
+    "Full Kaggle notebook Run all",
+    "Phase4 corpus generation/CV/training",
+    "New test inference/submission"
+  ]
+}

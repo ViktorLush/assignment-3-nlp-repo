@@ -649,7 +649,7 @@
     },
     "tests/test_phase2.py": {
       "new_path": "tests/test_phase2.py",
-      "new_sha256": "2f4c612d91d9aee6372e6251c082ddde0b5cb51f10169d1e44dfa1ab6db1e0a4"
+      "new_sha256": "b2bd97a97dfadb2de207da37534c0cfa3d32218c339eca27cb6a5aaf40456602"
     },
     "tests/test_phase3.py": {
       "new_path": "tests/test_phase3.py",
@@ -669,7 +669,7 @@
     },
     ".gitignore": {
       "new_path": ".gitignore",
-      "new_sha256": "91bd4f4f23b2c30e392ee6b07c1410a2afd40bffead4a95626ea1c3c5842dec5"
+      "new_sha256": "2083efda1c3e223eb0b6a1d35e82734b6f74f93ea80cbfb7416c92ca461dc20a"
     },
     "AGENTS.md": {
       "new_path": "AGENTS.md",
@@ -691,15 +691,32 @@
         "README.md": {
           "before_sha256": "22deee815389c9389018e30a988f8efaa16c7f51401c0f222d6d9473218684f1",
           "after_sha256": "27c85992b371676ae42dd3e325b7683e4375ca053a2fe3b949444e79fe966f1a",
-          "reason": "Authorized Phase4 documentation and ignored local source/cache paths; original source archive and Phase1–3 evidence unchanged"
+          "reason": "Authorized Phase4 documentation and ignored local source/cache paths; original source archive and Phase1\u20133 evidence unchanged"
         },
         ".gitignore": {
           "before_sha256": "bdc18fa4806c430bb4c998aa776fff48d2f11bd38266126e6873541c529ec12a",
           "after_sha256": "91bd4f4f23b2c30e392ee6b07c1410a2afd40bffead4a95626ea1c3c5842dec5",
-          "reason": "Authorized Phase4 documentation and ignored local source/cache paths; original source archive and Phase1–3 evidence unchanged"
+          "reason": "Authorized Phase4 documentation and ignored local source/cache paths; original source archive and Phase1\u20133 evidence unchanged"
         }
       },
       "previous_manifest": "artifacts/phase4/cleanup_manifest_before_phase4.json"
+    },
+    {
+      "at_utc": "2026-12-05T21:39:30.669635+00:00",
+      "changes": {
+        ".gitignore": {
+          "before_sha256": "91bd4f4f23b2c30e392ee6b07c1410a2afd40bffead4a95626ea1c3c5842dec5",
+          "after_sha256": "2083efda1c3e223eb0b6a1d35e82734b6f74f93ea80cbfb7416c92ca461dc20a",
+          "reason": "User-requested Qwen3.5 update: ignore metadata downloads and restore cross-version Phase2 L2 compatibility test; pre-update files preserved in phase4_before_qwen35.zip."
+        },
+        "tests/test_phase2.py": {
+          "before_sha256": "2f4c612d91d9aee6372e6251c082ddde0b5cb51f10169d1e44dfa1ab6db1e0a4",
+          "after_sha256": "b2bd97a97dfadb2de207da37534c0cfa3d32218c339eca27cb6a5aaf40456602",
+          "reason": "User-requested Qwen3.5 update: ignore metadata downloads and restore cross-version Phase2 L2 compatibility test; pre-update files preserved in phase4_before_qwen35.zip."
+        }
+      },
+      "previous_manifest": "artifacts/phase4/qwen35_update/cleanup_manifest_before_qwen35.json",
+      "source_archive": "artifacts/archive/phase4_before_qwen35.zip"
     }
   ]
 }

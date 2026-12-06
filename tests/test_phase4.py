@@ -298,9 +298,11 @@ def test_invalid_outputs_bounded_retry_and_resume_failure(tmp_path):
     assert len(calls) == 2
     saved = json.loads(next(tmp_path.glob("*.json")).read_text())
     assert saved["status"] == "failed" and saved["retries"] == 1
-    with pytest.raises(ValueError, match="Previously failed"):
+    with pytest.raises(ValueError, match="failures"):
         engine.run(requests, "labels", {})
-    assert len(calls) == 2
+    assert len(calls) == 4
+    saved = json.loads(next(tmp_path.glob("*.json")).read_text())
+    assert saved["invocations"] == 2 and len(saved["attempts"]) == 4
 
 
 def test_format_repair_success(tmp_path):
@@ -507,6 +509,12 @@ def test_notebook_stage_helper_uses_implemented_runner():
     helper = next(
         n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "run_stage"
     )
+    environment = next(
+        n
+        for n in tree.body
+        if isinstance(n, ast.Assign)
+        and any(isinstance(t, ast.Name) and t.id == "env" for t in n.targets)
+    )
     calls = []
 
     class Process:
@@ -521,11 +529,18 @@ def test_notebook_stage_helper_uses_implemented_runner():
         repo=ROOT,
         config_path=Path("runtime.json"),
         subprocess=Process,
-        env={"PYTHONPATH": str(ROOT / "src")},
+        os=type("OS", (), {"environ": {"CUBLAS_WORKSPACE_CONFIG": "wrong"}})(),
+        HF_HUB_OFFLINE=False,
+        TRAIN_PATH="synthetic-train.csv",
+        TEST_PATH="synthetic-test.csv",
         OUTPUT_DIR="synthetic-output",
     )
     exec(
-        compile(ast.Module(body=[helper], type_ignores=[]), "notebook-stage", "exec"),
+        compile(
+            ast.Module(body=[environment, helper], type_ignores=[]),
+            "notebook-stage",
+            "exec",
+        ),
         namespace,
     )
     assert namespace["run_stage"]("retrieval", full=True, extra=("--folds", "0")) == 0
@@ -533,6 +548,7 @@ def test_notebook_stage_helper_uses_implemented_runner():
     assert command[1:3] == ["-m", "toxicity.phase4.runner"]
     assert command[-3:] == ["--full", "--folds", "0"]
     assert kwargs["cwd"] == ROOT
+    assert kwargs["env"]["CUBLAS_WORKSPACE_CONFIG"] == ":4096:8"
 
 
 def test_mock_hf_adapter_padding_shapes_decoding_and_context_budget(
@@ -550,9 +566,12 @@ def test_mock_hf_adapter_padding_shapes_decoding_and_context_budget(
 
     class Tokenizer:
         pad_token_id = 0
+        eos_token_id = 9
 
         def apply_chat_template(self, messages, **kwargs):
-            assert kwargs == dict(tokenize=False, add_generation_prompt=True)
+            assert kwargs == dict(
+                tokenize=False, add_generation_prompt=True, enable_thinking=False
+            )
             return "synthetic chat"
 
         def __call__(self, texts, **kwargs):
@@ -563,16 +582,18 @@ def test_mock_hf_adapter_padding_shapes_decoding_and_context_budget(
             )
 
         def batch_decode(self, generated, **kwargs):
-            assert generated.shape == (2, 2)  # Only new tokens, no input prefix.
+            assert len(generated) == 2 and all(len(row) == 2 for row in generated)
             return [json.dumps({c: 0 for c in CULTURES})] * len(generated)
 
     class Model:
         def generate(self, input_ids, **kwargs):
             assert kwargs["do_sample"] is False and kwargs["num_beams"] == 1
-            return torch.cat([input_ids, torch.ones((2, 2), dtype=torch.long)], dim=1)
+            for processor in kwargs["logits_processor"]:
+                processor(input_ids, torch.zeros((2, 10)))
+            return torch.cat([input_ids, torch.tensor([[1, 9], [1, 1]])], dim=1)
 
     adapter = HuggingFaceGenerator(
-        dict(generator=GENERATOR, max_input_tokens=10, max_new_tokens=8), tmp_path
+        dict(generator=GENERATOR, max_input_tokens=10, max_new_tokens=2), tmp_path
     )
     adapter.model, adapter.tokenizer = Model(), Tokenizer()
     monkeypatch.setattr(torch.cuda, "synchronize", lambda: None)
@@ -584,6 +605,14 @@ def test_mock_hf_adapter_padding_shapes_decoding_and_context_budget(
     ]
     assert len(adapter(messages)) == 2
     assert adapter.last_stats["batch_rows"] == 2
+    assert adapter.last_stats["finite_logits_checks"] == 1
+    assert (
+        adapter.last_rows[0]["ended_with_eos"] and not adapter.last_rows[0]["truncated"]
+    )
+    assert (
+        adapter.last_rows[1]["truncated"]
+        and adapter.last_rows[1]["generated_token_count"] == 2
+    )
     adapter.config["max_input_tokens"] = 2
     with pytest.raises(ValueError, match="context budget"):
         adapter(messages)
